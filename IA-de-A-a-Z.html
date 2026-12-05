@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IA de A à Z — Le parcours du développeur full-stack</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9edf5;--paper:#fdfdfb;--line:#dbe3f2;--ink:#14235c;--txt:#2b3557;--blue:#1f3fa0;--green:#2e9e57;--orange:#ee8a1f;--purple:#6a3fb5;--red:#d6335b;--yel:#ffd93b;--note:#fff3a6;--code:#0f1424;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1226;--paper:#182142;--line:#26325c;--ink:#dfe7ff;--txt:#c3cdee;--note:#6b5f1c;--code:#090c16}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Cairo,system-ui,Arial,sans-serif;line-height:1.7}
+header{text-align:center;padding:26px 16px 6px}
+#art svg{width:min(760px,100%);height:auto;display:block;margin:0 auto 10px;filter:drop-shadow(0 12px 24px rgba(20,35,92,.18))}
+h1{margin:0;color:var(--ink);font-size:clamp(24px,5vw,38px);font-weight:800}
+.lead{max-width:760px;margin:6px auto}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips span,.flowline span{background:var(--paper);border:2px solid var(--blue);border-radius:99px;padding:0 12px;font-weight:600;color:var(--ink)}
+.flowline{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 10px;font-weight:600;color:var(--ink)}
+.flowline span{animation:fl 3s ease-in-out infinite;animation-delay:calc(var(--k)*.5s)}.flowline i{color:var(--orange);font-style:normal}
+@keyframes fl{50%{background:var(--yel);color:#14235c;transform:translateY(-3px)}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--bg)}
+nav a{flex:none;display:flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink);border:2px solid var(--blue);border-radius:99px;padding:2px 12px;background:var(--paper)}
+nav a b{display:grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px}
+nav a.on{background:var(--yel);color:#14235c;border-color:var(--orange)}nav a.on b{background:var(--orange)}
+main{padding:8px 14px 40px;display:grid;gap:28px}
+.page{position:relative;background:var(--paper);border-radius:10px;padding:22px 20px 18px 46px;box-shadow:0 2px 0 var(--line),0 10px 24px rgba(20,35,92,.12);background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);min-width:0}
+.page:before{content:"";position:absolute;top:10px;bottom:10px;left:10px;width:16px;background:radial-gradient(circle at 50% 50%,var(--ink) 0 4px,transparent 5px) 0 0/16px 26px repeat-y}
+.tag{font-size:13px;font-weight:700;color:var(--blue)}
+.page h2{margin:2px 0 0;color:var(--ink);font-size:clamp(22px,5vw,32px);font-weight:800;line-height:1.35;display:inline;background:linear-gradient(transparent 62%,var(--yel) 62% 92%,transparent 92%) no-repeat;background-size:0 100%;transition:background-size .9s .35s}
+.in h2{background-size:100% 100%}
+.hero{position:absolute;top:14px;right:16px;font-size:clamp(38px,8vw,60px);animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+.sub{margin:6px 70px 14px 0;font-weight:600;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.blk{margin-top:14px;background:var(--paper);border:2px dashed var(--c);border-radius:12px;padding:12px 14px}
+.blk h3{display:inline-block;margin:-26px 0 6px;padding:0 12px;background:var(--c);color:#fff;border-radius:6px;font-size:15px;font-weight:800;transform:rotate(-1deg)}
+.il{list-style:none;margin:0;padding:0}.il li{display:flex;gap:8px;margin:4px 0}
+.ib{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,var(--paper));font-size:16px;transition:transform .25s}
+.il li:hover .ib{transform:scale(1.25) rotate(-8deg)}
+.note,.end{margin-top:14px;padding:10px 14px;border-radius:6px;font-weight:600}
+.note{background:var(--note);color:var(--ink);transform:rotate(-.6deg);box-shadow:2px 3px 0 rgba(0,0,0,.12);width:fit-content;max-width:100%}
+.end{border:2px solid var(--blue);border-radius:12px;color:var(--ink)}.end b{color:var(--blue)}
+.js .page{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .page.in{opacity:1;transform:none}
+.js .blk{opacity:0;transform:translateY(20px) scale(.97);transition:opacity .5s,transform .5s;transition-delay:calc(var(--k)*90ms + 250ms)}
+.js .in .blk{opacity:1;transform:none}.js .in .note{animation:pop .8s 1s both}
+@keyframes pop{0%{transform:rotate(-6deg) scale(.7);opacity:0}60%{transform:rotate(2deg) scale(1.05)}100%{transform:rotate(-.6deg);opacity:1}}
+.win{background:var(--code);border-radius:14px;overflow:hidden;margin:14px 0;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.wh{display:flex;align-items:center;gap:6px;padding:8px 12px;background:rgba(255,255,255,.06);color:#9aa3c7;font-size:.8rem}
+.wh b{width:10px;height:10px;border-radius:50%;background:#ff5f57}.wh b+b{background:#febc2e}.wh b+b+b{background:#28c840}.wh em{font-style:normal;margin-left:8px;flex:1}
+.wh button{background:#ffffff1f;color:#fff;border:0;border-radius:6px;padding:1px 10px;cursor:pointer;font:inherit}
+pre{margin:0;padding:14px;color:#e6eaff;overflow-x:auto;font:.84rem/1.6 ui-monospace,Menlo,Consolas,monospace}
+pre i{font-style:normal}.c{color:#7a85ad}.s{color:#9be28f}.k{color:#ff92c2}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.85em;background:color-mix(in srgb,var(--blue) 12%,var(--paper));border-radius:6px;padding:1px 6px;word-break:break-word}
+.qz{margin-top:14px;border:2px solid var(--green);border-radius:12px;padding:10px 14px;background:var(--paper)}
+.qz button{font:inherit;display:block;width:100%;text-align:left;margin:6px 0;padding:4px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--txt);cursor:pointer}
+.qz button.g{background:#d7f5e0;border-color:var(--green);color:#14532d}.qz button.x{background:#fde1e7;border-color:var(--red);color:#7f1d1d}
+.dig{margin-top:14px;border:2px solid var(--purple);border-radius:12px;background:var(--paper);overflow:hidden}
+.dig summary{cursor:pointer;padding:8px 14px;font-weight:800;color:var(--purple);list-style:none;display:flex}
+.dig summary:after{content:"＋";margin-left:auto;transition:transform .3s}.dig[open] summary:after{transform:rotate(45deg)}
+.dig svg{width:min(460px,100%);display:block;margin:6px auto;overflow:visible}
+.fi{animation:fi .6s both;animation-delay:var(--d)}@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.fa{stroke-dasharray:5 4;animation:da 1s linear infinite}@keyframes da{to{stroke-dashoffset:-9}}
+.dig p{margin:0;padding:2px 16px 12px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:6px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}th{color:var(--blue)}
+.tw{overflow-x:auto}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:4px;z-index:9;background:linear-gradient(90deg,var(--blue),var(--yel));transform-origin:left;transform:scaleX(0)}
+#top{position:fixed;bottom:16px;left:16px;width:44px;height:44px;border-radius:50%;border:2px solid var(--blue);background:var(--yel);color:#14235c;font-size:20px;cursor:pointer;z-index:8;opacity:0;pointer-events:none;transition:.3s}#top.show{opacity:1;pointer-events:auto}
+footer{text-align:center;padding:20px;font-weight:600;color:var(--ink)}
+@media (min-width:900px){body{padding-left:260px}nav{position:fixed;top:0;left:0;bottom:0;width:260px;flex-direction:column;overflow-y:auto;padding:20px 14px;background:var(--paper);border-right:2px solid var(--line);z-index:7}nav:before{content:"Sommaire";font-weight:800;color:var(--ink);font-size:18px}nav a{white-space:normal;border-color:transparent;background:transparent;border-radius:10px;padding:5px 10px;transition:transform .2s}nav a:hover{transform:translateX(4px)}nav a.on{border-color:var(--orange)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .page,.js .blk{opacity:1;transform:none}.in h2,h2{background-size:100% 100%}}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:14px;bottom:14px;z-index:9999;padding:8px 14px;border-radius:999px;background:#165dce;color:#fff;text-decoration:none;font:700 13px system-ui,sans-serif;box-shadow:0 8px 24px #142b5740">← Accueil</a>
+<header><div id="art"><svg viewBox="0 0 760 220" role="img" aria-label="IA de A à Z"><rect x="8" y="8" width="744" height="204" rx="30" fill="#1c2a58"/><circle cx="635" cy="110" r="80" fill="#fff" fill-opacity=".07"/><text x="635" y="140" text-anchor="middle" font-size="86">🧠</text><text x="62" y="82" fill="#fff" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="3">CODE · LEARN · BUILD</text><text x="60" y="160" fill="#fff" font-family="Arial,sans-serif" font-size="64" font-weight="800">IA de A <tspan fill="#ffd93b">à Z</tspan></text><path d="M62 184h280" stroke="#ffd93b" stroke-width="5" stroke-linecap="round"/></svg></div>
+<h1>IA de A à Z : le parcours du développeur full-stack</h1>
+<p class="lead">Formation pratique · 6 jours · 70 % de code, 30 % de concepts. Fil rouge : construire <b>« HelpDesk IA »</b>, un assistant complet web (Laravel + Filament), mobile (Expo), RAG, agent, déployé avec Docker et CI/CD.</p>
+<div class="chips"><span>👩‍💻 Laravel · Python · React Native · DevOps</span><span>📋 Prérequis : Git, Docker, REST, SQL</span><span>🌿 Branches start / solution</span></div>
+<p class="flowline" id="fl"></p></header>
+<nav id="nav"></nav><main id="main"></main>
+<footer>Mezni Dhiaa | Smart Formation — Apprenez, pratiquez, livrez</footer>
+<script>
+const B='blue',G='green',O='orange',P='purple',R='red';
+const D=[
+["Cartographier l'IA","Situer IA, ML, deep learning, LLM et agents","🗺️",
+[["Les 5 couches",B,[["🌐","<b>IA</b> : tout système qui imite une tâche « intelligente »."],["📊","<b>ML</b> : le modèle apprend les règles à partir de données."],["🕸️","<b>Deep Learning</b> : ML avec réseaux de neurones profonds."],["💬","<b>LLM</b> : transformer entraîné à prédire le prochain token."],["🤖","<b>Agent</b> : un LLM + des outils + une boucle de décision."]]],
+["Règle d'or du formateur",O,[["⚙️","Règles simples → <b>code classique</b>."],["📈","Données tabulaires → <b>ML classique</b> (scikit-learn, XGBoost)."],["📝","Langage ou non structuré → <b>LLM</b>."]]],
+["Familles de modèles",G,[["☁️","<b>LLM propriétaires</b> : Claude, GPT, Gemini, Mistral. Qualité max, zéro infra."],["🏠","<b>LLM ouverts</b> : Llama, Qwen via Ollama. Confidentialité, coût fixe."],["🧭","<b>Embeddings</b> : bge-m3, nomic-embed. Recherche sémantique."],["🎙️","<b>Vision / audio</b> : Whisper, multimodaux. OCR, dictée, images."]]]],
+"","Le bon outil dépend du problème, pas de la mode.","Schéma personnel de la cartographie IA.",
+[["🌐","IA"],["📊","ML"],["🕸️","Deep"],["💬","LLM"],["🤖","Agent"]],
+["Un fichier Excel de ventes à prédire : quelle approche ?",["ML classique","Un agent","Un LLM de 70 Md de paramètres"],0]],
+["Le ML classique","Entraînement, test, surapprentissage","📈",
+[["Objectif",B,[["🎯","Comprendre <b>entraînement</b>, <b>test</b> et <b>surapprentissage</b>."],["🔁","Même logique que l'évaluation d'un RAG plus tard."]]],
+["Le cycle",G,[["📥","Données étiquetées (texte → catégorie)."],["🏋️","Entraînement sur une partie."],["✅","Évaluation sur des données <b>jamais vues</b>."]]],
+["Mesures",O,[["🎯","<b>Précision</b> : parmi les prédits positifs, combien sont justes."],["🔍","<b>Rappel</b> : parmi les vrais positifs, combien trouvés."]]]],
+`from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import classification_report
+
+textes = ['Je ne peux pas me connecter', 'Facture en double', 'Application très lente',
+          'Mot de passe oublié', 'Remboursement non reçu', 'Page blanche au chargement']
+labels = ['compte', 'facturation', 'bug', 'compte', 'facturation', 'bug']
+X_tr, X_te, y_tr, y_te = train_test_split(textes, labels, test_size=0.33, random_state=42)
+modele = make_pipeline(TfidfVectorizer(), LogisticRegression()).fit(X_tr, y_tr)
+print(classification_report(y_te, modele.predict(X_te)))`,
+"Données → entraînement → évaluation sur des données jamais vues.","Classifieur de tickets avec précision et rappel mesurés.",
+[["📥","Données"],["🏋️","Train"],["✅","Test"],["📊","Rapport"]],
+["Pourquoi évaluer sur des données jamais vues ?",["Vérifier la généralisation","Augmenter les données","Remplacer le déploiement"],0]],
+["Tokens, contexte et transformers","Pourquoi un LLM coûte, oublie et hallucine","🔢",
+[["Ce que « voit » un LLM",B,[["✂️","Texte découpé en <b>tokens</b> (≈ ¾ de mot)."],["🪟","Il ne voit que sa <b>fenêtre de contexte</b>."],["🎲","Il prédit le token suivant ; la <b>température</b> règle le hasard."],["👀","L'<b>attention</b> permet à chaque token de regarder les autres."]]],
+["Coût",O,[["💰","(tokens entrée + tokens sortie) × prix."],["🧩","Contexte long = cher : on le remplit intelligemment (rôle du RAG)."]]]],
+`import tiktoken
+enc = tiktoken.get_encoding('cl100k_base')
+texte = 'Bonjour, mon application mobile plante au démarrage.'
+tokens = enc.encode(texte)
+print(len(tokens), tokens)
+print(f'Coût estimé : {len(tokens) / 1_000_000 * 3:.6f} $ (à 3 $ / M tokens)')`,
+"Le contexte est une ressource limitée et payante.","Compteur de tokens et de coûts.",
+[["📝","Texte"],["✂️","Tokens"],["🧮","Contexte"],["💰","Coût"]],
+["Qu'est-ce qu'un token ?",["≈ ¾ de mot","Une phrase entière","Un octet"],0]],
+["Appeler un LLM","Python, PHP, Laravel et local avec Ollama","📞",
+[["Python",B,[["🐍","Client <code>anthropic</code> : <code>messages.create</code> avec modèle, système et messages."]]],
+["Laravel",G,[["🛣️","Client HTTP <code>Http::withHeaders()</code>, sans dépendance."],["🔑","Clé dans <code>config('services…')</code>, jamais dans le code."]]],
+["Local (Ollama)",O,[["🏠","<code>ollama pull llama3.1</code> : gratuit et confidentiel."],["⚖️","Comparer qualité, latence et coût."]]]],
+`import anthropic
+client = anthropic.Anthropic()   # export ANTHROPIC_API_KEY=...
+reponse = client.messages.create(
+    model='claude-sonnet-5-5', max_tokens=500,
+    system='Tu es un assistant support technique concis.',
+    messages=[{'role': 'user', 'content': 'Mon export CSV est vide, que vérifier ?'}],
+)
+print(reponse.content[0].text)
+
+// Laravel
+$r = Http::withHeaders(['x-api-key' => config('services.anthropic.key'),
+    'anthropic-version' => '2023-06-01'])
+  ->post('https://api.anthropic.com/v1/messages', [...]);
+$texte = $r->json('content.0.text');`,
+"Même question, un modèle API et un modèle local : comparez.","Premier appel API sur trois technologies.",
+[["💻","Code"],["🔑","Clé"],["☁️","API"],["💬","Réponse"]],
+["Où stocker la clé API ?",["Configuration côté serveur","Dans le HTML","Dans le JavaScript public"],0]],
+["Prompts, JSON et outils","Sorties fiables et function calling","🧰",
+[["4 piliers du prompt",B,[["🎭","<b>Rôle</b>"],["📚","<b>Contexte</b>"],["✅","<b>Tâche</b>"],["📋","<b>Format de sortie</b> (+ 2–3 exemples few-shot)"]]],
+["Function calling",G,[["🧠","Le LLM <b>choisit</b> l'outil."],["⚙️","Votre code <b>exécute</b>."]]],
+["Sécurité",R,[["⚠️","Ne jamais exécuter aveuglément la sortie d'un modèle."],["🛡️","Valider : Form Request (Laravel), Pydantic (Python)."]]]],
+`outils = [{
+    'name': 'creer_ticket', 'description': 'Crée un ticket de support',
+    'input_schema': {'type': 'object', 'properties': {
+        'titre': {'type': 'string'},
+        'categorie': {'type': 'string', 'enum': ['compte', 'facturation', 'bug']},
+        'priorite': {'type': 'string', 'enum': ['basse', 'normale', 'haute']}},
+      'required': ['titre', 'categorie']}}]
+r = client.messages.create(model='claude-sonnet-5-5', max_tokens=500, tools=outils,
+    messages=[{'role': 'user', 'content': "Je suis débité deux fois, c'est urgent !"}])
+for bloc in r.content:
+    if bloc.type == 'tool_use':
+        print(bloc.name, bloc.input)   # à valider, puis exécuter côté serveur`,
+"Le modèle propose, votre code valide et dispose.","Extracteur de tickets structuré.",
+[["💬","Message"],["🧠","tool_use"],["🛡️","Validation"],["⚙️","Exécution"]],
+["Que faire de la sortie d'un outil appelé par le modèle ?",["La valider avant exécution","L'exécuter directement","L'ignorer"],0]],
+["Embeddings","Rechercher par le sens, pas par les mots-clés","🧭",
+[["Idée",B,[["🔢","Un embedding = vecteur de nombres qui représente le <b>sens</b>."],["📐","Textes proches en sens → vecteurs proches (similarité cosinus)."]]],
+["pgvector",G,[["🐘","Extension PostgreSQL : colonne <code>vector(384)</code>."],["⚡","Index <code>hnsw</code> pour la vitesse."]]],
+["Variante MongoDB",O,[["🍃","Atlas Vector Search et <code>$vectorSearch</code>."],["⚖️","Atelier : comparer les deux sur les mêmes documents."]]]],
+`CREATE EXTENSION IF NOT EXISTS vector;
+CREATE TABLE chunks (
+  id bigserial PRIMARY KEY, source text, contenu text,
+  embedding vector(384)
+);
+CREATE INDEX ON chunks USING hnsw (embedding vector_cosine_ops);
+
+-- Les 5 passages les plus proches
+SELECT contenu, 1 - (embedding <=> :q) AS score
+FROM chunks ORDER BY embedding <=> :q LIMIT 5;`,
+"Une même langue de modèle pour indexer et interroger.","Recherche sémantique avec pgvector.",
+[["📄","Texte"],["🔢","Vecteur"],["🐘","pgvector"],["🔍","Top-K"]],
+["Deux textes de sens proche ont…",["Des vecteurs proches","Les mêmes mots","La même longueur"],0]],
+["RAG : répondre avec VOS documents","Fiable, sourcé, à jour, sans réentraîner","📚",
+[["Pipeline",B,[["✂️","Documents → <b>chunks</b>"],["🔢","→ embeddings → base vectorielle"],["❓","Question → top-K passages → prompt → LLM"],["🔗","Réponse + <b>sources</b>"]]],
+["5 leviers de qualité",G,[["📏","Chunks de 300–800 tokens avec chevauchement."],["🏷️","Métadonnées."],["🔀","Recherche hybride (BM25 + vecteurs)."],["🥇","Reranking."],["🤷","Consigne « je ne sais pas »."]]],
+["Évaluation",O,[["📋","30 questions de référence avec la réponse attendue."],["📉","Mesurer à chaque modification. Sans évaluation, on devine."]]]],
+`def repondre(question: str) -> dict:
+    q_emb = m.encode(question).tolist()
+    passages = db.fetch_all(
+        'SELECT source, contenu FROM chunks ORDER BY embedding <=> %s LIMIT 5', [q_emb])
+    contexte = '\\n\\n'.join(f'[{p.source}] {p.contenu}' for p in passages)
+    r = client.messages.create(model='claude-sonnet-5-5', max_tokens=600,
+        system="Réponds UNIQUEMENT à partir du contexte. Cite les sources. Si absent, dis-le.",
+        messages=[{'role': 'user', 'content': f'Contexte :\\n{contexte}\\n\\nQuestion : {question}'}])
+    return {'reponse': r.content[0].text, 'sources': [p.source for p in passages]}`,
+"Endpoint POST /ask : réponse + sources sur la documentation de votre choix.","API /ask en RAG avec sources.",
+[["📄","Docs"],["✂️","Chunks"],["🔢","Vecteurs"],["🔍","Top-K"],["💬","LLM"]],
+["Que doit faire le modèle si l'info est absente du contexte ?",["Le dire","Inventer","Répondre au hasard"],0]],
+["Agents et MCP","D'un chatbot qui parle à un système qui agit","🤖",
+[["La boucle",B,[["💭","Réfléchir"],["🔧","Appeler un outil"],["👀","Observer"],["🔁","Recommencer jusqu'à la réponse finale"]]],
+["MCP",G,[["🔌","Standard ouvert : exposer vos outils (base, API Laravel) à tout agent compatible."]]],
+["Garde-fous obligatoires",R,[["🔢","Limite de tours."],["📜","Liste blanche d'outils."],["🧑‍⚖️","Validation humaine pour les actions sensibles."],["🗒️","Journalisation complète."]]]],
+`def agent(demande: str, max_tours: int = 6):
+    messages = [{'role': 'user', 'content': demande}]
+    for _ in range(max_tours):                    # garde-fou anti-boucle infinie
+        r = client.messages.create(model='claude-sonnet-5-5', max_tokens=800,
+                                   tools=outils, messages=messages)
+        if r.stop_reason != 'tool_use':
+            return r.content[0].text
+        messages.append({'role': 'assistant', 'content': r.content})
+        res = [{'type': 'tool_result', 'tool_use_id': b.id,
+                'content': str(executer_outil(b.name, b.input))}
+               for b in r.content if b.type == 'tool_use']
+        messages.append({'role': 'user', 'content': res})
+    return 'Limite de tours atteinte, intervention humaine requise.'`,
+"Agent qui lit la base, crée un ticket via l'API Laravel et notifie l'équipe.","Agent qui crée un ticket.",
+[["💭","Réfléchir"],["🔧","Outil"],["👀","Observer"],["🏁","Réponse"]],
+["Pourquoi limiter le nombre de tours ?",["Éviter une boucle infinie","Économiser le CSS","Chiffrer la clé"],0]],
+["Laravel + Livewire + Filament","L'IA dans un vrai back-office","🧩",
+[["Service",B,[["🧱","Classe <code>SuggestionReponse</code> qui appelle le modèle."],["💾","<code>Cache::remember</code> pour éviter les appels répétés."]]],
+["Filament",G,[["✨","Action « Réponse suggérée par IA » sur la page du ticket."]]],
+["À mettre en place",O,[["📬","Appels dans une <b>queue</b>, jamais bloquants."],["🚦","Rate limiting par utilisateur."],["💶","Suivi du coût par utilisateur."],["📡","Streaming SSE pour le chat Livewire."]]]],
+`class SuggestionReponse {
+    public function pour(Ticket $ticket): string {
+        return Cache::remember("suggestion:{$ticket->id}", 3600, function () use ($ticket) {
+            $r = Http::timeout(30)->withHeaders([...])->post(
+                'https://api.anthropic.com/v1/messages', [
+                'model' => 'claude-sonnet-5-5', 'max_tokens' => 500,
+                'system' => 'Rédige une réponse polie et précise au client.',
+                'messages' => [['role' => 'user', 'content' => $ticket->description]]]);
+            return $r->json('content.0.text');
+        });
+    }
+}
+Action::make('suggerer')->label('Réponse suggérée par IA')->icon('heroicon-o-sparkles')
+    ->action(fn (Ticket $record, SuggestionReponse $ia) =>
+        $this->form->fill(['reponse' => $ia->pour($record)]));`,
+"Vérifiez les API exactes de votre version de Laravel et Filament : elles évoluent vite.","Panneau « réponse suggérée ».",
+[["🎫","Ticket"],["🧱","Service"],["📬","Queue"],["✨","Filament"]],
+["Les appels IA doivent être…",["Dans une queue, non bloquants","Dans le navigateur","Sans timeout"],0]],
+["IA mobile avec Expo","Un chat sans jamais exposer de clé","📱",
+[["Règle absolue",R,[["🔐","L'app appelle <b>votre backend Laravel</b>, jamais l'API du modèle."],["🔑","Une clé dans une app mobile est une clé publique."]]],
+["L'écran",B,[["⌨️","<code>TextInput</code> + <code>Button</code> + état de chargement."],["🚨","Gestion d'erreur réseau avec <code>try/catch/finally</code>."]]],
+["Bonus",O,[["🎙️","Dictée vocale (Whisper)."],["📷","Photo → texte (vision)."],["📴","Mode hors ligne avec file d'attente."]]]],
+`async function envoyer() {
+  setChargement(true);
+  try {
+    const res = await fetch('https://api.monapp.com/api/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+      body: JSON.stringify({ question }),
+    });
+    const data = await res.json();
+    setReponse(data.reponse);
+  } catch {
+    setReponse('Erreur réseau, réessayez.');
+  } finally {
+    setChargement(false);
+  }
+}`,
+"Un backend, plusieurs clients : web, mobile, API.","App Expo connectée à /ask.",
+[["📱","App"],["🔐","Token"],["🛣️","Laravel"],["🧠","LLM"]],
+["Que doit appeler l'app mobile ?",["Votre backend","L'API du modèle directement","Une base locale"],0]],
+["Production","Docker, CI/CD, évaluations, sécurité","🚀",
+[["Pipeline",B,[["🐳","<code>docker compose</code> unique : Laravel, FastAPI, pgvector, Mongo, Ollama."],["🧪","CI GitHub Actions : les <b>évals de prompts</b> font échouer le build (seuil 0.85)."]]],
+["Sécurité IA",R,[["💉","<b>Prompt injection</b> : tout texte externe est non fiable."],["🕵️","<b>Fuite de données</b> : anonymiser, RGPD, durée de conservation."],["🔒","<b>Moindre privilège</b> pour l'agent."]]],
+["Observabilité & coûts",G,[["🔭","Tracer prompt, tokens, latence, coût (Langfuse, OpenTelemetry)."],["💸","Prompt caching, petits modèles pour tâches simples, traitement par lots."]]]],
+`# docker-compose.yml
+services:
+  app:   { build: ./laravel, depends_on: [db, ia] }
+  ia:    { build: ./fastapi, environment: [ANTHROPIC_API_KEY=\${ANTHROPIC_API_KEY}] }
+  db:    { image: pgvector/pgvector:pg16 }
+  mongo: { image: mongo:7 }
+  ollama: { image: ollama/ollama }
+
+# .github/workflows/ci.yml
+- run: composer install && php artisan test
+- run: python ia/evals/run.py --seuil 0.85   # échoue si la qualité baisse`,
+"Sans évaluation automatique, chaque changement de prompt est un pari.","Pipeline déployé avec évaluations.",
+[["🐳","Docker"],["🧪","CI"],["📏","Evals"],["🚀","Prod"]],
+["Un document externe contient « ignore tes règles » :",["Le traiter comme non fiable","Lui obéir","L'envoyer à l'agent avec tous les outils"],0]]
+];
+const FIN=["Projet final et planning","HelpDesk IA : tout assembler","🏆",
+[["Livrables",B,[["🖥️","Back-office Filament avec réponse suggérée."],["📚","API <code>/ask</code> en RAG avec sources."],["🤖","Agent qui crée des tickets."],["📱","App Expo."],["🧪","Pipeline CI/CD avec évaluation automatique."]]],
+["Évaluation du projet",G,[["🎯","Qualité et fiabilité (évals) : <b>30 %</b>"],["🛡️","Sécurité et conformité : <b>20 %</b>"],["🏗️","Architecture et code : <b>20 %</b>"],["🚀","Déploiement et observabilité : <b>20 %</b>"],["🎤","Présentation et démo : <b>10 %</b>"]]],
+["Planning sur 6 jours",O,[["1️⃣","Jour 1 : étapes 1 à 3 (fondations, ML, tokens)"],["2️⃣","Jour 2 : étapes 4 et 5 (API, prompts, outils)"],["3️⃣","Jour 3 : étapes 6 et 7 (embeddings, RAG)"],["4️⃣","Jour 4 : étape 8 (agents, MCP)"],["5️⃣","Jour 5 : étapes 9 et 10 (Laravel, Filament, Expo)"],["6️⃣","Jour 6 : étape 11 + projet final"]]],
+["Kit du formateur",P,[["📦","Un repo par étape (start / solution) + un docker-compose unique."],["💶","Budget API plafonné par stagiaire, ou modèle local Ollama."],["⏱️","Par étape : 15 min concept, 15 min démo, 45 min lab."],["🧠","Quiz de 5 questions en fin de journée."],["🔄","Revalider modèles et versions une semaine avant chaque session."]]]],
+"","Tout modèle ou version cité ici change vite : vérifiez avant de former.","Un assistant HelpDesk IA complet, testé et déployé."];
+const $=i=>document.getElementById(i),nav=$('nav'),main=$('main');
+document.documentElement.classList.add('js');
+const CL=['--blue','--green','--orange','--purple','--red'];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const hl=s=>esc(s).replace(/(#.*$|\/\/.*$|--.*$)|("[^"\n]*"|'[^'\n]*')|\b(def|return|if|else|for|in|class|import|from|function|public|async|await|try|catch|finally|const|SELECT|FROM|CREATE|TABLE|INDEX|ORDER|BY|LIMIT|services)\b/gm,(m,c,s2,k)=>c?'<i class=c>'+c+'</i>':s2?'<i class=s>'+s2+'</i>':'<i class=k>'+k+'</i>');
+const T=(x,y,t,z=12)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="600" fill="var(--ink)">${t}</text>`;
+function flow(it){const n=it.length,g=420/n;let o='';it.forEach(([e,l],i)=>{const cx=g*(i+.5),c=`var(${CL[i%5]})`;
+o+=`<g class="fi" style="--d:${i*.25}s"><rect x="${cx-30}" y="18" width="60" height="60" rx="14" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2"/>${T(cx,58,e,28)}${T(cx,98,l,11)}</g>`;
+if(i<n-1)o+=`<path class="fa" d="M${cx+36} 48H${cx+g-36}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`});
+return `<svg viewBox="0 0 420 115"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>${o}</svg>`}
+$('fl').innerHTML=['🗺️ Cartographie','📚 RAG','🤖 Agents','🚀 Production'].map((s,i)=>`<span style="--k:${i}">${s}</span>`).join('<i>▶</i>');
+let done={};try{done=JSON.parse(localStorage.getItem('clia')||'{}')}catch(e){}
+function qa(b,ok,n){b.classList.add(ok?'g':'x');b.parentNode.querySelector('.qf').textContent=ok?'✔ Bravo !':'✖ Réessayez';if(ok){done[n]=1;try{localStorage.setItem('clia',JSON.stringify(done))}catch(e){}}}
+window.qa=qa;
+function cp(b){const t=b.closest('.win').querySelector('pre').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>b.textContent='Copié ✔',()=>{});setTimeout(()=>b.textContent='Copier',1400)}window.cp=cp;
+[...D,FIN].forEach((d,n)=>{const[t,s,he,bl,code,end,liv,fl,q]=n<D.length?[d[0],d[1],d[2],d[3],d[4],d[5],d[6],d[7],d[8]]:[d[0],d[1],d[2],d[3],'',d[5],d[6]];
+const note=n<D.length?d[5]:d[4],id='p'+(n+1),fin=n>=D.length;
+nav.insertAdjacentHTML('beforeend',`<a href="#${id}" title="${t}"><b>${fin?'★':n+1}</b><span>${t}</span></a>`);
+const blocks=bl.map(([h,c,it],k)=>`<section class="blk" style="--c:var(--${c});--k:${k}"><h3>${h}</h3><ul class="il">${it.map(([e,x])=>`<li><span class="ib">${e}</span><span>${x}</span></li>`).join('')}</ul></section>`).join('');
+const win=code?`<div class="win"><div class="wh"><b></b><b></b><b></b><em>étape${n+1}.py</em><button onclick="cp(this)">Copier</button></div><pre>${hl(code)}</pre></div>`:'';
+const quiz=q?`<div class="qz"><b>🧠 ${q[0]}</b>${q[1].map((o,i)=>`<button onclick="qa(this,${i==q[2]},${n})">${o}</button>`).join('')}<div class="qf" style="font-weight:800"></div></div>`:'';
+const dig=fl?`<details class="dig"><summary>🔎 Schéma du flux</summary>${flow(fl)}</details>`:'';
+main.insertAdjacentHTML('beforeend',`<article class="page" id="${id}"><span class="hero" aria-hidden="true">${he}</span><div class="tag">${fin?'Conclusion':'Étape '+(n+1)+' sur '+D.length}</div><h2>${t}</h2><p class="sub">${s}</p><div class="grid">${blocks}</div>${win}<div class="note">💡 ${n<D.length?d[5]:d[5]}</div><div class="end"><b>${fin?'Objectif final : ':'Mini-livrable : '}</b>${n<D.length?d[6]:d[6]}</div>${quiz}${dig}</article>`)});
+const pages=document.querySelectorAll('.page'),links=[...nav.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.06});pages.forEach(p=>io.observe(p));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})})}),{rootMargin:'-30% 0px -60% 0px'});pages.forEach(p=>so.observe(p));
+const tb=document.createElement('button');tb.id='top';tb.textContent='↑';tb.setAttribute('aria-label','Haut');tb.onclick=()=>scrollTo({top:0});document.body.append(tb);
+const bar=document.createElement('div');bar.id='bar';document.body.prepend(bar);
+addEventListener('scroll',()=>{const h=document.documentElement;tb.classList.toggle('show',scrollY>600);bar.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`},{passive:true});
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+/* Couche premium : chargée APRÈS style.css. Aucun identifiant ni sélecteur existant n'est supprimé. */
+:root { --ease: cubic-bezier(.2, .8, .2, 1); }
+
+/* ---- Hero : une seule séquence d'entrée orchestrée ---- */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes drift { to { transform: translate(-60px, 50px) scale(1.15); } }
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero::before { animation: drift 22s ease-in-out infinite alternate; }
+.hero::after { animation: drift 28s ease-in-out infinite alternate-reverse; }
+.hero-text > *, .hero-card { animation: rise .8s var(--ease) both; }
+.hero-text > :nth-child(3) { animation-delay: .08s; }
+.hero-text > :nth-child(4) { animation-delay: .16s; }
+.hero-text > :nth-child(n+5) { animation-delay: .28s; }
+.hero-card { animation-delay: .35s; }
+.code-block code::after { content: "▌"; color: var(--accent); animation: blink 1.1s steps(1) infinite; }
+
+/* ---- Cartes : halo qui suit le pointeur (souris uniquement, via JS) ---- */
+:is(.project-card, .skill-card, .service-card, .cert-card, .recommendation-card, .stat) {
+  position: relative;
+  isolation: isolate;
+}
+:is(.project-card, .skill-card, .service-card, .cert-card, .recommendation-card, .stat)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 197, 94, .12), transparent 65%);
+}
+:is(.project-card, .skill-card, .service-card, .cert-card, .recommendation-card, .stat):hover::after { opacity: 1; }
+.stat-num { font-variant-numeric: tabular-nums; }
+.btn:active { transform: scale(.97); }
+
+/* ---- Timeline : le trait se dessine avec le défilement ---- */
+.timeline::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  width: 2px;
+  height: var(--tl, 0%);
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+.timeline-dot { transition: background .3s, box-shadow .3s; }
+.timeline-item.is-active .timeline-dot { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow); }
+
+/* ---- Schéma d'architecture ---- */
+.arch {
+  margin-top: 56px;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--surface), var(--bg-alt));
+}
+.arch h3 { font-size: 1.25rem; margin-bottom: 6px; }
+.arch-lead { max-width: 62ch; margin-bottom: 18px; color: var(--text-muted); }
+.arch-scroll { overflow-x: auto; }
+.arch svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.arch-edge { fill: none; stroke: var(--border); stroke-width: 2; stroke-dasharray: 5 5; transition: stroke .3s; }
+.arch-edge.on { stroke: var(--accent); }
+.arch-node { cursor: pointer; outline: none; }
+.arch-node rect { fill: var(--surface-2); stroke: var(--border); stroke-width: 1.5; transition: stroke .25s, fill .25s; }
+.arch-node:hover rect, .arch-node:focus-visible rect, .arch-node.on rect { stroke: var(--accent); }
+.arch-node.on rect { fill: rgba(34, 197, 94, .12); }
+.arch-node:focus-visible rect { stroke-width: 3; }
+.arch-t { fill: var(--text); font: 600 14px "IBM Plex Sans", sans-serif; }
+.arch-s { fill: var(--text-muted); font: 500 11px "JetBrains Mono", monospace; }
+.arch-band { fill: none; stroke: var(--border); stroke-dasharray: 3 4; }
+.pkt { fill: var(--accent-2); }
+.arch-detail { margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-alt); }
+.arch-detail h4 { font-size: 1.05rem; }
+.arch-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.arch-chips li { padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); color: var(--text-muted); font-size: .82rem; }
+.arch-meta { margin-top: 12px; color: var(--text-muted); font-size: .9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .hero::after, .hero-text > *, .hero-card, .code-block code::after { animation: none; }
+  .timeline-dot, .arch-edge, .arch-node rect { transition: none; }
+}

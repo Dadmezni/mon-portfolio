@@ -44,6 +44,10 @@
     'ragHistoire.html': { level: 0, time: '2 h', lang: 'FR', fmt: 'Cours' },
     'embedding.html': { level: 1, time: '2 h', lang: 'FR', fmt: 'Cours' },
     'prompts.html': { level: 0, time: '2 h', lang: 'FR', fmt: 'Cours' },
+    'agents-ia.html': { level: 1, time: '3 h', lang: 'FR', fmt: 'Cours', badge: 'Nouveau' },
+    'Claude.html': { level: 0, time: '2 h', lang: 'AR / FR', fmt: 'Cours', badge: 'Nouveau' },
+    'IA-de-A-a-Z.html': { level: 2, time: '6 jours', lang: 'FR', fmt: 'Cours', badge: 'Nouveau' },
+    'Laravel-IA.html': { level: 1, time: 'À votre rythme', lang: 'FR', fmt: 'Cours', badge: 'Nouveau' },
     'laravelCours.html': { level: 1, time: '10 h', lang: 'FR', fmt: 'Cours' },
     'devopsCours.html': { level: 1, time: '6 h', lang: 'FR', fmt: 'Cours' },
     'Docker.html': { level: 1, time: '4 h', lang: 'AR / FR', fmt: 'Cours' },
@@ -75,7 +79,10 @@
     { cat: 'ia', title: "Histoire de l'IA et du RAG", href: 'ragHistoire.html', slogan: "🦕 Dinosaure : pour comprendre demain, remontez le fil d'hier.", desc: "Les grandes étapes qui ont mené de l'IA classique au RAG." },
     { cat: 'ia', title: 'Embeddings', href: 'embedding.html', slogan: "🧭 Boussole : quand les mots deviennent des coordonnées.", desc: "Comprendre les représentations vectorielles et leur rôle dans la recherche sémantique." },
     { cat: 'ia', title: 'Technologies et prompts', href: 'prompts.html', slogan: "🦜 Perroquet : posez la bonne question, obtenez la bonne réponse.", desc: "Outils d'IA générative et bonnes pratiques pour écrire des prompts efficaces." },
-
+    { cat: 'ia', title: 'Agents IA', href: 'agents-ia.html', slogan: "🤖 De la demande à l'action : concevez votre premier agent IA.", desc: "Comprendre les agents IA, leurs outils, leur mémoire et leurs limites grâce à un cas pratique guidé." },
+    { cat: 'ia', title: 'Claude : Projects et Artifacts', href: 'Claude.html', slogan: "✳️ Étoile : organisez votre travail, une conversation après l'autre.", desc: "Créer des projets, écrire des instructions, importer des fichiers et utiliser les Artifacts avec Claude." },
+    { cat: 'ia', title: 'IA de A à Z : parcours développeur', href: 'IA-de-A-a-Z.html', slogan: "🧠 De l'IA aux applications concrètes, construisez votre assistant complet.", desc: "Formation pratique de 6 jours autour d'un assistant avec Laravel, mobile, RAG, agents, Docker et CI/CD." },
+    { cat: 'ia', title: 'Créer une application Laravel avec l’IA', href: 'Laravel-IA.html', slogan: "🤖 Intégrez l'IA à Laravel, des appels API aux agents.", desc: "Apprendre à connecter un modèle, créer des agents et intégrer mémoire et RAG dans une application Laravel." },
     // Développement web
     { cat: 'web', title: 'Cours Laravel', href: 'laravelCours.html', slogan: "Du code élégant, des applications solides.", icon: 'laravel', desc: "Les bases de Laravel et la structure d'une application, étape par étape." },
     { cat: 'web', title: 'DevOps : fondamentaux et CI/CD', href: 'devopsCours.html', slogan: "Codez, livrez, recommencez, sans friction.", icon: 'devops', desc: "Initiation aux pratiques DevOps : automatisation, déploiement et CI/CD." },

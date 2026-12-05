@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laravel + IA : créer une application intelligente</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#e9edf5;--paper:#fdfdfb;--line:#dbe3f2;--ink:#14235c;--txt:#2b3557;--blue:#1f3fa0;--green:#2e9e57;--orange:#ee8a1f;--purple:#6a3fb5;--red:#d6335b;--yel:#ffd93b;--note:#fff3a6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1226;--paper:#182142;--line:#26325c;--ink:#dfe7ff;--txt:#c3cdee;--note:#6b5f1c}}
+:root[data-theme="dark"]{--bg:#0c1226;--paper:#182142;--line:#26325c;--ink:#dfe7ff;--txt:#c3cdee;--note:#6b5f1c}
+html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Cairo,Tahoma,Arial,sans-serif;line-height:1.7}
+header{text-align:center;padding:28px 16px 8px}
+header h1{margin:0;color:var(--ink);font-size:clamp(24px,5vw,38px);font-weight:800}
+header p{margin:4px 0 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--bg)}
+nav a{flex:none;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink);border:2px solid var(--blue);border-radius:99px;padding:2px 12px;background:var(--paper)}
+nav a:focus-visible,nav a:hover{background:var(--yel);color:#14235c}
+main{max-width:none;width:100%;margin:0;padding:8px 14px 40px;display:grid;gap:28px}
+.page{position:relative;background:var(--paper);border-radius:10px;padding:22px 22px 18px 20px;padding-right:44px;box-shadow:0 2px 0 var(--line),0 10px 24px rgba(20,35,92,.12);background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+.page:before{content:"";position:absolute;top:10px;bottom:10px;right:10px;width:16px;background:radial-gradient(circle at 50% 50%,var(--ink) 0 4px,transparent 5px) 0 0/16px 26px repeat-y}
+.brand{font-size:13px;font-weight:600;color:var(--blue)}
+.page h2{margin:2px 0 0;color:var(--ink);font-size:clamp(24px,5vw,34px);font-weight:800;line-height:1.35;display:inline;background:linear-gradient(transparent 62%,var(--yel) 62% 92%,transparent 92%)}
+.sub{margin:6px 0 14px;font-weight:600;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.blk{background:var(--paper);border:2px dashed var(--c);border-radius:12px;padding:12px 14px}
+.blk h3{display:inline-block;margin:-26px 0 6px;padding:0 12px;background:var(--c);color:#fff;border-radius:6px;font-size:15px;font-weight:800;transform:rotate(-1deg)}
+.blk ul,.blk ol{margin:0;padding:0 18px 0 0}
+.blk li{margin:3px 0}
+.blk li::marker{color:var(--c);font-weight:800}
+.blk{margin-top:14px}
+.note,.end{margin-top:14px;padding:10px 14px;border-radius:6px;font-weight:600}
+.note{background:var(--note);color:var(--ink);transform:rotate(-.6deg);box-shadow:2px 3px 0 rgba(0,0,0,.12);width:fit-content;max-width:100%}
+.end{border:2px solid var(--blue);border-radius:12px;color:var(--ink)}
+.end b{color:var(--blue)}
+footer{text-align:center;padding:20px;font-weight:600;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:4px;z-index:9;background:linear-gradient(90deg,var(--blue),var(--yel));transform-origin:right;transform:scaleX(0)}
+.hero{position:absolute;top:14px;left:16px;font-size:clamp(42px,9vw,64px);animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+.il{list-style:none;padding:0!important}
+.il li{display:flex;gap:8px;align-items:flex-start}
+.ib{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,var(--paper));font-size:19px;transition:transform .25s}
+.il li:hover .ib{transform:scale(1.25) rotate(-8deg)}
+.flow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 2px;margin-top:6px}
+.st{flex:1 1 92px;min-width:92px;max-width:170px;text-align:center}
+.ico{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 4px;border-radius:16px;background:color-mix(in srgb,var(--c) 14%,var(--paper));border:2px solid var(--c);font-size:36px;transition:transform .25s}
+.st:hover .ico{transform:translateY(-4px) rotate(-6deg) scale(1.08)}
+.num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:800}
+.st b{display:block;font-size:13px;line-height:1.4;color:var(--ink)}
+.st small{display:block;font-size:11.5px;line-height:1.45}
+.ar{align-self:center;margin-top:-30px;color:var(--c);font-style:normal;font-size:14px;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(-6px)}}
+.js .page{opacity:0;transform:translateY(36px) rotate(.5deg);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .page.in{opacity:1;transform:none}
+.js .page h2{background-repeat:no-repeat;background-size:0 100%;background-position:right;transition:background-size .9s .35s}
+.js .page.in h2{background-size:100% 100%}
+.js .blk{opacity:0;transform:translateY(22px) scale(.97);transition:opacity .5s,transform .5s;transition-delay:calc(var(--k)*90ms + 250ms)}
+.js .in .blk{opacity:1;transform:none}
+.js .st{opacity:0;transform:scale(.6);transition:opacity .4s,transform .45s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i)*110ms + 500ms)}
+.js .in .st{opacity:1;transform:none}
+.js .in .note{animation:pop .8s 1s both}
+@keyframes pop{0%{transform:rotate(-6deg) scale(.7);opacity:0}60%{transform:rotate(2deg) scale(1.05)}100%{transform:rotate(-.6deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.js .page,.js .blk,.js .st,.hero,.ar,.js .in .note{animation:none;transition:none;opacity:1;transform:none}.js .page h2{background-size:100% 100%}}
+#art svg{width:min(760px,100%);height:auto;display:block;margin:0 auto 12px;filter:drop-shadow(0 12px 24px rgba(20,35,92,.16))}
+.nd{transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-in-out infinite}
+@keyframes pl{50%{transform:scale(1.4)}}
+.flowline{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin:8px 0 0;font-weight:600;color:var(--ink)}
+.flowline span{background:var(--paper);border:2px solid var(--blue);border-radius:99px;padding:0 12px}
+.flowline i{color:var(--orange);font-style:normal}
+nav a.on{background:var(--yel);color:#14235c;border-color:var(--orange)}
+@media (min-width:900px){
+html{scroll-padding-top:16px}
+body{padding-right:250px}
+nav{position:fixed;top:0;right:0;bottom:0;width:250px;flex-direction:column;align-items:stretch;overflow-y:auto;overflow-x:hidden;gap:6px;padding:20px 14px;background:var(--paper);border-left:2px solid var(--line);z-index:7}
+nav:before{content:attr(data-t);font-weight:800;color:var(--ink);font-size:18px;padding:0 4px 6px}
+nav a{border-radius:10px;padding:4px 12px;border-width:2px;font-size:14px;transition:transform .2s}
+nav a:hover{transform:translateX(-4px)}
+}
+@media (prefers-reduced-motion:reduce){.nd{animation:none}}
+
+nav a{display:flex;align-items:center;gap:8px;white-space:nowrap}
+nav a b{display:inline-grid;place-items:center;flex:none;min-width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:800}
+nav a.on b{background:var(--orange)}
+nav a.home{border-style:dashed;justify-content:center}
+@media (min-width:900px){
+nav a{white-space:normal;line-height:1.4;padding:7px 12px;border-color:transparent;background:transparent}
+nav a.on{border-color:var(--orange)}
+nav a.home{border-color:var(--blue);margin-bottom:6px}
+}
+#bar{background-size:200% 100%;animation:sh 3s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.dig{margin-top:14px;border:2px solid var(--purple);border-radius:12px;background:var(--paper);overflow:hidden}
+.dig summary{cursor:pointer;padding:8px 14px;font-weight:800;color:var(--purple);list-style:none;display:flex;align-items:center;gap:8px}
+.dig summary::-webkit-details-marker{display:none}
+.dig summary:after{content:"＋";margin-inline-start:auto;transition:transform .3s}
+.dig[open] summary:after{transform:rotate(45deg)}
+.dig p{margin:0;padding:4px 16px 12px;animation:dg .5s}
+@keyframes dg{from{opacity:0;transform:translateY(-8px)}}
+.js .in .blk:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 8px 18px rgba(20,35,92,.15)}
+.st .ico{animation:gl 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*.45s)}
+@keyframes gl{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}}
+.flowline span{animation:fl 3s ease-in-out infinite}
+.flowline span:nth-of-type(2){animation-delay:.5s}
+.flowline span:nth-of-type(3){animation-delay:1s}
+@keyframes fl{50%{background:var(--yel);color:#14235c;transform:translateY(-3px)}}
+#top{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:16px;width:44px;height:44px;border-radius:50%;border:2px solid var(--blue);background:var(--yel);color:#14235c;font-size:20px;cursor:pointer;z-index:8;opacity:0;pointer-events:none;transform:scale(.6);transition:.3s}
+#top.show{opacity:1;pointer-events:auto;transform:none}
+@media (prefers-reduced-motion:reduce){.st .ico,.flowline span,#bar,.dig p{animation:none}}
+.dig ul{margin:0;padding:4px 34px 12px 16px;animation:dg .5s}
+.dig li{margin:4px 0}
+.dig li::marker{color:var(--purple)}
+@media (prefers-reduced-motion:reduce){.dig ul{animation:none}}
+.fg{margin:8px 16px 0}
+.fg svg{width:min(460px,100%);display:block;margin:0 auto;overflow:visible}
+.fi{animation:fi .6s both;animation-delay:var(--d)}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.fa{stroke-dasharray:5 4;animation:da 1s linear infinite}
+@keyframes da{to{stroke-dashoffset:-9}}
+.sl{animation:sl 3s ease-in-out infinite}
+@keyframes sl{0%,10%{transform:translate(0,0)}50%{transform:translate(64px,0)}90%,100%{transform:translate(64px,64px)}}
+@media (prefers-reduced-motion:reduce){.fi,.fa,.sl{animation:none}}
+code{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:.85em;background:color-mix(in srgb,var(--blue) 12%,var(--paper));border-radius:6px;padding:1px 6px;word-break:break-word}
+
+header{position:relative}
+.lg{position:absolute;top:12px;left:12px;z-index:10;border:2px solid var(--blue);background:var(--yel);color:#14235c;border-radius:99px;padding:2px 14px;font:800 14px Cairo,sans-serif;cursor:pointer}
+html[dir=ltr] .lg{left:auto;right:12px}
+.qz{margin-top:14px;border:2px solid var(--green);border-radius:12px;padding:10px 14px;background:var(--paper)}
+.qz b{color:var(--ink)}
+.qz button{font:inherit;display:block;width:100%;text-align:start;margin:6px 0;padding:4px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--txt);cursor:pointer}
+.qz button.g{background:#d7f5e0;border-color:var(--green);color:#14532d}.qz button.x{background:#fde1e7;border-color:var(--red);color:#7f1d1d}
+.qf{font-weight:800;color:var(--ink)}
+html[dir=ltr] .page{padding:22px 20px 18px 44px}
+html[dir=ltr] .page:before{right:auto;left:10px}
+html[dir=ltr] .hero{left:auto;right:16px}
+html[dir=ltr] .blk ul,html[dir=ltr] .blk ol{padding:0 0 0 18px}
+html[dir=ltr] #bar{transform-origin:left}
+html[dir=ltr] #top{left:auto;right:16px}
+html[dir=ltr] .js .page h2{background-position:left}
+html[dir=ltr] .dig ul{padding:4px 16px 12px 34px}
+@media (min-width:900px){html[dir=ltr] body{padding:0 0 0 250px}html[dir=ltr] nav{right:auto;left:0;border-left:0;border-right:2px solid var(--line)}html[dir=ltr] nav a:hover{transform:translateX(4px)}}
+.lg{display:none}.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;max-width:760px;margin:16px auto 0}.kp div{background:var(--paper);border:2px solid var(--c);border-radius:14px;padding:8px;text-align:center;font-weight:600}.kp b{display:block;font-size:2rem;font-weight:800;color:var(--c);line-height:1.1}.kp span{font-size:1.3rem}pre.cd{background:#0b1020;color:#e6eaff;border-radius:12px;padding:12px 14px;margin:8px 0;overflow-x:auto;direction:ltr;text-align:left;font:.82rem/1.55 ui-monospace,Consolas,monospace;white-space:pre}.blk:has(pre){grid-column:1/-1}.il li>span:last-child{min-width:0;flex:1}</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;right:14px;bottom:14px;z-index:9999;padding:8px 14px;border-radius:999px;background:#165dce;color:#fff;text-decoration:none;font:700 13px system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 8px 24px #142b5740">← Accueil</a>
+<header><button class="lg" id="lg"></button><div id="art"><svg viewBox="0 0 760 220" role="img" aria-label="Laravel + IA" direction="ltr"><rect x="8" y="8" width="744" height="204" rx="30" fill="#1c2a58"/><circle cx="635" cy="110" r="80" fill="#fff" fill-opacity=".07"/><g fill="#ffd93b"><circle class="nd" cx="590" cy="75" r="7"/><circle class="nd" style="animation-delay:.4s" cx="590" cy="145" r="7"/><circle class="nd" style="animation-delay:.8s" cx="680" cy="110" r="9"/></g><g stroke="#ffd93b" stroke-opacity=".5"><line x1="590" y1="75" x2="680" y2="110"/><line x1="590" y1="145" x2="680" y2="110"/></g><text x="635" y="50" text-anchor="middle" font-size="40">🤖</text><text x="62" y="95" fill="#fff" font-family="Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="3">CODE · LEARN · BUILD</text><text x="60" y="170" fill="#fff" font-family="Arial,sans-serif" font-size="68" font-weight="800">Laravel <tspan fill="#ffd93b">+ IA</tspan></text><path d="M62 190h280" stroke="#ffd93b" stroke-width="5" stroke-linecap="round"/></svg></div><h1 id="h1"></h1><p class="flowline" id="fl"></p><div class="kp" id="kp"></div></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer id="ft"></footer>
+<script>
+const B='blue',G='green',O='orange',P='purple',R='red';
+let L=1;
+const x=s=>{const p=s.split('|');return p[L]??p[0]};
+const D=[
+["Comprendre l'IA","LLM, tokens et prompts : le vocabulaire de base",[
+["C'est quoi un LLM ?",B,["Un modèle de langage entraîné sur d'énormes quantités de texte pour prédire le token suivant","Claude, GPT et Gemini sont des LLM : ils génèrent texte, code et résumés"]],
+["Les termes clés",G,["<code>Token</code> : morceau de texte facturé, environ 3 à 4 caractères","<code>Prompt</code> : texte envoyé, avec un rôle système et le message utilisateur","<code>Contexte</code> : nombre maximal de tokens par requête"]],
+["Les réglages",O,["<code>temperature</code> proche de 0 : réponses stables, proche de 1 : variées","<code>max_tokens</code> limite la longueur de la réponse et donc le coût"]],
+["Les limites",R,["Hallucination : réponse fausse dite avec assurance","Le modèle est stateless : on renvoie tout l'historique à chaque requête"]]],
+"Le modèle ne sait pas, il calcule la suite la plus probable : vérifiez toujours.","LLM + tokens + prompt = la base de toute application IA.",
+["Un token n'est pas un mot : « bonjour » peut en faire 1 à 3.","Plus le contexte est long, plus la requête coûte cher."],
+[['👤','Question'],['✂️','Tokens'],['🧠','LLM'],['💬','Réponse']],
+["Que signifie « stateless » ?",["Le modèle ne garde aucun souvenir entre deux requêtes","Le modèle est gratuit","Le modèle est hors ligne"],0]],
+["Architecture de l'application","MVC + un service dédié à l'IA",[
+["Le modèle MVC",B,["Route : associe une URL à une action","Contrôleur : valide la requête et renvoie la réponse","Vue Blade : affiche l'interface"]],
+["Le service IA",G,["Classe <code>AiService</code> qui parle à l'API du fournisseur","On change de fournisseur sans toucher au contrôleur"]],
+["Pourquoi séparer ?",O,["Séparation des responsabilités : code testable et réutilisable","Le container injecte le service automatiquement (injection de dépendances)"]]],
+"Un contrôleur doit rester fin : la logique IA vit dans le service.","Route → Contrôleur → Service → API : chaque couche a un rôle.",
+["Le service container de Laravel crée et injecte les objets pour vous.","Un Model Eloquent représente une table de la base."],
+[['🛣️','Route'],['🎮','Contrôleur'],['🔌','Service IA'],['☁️','API']],
+["Où placer l'appel à l'API d'IA ?",["Dans un service dédié","Dans le JavaScript du navigateur","Dans le fichier CSS"],0]],
+["Installation et clé API","Un projet prêt en 3 commandes",[
+["Créer le projet",B,["<code>composer create-project laravel/laravel assistant-ia</code>","<code>php artisan serve</code> lance le serveur sur <code>localhost:8000</code>","Prérequis : PHP 8.2+, Composer, SQLite ou MySQL"],1],
+["Configurer la clé",G,["Dans <code>.env</code> : <code>AI_API_KEY</code>, <code>AI_MODEL</code>, <code>AI_BASE_URL</code>","Dans <code>config/services.php</code> : <code>'ai' => ['key' => env('AI_API_KEY')]</code>","Lire avec <code>config('services.ai.key')</code>"]],
+["Erreurs fréquentes",R,["Commiter le fichier <code>.env</code> sur GitHub","Appeler <code>env()</code> hors de config : renvoie null après <code>config:cache</code>"]]],
+"Vérifiez le nom exact du modèle dans la documentation du fournisseur.","La clé reste dans .env, se lit via config() et n'apparaît jamais dans le navigateur.",
+["Tout fournisseur (Anthropic, OpenAI, Gemini) fonctionne par POST JSON avec la clé en en-tête.","Faites tourner la clé immédiatement si elle fuite."],
+[['📦','Composer'],['🏗️','create-project'],['🔑','.env'],['🚀','serve']],
+["Comment lire la clé API en toute sécurité ?",["config('services.ai.key')","En dur dans le contrôleur","Dans le JavaScript"],0]],
+["Le service IA","Appeler l'API avec le client HTTP de Laravel",[
+["Le client Http",B,["<code>Http::withHeaders([...])->post($url, $payload)</code>","Basé sur Guzzle, intégré à Laravel"]],
+["Robustesse",G,["<code>timeout(60)</code> abandonne après 60 secondes","<code>retry(2, 500)</code> réessaie 2 fois avec 500 ms de pause","<code>$response->failed()</code> détecte les erreurs HTTP"]],
+["La charge utile",O,["<code>model</code>, <code>max_tokens</code>, <code>system</code> et <code>messages</code>","<code>messages</code> : tableau de <code>['role' => 'user', 'content' => '...']</code>","Lire la réponse avec <code>$response->json('content.0.text')</code>"]]],
+"Le format de la réponse change selon le fournisseur : adaptez uniquement AiService.","Un service = timeout + retry + gestion d'erreur + lecture du JSON.",
+["Lancez une exception claire si l'API échoue, puis affichez un message à l'utilisateur.","Journalisez avec <code>Log::error()</code> pour déboguer."],
+[['📝','messages'],['📡','Http::post'],['⏱️','retry'],['🧾','JSON']],
+["Que fait <code>retry(2, 500)</code> ?",["Réessaie 2 fois avec 500 ms de pause","Attend 2 minutes","Supprime la requête"],0]],
+["Route, contrôleur et vue","L'interface de chat de bout en bout",[
+["La route",B,["<code>Route::post('/chat', [ChatController::class, 'send'])</code>","<code>->middleware('throttle:10,1')</code> : 10 requêtes par minute (rate limiting)"]],
+["Le contrôleur",G,["<code>$request->validate(['message' => 'required&#124;string&#124;max:2000'])</code>","Injecte <code>AiService $ai</code> en paramètre","Renvoie <code>response()->json(['reply' => $reply])</code>"]],
+["La vue Blade",O,["<code>fetch('/chat')</code> avec l'en-tête <code>X-CSRF-TOKEN</code>","Afficher avec <code>textContent</code>, jamais <code>innerHTML</code> (XSS)"]]],
+"Sans jeton CSRF, Laravel répond 419 à vos requêtes POST.","Valider, appeler le service, répondre en JSON : le contrôleur reste court.",
+["Le CSRF empêche un site tiers d'envoyer des requêtes à votre place.","La limite de 2000 caractères protège votre budget."],
+[['🖱️','Clic'],['📡','fetch POST'],['🎮','Contrôleur'],['💬','Réponse']],
+["Quel code HTTP signale un jeton CSRF manquant ?",["419","200","301"],0]],
+["Mémoriser les conversations","Eloquent, migrations et historique",[
+["Les tables",B,["<code>php artisan make:model Conversation -m</code> et <code>Message -m</code>","Colonnes : <code>conversation_id</code>, <code>role</code>, <code>content</code>"]],
+["Les relations",G,["<code>hasMany</code> : une conversation a plusieurs messages","<code>constrained()->cascadeOnDelete()</code> supprime les messages avec la conversation"]],
+["Renvoyer l'historique",O,["<code>latest()->take(20)->get()->reverse()</code> garde les 20 derniers messages","Limiter l'historique réduit le coût et évite de dépasser le contexte"]]],
+"Le rôle vaut toujours user ou assistant : respectez cette convention.","Stocker chaque message, puis renvoyer les derniers à chaque requête.",
+["<code>php artisan migrate</code> applique les migrations, <code>migrate:rollback</code> annule la dernière.","Résumez les anciens échanges pour économiser des tokens."],
+[['💬','Message'],['🗄️','Eloquent'],['📚','Historique'],['🧠','LLM']],
+["Pourquoi sauvegarder l'historique ?",["Le modèle n'a pas de mémoire","Pour ralentir l'appli","Pour changer la couleur"],0]],
+["Prompts, streaming et queues","Mieux demander, mieux afficher",[
+["Un bon prompt",B,["Rôle, contexte, tâche, format de sortie, limites","Few-shot : ajouter 2 ou 3 exemples pour guider le style","Chain of thought : demander un raisonnement étape par étape"]],
+["Le streaming",G,["Affiche la réponse mot par mot via SSE (Server-Sent Events)","<code>response()->stream()</code> côté serveur, ReadableStream côté navigateur"]],
+["Les queues",O,["<code>php artisan make:job</code> crée une tâche longue","<code>dispatch()</code> l'envoie, <code>queue:work</code> l'exécute en arrière-plan"]]],
+"Demandez un format précis (liste, JSON) pour obtenir des réponses exploitables.","Prompt structuré + streaming + jobs = application fluide.",
+["Pour du JSON, exigez les clés exactes puis lisez avec <code>json_decode</code>.","Le driver database suffit pour démarrer les queues."],
+[['🎭','Rôle'],['📋','Tâche'],['📤','Format'],['⚡','Streaming']],
+["Que permet le streaming ?",["Afficher la réponse pendant sa génération","Chiffrer la base","Supprimer le cache"],0]],
+["Embeddings et RAG","Répondre à partir de vos propres documents",[
+["Les embeddings",B,["Un embedding est un vecteur qui représente le sens d'un texte","Textes proches : vecteurs proches (similarité cosinus)"]],
+["Le RAG",G,["Retrieval-Augmented Generation : récupérer des extraits, puis générer","Réduit les hallucinations et évite le fine-tuning"]],
+["Les étapes",O,["Découper : documents en chunks de 300 à 500 mots","Indexer : embeddings stockés dans PostgreSQL avec <code>pgvector</code>","Interroger : récupérer les 3 à 5 extraits les plus proches"],1]],
+"Dites au modèle : « réponds uniquement avec les extraits, sinon dis je ne sais pas ».","Chunks + vecteurs + recherche + prompt = réponses fondées sur vos données.",
+["Le fine-tuning modifie le modèle : plus coûteux et moins flexible que le RAG.","Gardez un léger chevauchement entre les chunks."],
+[['📄','Documents'],['✂️','Chunks'],['🧭','Vecteurs'],['🔎','Recherche']],
+["Quel est le rôle du RAG ?",["Fournir des extraits pertinents au modèle","Compresser les images","Remplacer Laravel"],0]],
+["Agents IA avec Laravel 13", "Le Laravel AI SDK : de l'installation à l'agent en production", [["Qu'est-ce qu'un agent ?", B, ["Un LLM qui peut utiliser des outils (fonction PHP, requête en base, API) pour accomplir une tâche, au lieu de seulement répondre par du texte", "Il décide seul quel outil appeler, lit le résultat, puis formule la réponse", "Laravel 13 (PHP 8.3 minimum) inclut le Laravel AI SDK : API unifiée pour texte, agents, embeddings, audio, images et bases vectorielles"]], ["Les 6 étapes", G, ["Installer : composer require laravel/ai", "Configurer : clé API et fournisseur", "Créer l'agent : instructions et interfaces", "Ajouter un outil : l'agent peut agir", "Appeler : route protégée avec prompt()", "Aller plus loin : JSON, mémoire, RAG, queue"], 1], ["Étape 1 : installer le SDK", B, ["Le SDK s'installe avec Composer, puis on publie sa configuration et ses migrations", "La migration crée <code>agent_conversations</code> et <code>agent_conversation_messages</code> pour stocker les conversations", "<pre class=\"cd\">composer require laravel/ai\nphp artisan vendor:publish --provider=\"Laravel\\Ai\\AiServiceProvider\"\nphp artisan migrate</pre>"]], ["Étape 2 : configurer le fournisseur", G, ["Dans <code>config/ai.php</code>, chaque fournisseur a un <code>driver</code>, une <code>key</code> lue depuis <code>env()</code> et une <code>url</code> optionnelle", "Le SDK gère OpenAI, Anthropic, Gemini et d'autres avec la même interface : changer de fournisseur ne change pas le code de l'agent", "<pre class=\"cd\"># .env\nANTHROPIC_API_KEY=votre_cle_secrete</pre>", "<pre class=\"cd\">// config/ai.php\n'providers' => [\n    'anthropic' => [\n        'driver' => 'anthropic',\n        'key'    => env('ANTHROPIC_API_KEY'),\n        'url'    => env('ANTHROPIC_URL'),\n    ],\n],</pre>"]], ["Étape 3 : créer l'agent", O, ["Une classe d'agent définit le prompt système (instructions), le contexte des messages, les outils et le schéma de sortie", "Vérifiez les noms exacts dans la doc : <code>php artisan make:agent</code> génère ce fichier", "<pre class=\"cd\">&lt;?php\nnamespace App\\Ai\\Agents;\n\nuse Laravel\\Ai\\Contracts\\Agent;\nuse Laravel\\Ai\\Contracts\\HasTools;\nuse Laravel\\Ai\\Promptable;\n\nclass SupportAgent implements Agent, HasTools\n{\n    use Promptable;\n\n    public function instructions(): string\n    {\n        return 'Tu es un agent de support. Réponds en français, de façon courte et polie. '\n             . 'Utilise les outils pour vérifier une commande avant de répondre.';\n    }\n\n    public function tools(): iterable\n    {\n        return [ new \\App\\Ai\\Tools\\OrderStatus ];\n    }\n}</pre>", "<code>Conversational</code> : l'agent reçoit l'historique des messages", "<code>HasTools</code> : l'agent peut appeler des outils", "<code>HasStructuredOutput</code> : l'agent renvoie du JSON selon un schéma"]], ["Étape 4 : lui donner un outil", P, ["C'est l'outil qui fait de l'agent un agent : il décrit à quoi il sert pour que le modèle sache quand l'appeler, puis exécute le code PHP", "Le modèle appelle l'outil, reçoit son résultat, puis formule la réponse", "<pre class=\"cd\">// app/Ai/Tools/OrderStatus.php (à adapter à la doc de votre version)\n// description : « Donne le statut d'une commande à partir de son numéro »\n// paramètre   : order_id (entier)\n// handle()    : Order::find($order_id)?->status ?? 'introuvable'</pre>"]], ["Étape 5 : appeler l'agent", B, ["Un agent se lance avec un seul appel : <code>prompt()</code>, puis on convertit la réponse en chaîne", "La réponse permet aussi d'inspecter l'usage de tokens, le fournisseur et le modèle", "<pre class=\"cd\">use App\\Ai\\Agents\\SupportAgent;\n\nRoute::post('/agent', function (Request $request) {\n    $request->validate(['message' => 'required&#124;string&#124;max:2000']);\n\n    $response = SupportAgent::make()->prompt($request->message);\n\n    return ['reply' => (string) $response];\n})->middleware(['auth', 'throttle:10,1']);</pre>"]], ["Étape 6 : aller plus loin", G, ["Sortie structurée : avec <code>HasStructuredOutput</code>, <code>schema()</code> définit le format, par exemple <code>feedback</code> en texte et <code>score</code> en entier de 1 à 10", "Mémoire : avec <code>Conversational</code>, <code>messages()</code> renvoie l'historique, par exemple les 50 derniers messages de l'utilisateur", "RAG : Laravel 13 ajoute la recherche vectorielle native et les embeddings, donc un outil peut chercher dans vos documents avec PostgreSQL et <code>pgvector</code>", "Tâches longues : exécuter l'agent dans une queue, avec <code>Queue::route(...)</code> pour choisir la file"]], ["Points de vigilance", R, ["Sécurité : donnez à l'agent le minimum d'outils, validez les paramètres de chaque outil et vérifiez les droits de l'utilisateur dans le code de l'outil, pas dans le prompt", "Coûts : limitez le nombre d'étapes, les requêtes (<code>throttle</code>) et la taille de l'historique", "Version : le SDK évolue vite, vérifiez laravel.com/docs/13.x/ai-sdk avant de présenter. Le code est un squelette à tester"]]], "Le code ci-dessus est un squelette : exécutez-le et adaptez les noms de classes à votre version avant la démo.", "Agent = instructions + outils + mémoire, appelé par un simple prompt().", ["Pour apprendre en vidéo : la série « Ship AI with Laravel » de Laravel News compte 11 épisodes (Laravel 13, AI SDK, Livewire v4, PostgreSQL et pgvector).", "Les modules 3 et 4 montrent l'appel manuel à l'API : le SDK le remplace par une interface unifiée."], [["📝", "Instructions"], ["🧰", "Outils"], ["🤖", "Agent"], ["💬", "Réponse"]], ["Qu'est-ce qui distingue un agent d'un simple chat ?", ["Il peut appeler des outils pour agir", "Il est toujours gratuit", "Il n'utilise pas de modèle"], 0]],
+["Sécurité et coûts","Protéger la clé, les données et le budget",[
+["Les risques",R,["Fuite de la clé API : appels uniquement côté serveur","Prompt injection : l'utilisateur essaie de contourner vos consignes","XSS : échapper les sorties avec <code>{{ }}</code>"]],
+["Les protections",G,["<code>throttle</code> et <code>auth</code> contre les abus","Validation stricte et limite de longueur","N'envoyez pas de données sensibles sans nécessité"]],
+["Maîtriser les coûts",O,["Facturation : tokens d'entrée plus tokens de sortie","Limiter l'historique, <code>max_tokens</code> et mettre en cache avec <code>Cache::remember</code>"]]],
+"Fixez une limite de dépense sur votre compte fournisseur.","Clé secrète + validation + limites = application sûre et économique.",
+["Traitez toute sortie du modèle comme non fiable.","Surveillez l'usage dans le tableau de bord du fournisseur."],
+[['🔑','Clé'],['🛡️','Validation'],['⏳','Limites'],['💰','Budget']],
+["Où doit rester la clé API ?",["Côté serveur","Dans le HTML","Dans un commentaire public"],0]],
+["Tests et déploiement","Livrer avec confiance",[
+["Les tests",B,["<code>Http::fake()</code> simule l'API : test gratuit et rapide","<code>$this->postJson('/chat', [...])->assertOk()</code>","<code>php artisan test</code> lance la suite"]],
+["La production",G,["<code>APP_ENV=production</code> et <code>APP_DEBUG=false</code>","<code>composer install --no-dev</code> puis <code>php artisan optimize</code>","<code>php artisan migrate --force</code>"],1],
+["L'hébergement",O,["VPS avec Nginx, Docker, Render ou Laravel Cloud","Variables AI_* dans le panneau de l'hébergeur"]]],
+"Ne déployez jamais avec APP_DEBUG=true : il expose des informations sensibles.","Tester sans la vraie API, déployer avec debug désactivé et clé hors du code.",
+["Supervisor garde le worker de queue actif.","Préparez la démo : testez tout le parcours avant la présentation."],
+[['✅','Tests'],['⚙️','optimize'],['☁️','Hébergeur'],['🎉','En ligne']],
+["Quel outil simule l'API dans les tests ?",["Http::fake()","dd()","php artisan serve"],0]]
+];
+const HE=['🧠','🏗️','🔑','🔌','🎮','🗄️','💬','🔎','🤖','🛡️','🚀'],CL=['--blue','--green','--orange','--purple','--red'];
+const IC=[[/agent|outil/i,'🤖'],[/erreur|risque|limites|fuite/i,'⚠️'],[/token|prompt|llm|contexte|termes/i,'🧠'],[/route|contrôleur|vue|blade|mvc/i,'🎮'],[/clé|sécurité|protection|csrf/i,'🔐'],[/table|relation|historique|base|eloquent|mémoire/i,'🗄️'],[/embedding|rag|chunk|étapes/i,'🔎'],[/test|production|hébergement|déploi/i,'🚀'],[/http|api|service|client|robustesse|charge/i,'🔌'],[/coût|budget|limite|réglage/i,'💰'],[/streaming|queue|bon prompt/i,'⚡'],[/créer|configurer|installation/i,'📦'],[/idée|pourquoi/i,'💡']];
+const ic=t=>{for(const[r,e]of IC)if(r.test(t))return e;return null};
+const $=i=>document.getElementById(i),nav=$('nav'),main=$('main');
+document.documentElement.classList.add('js');
+const TX=(a,y,t,z=12)=>`<text x="${a}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="600" fill="var(--ink)">${t}</text>`;
+function flow(it){const n=it.length,g=420/n;let o='';
+ it.forEach(([e,l],i)=>{const c=`var(${CL[i%5]})`,cx=L?g*(i+.5):420-g*(i+.5),d=L?1:-1;
+  o+=`<g class="fi" style="--d:${i*.25}s"><rect x="${cx-30}" y="18" width="60" height="60" rx="14" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2"/>${TX(cx,58,e,28)}${TX(cx,98,x(l),11)}</g>`;
+  if(i<n-1)o+=`<path class="fa" d="M${cx+d*36} 48H${cx+d*(g-36)}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`});
+ return `<svg viewBox="0 0 420 115" direction="ltr"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>${o}</svg>`}
+function qa(b,ok){b.classList.add(ok?'g':'x');b.parentNode.querySelector('.qf').textContent=ok?(L?'✔ Bravo !':'✔ أحسنت!'):(L?'✖ Réessayez':'✖ حاول مرة أخرى')}
+let io,so;
+function render(){
+ const H=document.documentElement;H.lang=L?'fr':'ar';H.dir=L?'ltr':'rtl';
+ document.title='Laravel + IA : créer une application intelligente';
+ $('h1').textContent='Créer une application Laravel avec l\'IA';
+ $('lg').textContent=L?'ع':'FR';$('lg').setAttribute('aria-label',L?'العربية':'Français');
+ $('fl').innerHTML=['🛣️ Route','🎮 Controller','🔌 AiService','🧠 LLM'].map(s=>`<span style="direction:ltr">${s}</span>`).join(`<i>${L?'▶':'◀'}</i>`);
+ $('ft').textContent='Dhiaa Mezni | Smart Formation — Laravel + IA';
+ nav.dataset.t=L?'Sommaire':'المواضيع';nav.innerHTML='';main.innerHTML='';
+ D.forEach((d,n)=>{const[t,s,bl,note,end,dg,fl,q]=d,id='p'+(n+1);
+  nav.insertAdjacentHTML('beforeend',`<a href="#${id}" title="${x(t)}"><b>${n+1}</b><span>${x(t)}</span></a>`);
+  const blocks=bl.map(([h,c,it,ol],k)=>{let body;
+   if(ol)body=`<div class="flow">${it.map((z,j)=>{const[a,...r]=x(z).split(/[:：]/);const d2=r.join(':').trim();return `<div class="st" style="--i:${j}"><span class="ico">${ic(z)||'⭐'}</span><span class="num">${j+1}</span><b>${d2?a:x(z)}</b>${d2?`<small>${d2}</small>`:''}</div>`}).join(`<i class="ar">${L?'▶':'◀'}</i>`)}</div>`;
+   else body=`<ul class="il">${it.map(z=>`<li><span class="ib">${ic(z)||'✦'}</span><span>${x(z)}</span></li>`).join('')}</ul>`;
+   return `<section class="blk" style="--c:var(--${c});--k:${k}"><h3>${ic(h)||''} ${x(h)}</h3>${body}</section>`}).join('');
+  const quiz=`<div class="qz"><b>🧠 ${x(q[0])}</b>${q[1].map((o,i)=>`<button onclick="qa(this,${i==q[2]})">${x(o)}</button>`).join('')}<div class="qf"></div></div>`;
+  main.insertAdjacentHTML('beforeend',`<article class="page" id="${id}"><span class="hero" aria-hidden="true">${HE[n]}</span><h2>${x(t)}</h2><p class="sub">${x(s)}</p><figure class="fg" style="margin:4px 0 16px"><span class="tag" style="color:var(--blue);font-weight:800">Schéma</span>${flow(fl)}</figure><div class="grid">${blocks}</div><div class="note">💡 ${x(note)}</div><div class="end"><b>${L?'À retenir : ':'الخلاصة: '}</b>${x(end)}</div>${quiz}<details class="dig"><summary>🔎 ${L?'Aller plus loin':'تعمّق أكثر'}</summary><ul>${dg.map(z=>`<li>${x(z)}</li>`).join('')}</ul></details></article>`)});
+ io&&io.disconnect();so&&so.disconnect();
+ const pages=document.querySelectorAll('.page');
+ if('IntersectionObserver' in window){io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});pages.forEach(p=>io.observe(p))}else pages.forEach(p=>p.classList.add('in'));
+ const links=[...nav.querySelectorAll('a')];
+ so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})})}),{rootMargin:'-30% 0px -60% 0px'});pages.forEach(p=>so.observe(p));
+}
+const tb=document.createElement('button');tb.id='top';tb.textContent='↑';tb.setAttribute('aria-label','Top');tb.onclick=()=>scrollTo({top:0});document.body.append(tb);addEventListener('scroll',()=>tb.classList.toggle('show',scrollY>600),{passive:true});
+const bar=document.createElement('div');bar.id='bar';document.body.prepend(bar);
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`},{passive:true});
+render();
+(function(){var n=D.length,it=0;D.forEach(function(d){d[2].forEach(function(b){it+=b[2].length})});
+var S=[['📚',n,'modules','--blue'],['💡',it,'notions','--green'],['🧠',n,'quiz','--orange'],['🗺️',n,'schémas','--purple']];
+$('kp').innerHTML=S.map(function(s){return '<div style="--c:var('+s[3]+')"><span>'+s[0]+'</span><b data-n="'+s[1]+'">0</b>'+s[2]+'</div>'}).join('');
+var red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.kp b').forEach(function(e){var v=+e.dataset.n;if(red){e.textContent=v;return}var t0=null;(function f(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/1100);e.textContent=Math.round(v*p);if(p<1)requestAnimationFrame(f)})(performance.now())})})();
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CodeLab – دورة تدريبية في Claude</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9edf5;--paper:#fdfdfb;--line:#dbe3f2;--ink:#14235c;--txt:#2b3557;--blue:#1f3fa0;--green:#2e9e57;--orange:#ee8a1f;--purple:#6a3fb5;--red:#d6335b;--yel:#ffd93b;--note:#fff3a6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1226;--paper:#182142;--line:#26325c;--ink:#dfe7ff;--txt:#c3cdee;--note:#6b5f1c}}
+:root[data-theme="dark"]{--bg:#0c1226;--paper:#182142;--line:#26325c;--ink:#dfe7ff;--txt:#c3cdee;--note:#6b5f1c}
+html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Cairo,Tahoma,Arial,sans-serif;line-height:1.7}
+header{position:relative;text-align:center;padding:28px 16px 8px}
+header h1{margin:0;color:var(--ink);font-size:clamp(24px,5vw,38px);font-weight:800}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--bg)}
+nav a{flex:none;display:flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink);border:2px solid var(--blue);border-radius:99px;padding:2px 12px;background:var(--paper)}
+nav a:focus-visible,nav a:hover{background:var(--yel);color:#14235c}
+nav a b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px}
+nav a.on{background:var(--yel);color:#14235c;border-color:var(--orange)}nav a.on b{background:var(--orange)}
+main{width:100%;padding:8px 14px 40px;display:grid;gap:28px}
+.page{position:relative;background:var(--paper);border-radius:10px;padding:22px 44px 18px 20px;box-shadow:0 2px 0 var(--line),0 10px 24px rgba(20,35,92,.12);background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+.page:before{content:"";position:absolute;top:10px;bottom:10px;right:10px;width:16px;background:radial-gradient(circle at 50% 50%,var(--ink) 0 4px,transparent 5px) 0 0/16px 26px repeat-y}
+.page h2{margin:2px 0 0;color:var(--ink);font-size:clamp(24px,5vw,34px);font-weight:800;line-height:1.35;display:inline;background:linear-gradient(transparent 62%,var(--yel) 62% 92%,transparent 92%)}
+.hero{position:absolute;top:14px;left:16px;font-size:clamp(42px,9vw,64px)}
+.sub{margin:6px 0 14px;font-weight:600;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.blk{margin-top:14px;background:var(--paper);border:2px dashed var(--c);border-radius:12px;padding:12px 14px}
+.blk h3{display:inline-block;margin:-26px 0 6px;padding:0 12px;background:var(--c);color:#fff;border-radius:6px;font-size:15px;font-weight:800;transform:rotate(-1deg)}
+.il{list-style:none;margin:0;padding:0}
+.il li{display:flex;gap:8px;align-items:flex-start;margin:3px 0}
+.ib{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,var(--paper));font-size:19px}
+.flow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 2px;margin-top:6px}
+.st{flex:1 1 92px;min-width:92px;max-width:170px;text-align:center}
+.ico{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 4px;border-radius:16px;background:color-mix(in srgb,var(--c) 14%,var(--paper));border:2px solid var(--c);font-size:36px}
+.num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:800}
+.st b{display:block;font-size:13px;line-height:1.4;color:var(--ink)}
+.ar{align-self:center;margin-top:-30px;color:var(--c);font-style:normal}
+.note,.end{margin-top:14px;padding:10px 14px;border-radius:6px;font-weight:600}
+.note{background:var(--note);color:var(--ink);transform:rotate(-.6deg);box-shadow:2px 3px 0 rgba(0,0,0,.12);width:fit-content;max-width:100%}
+.end{border:2px solid var(--blue);border-radius:12px;color:var(--ink)}.end b{color:var(--blue)}
+.dig{margin-top:14px;border:2px solid var(--purple);border-radius:12px;background:var(--paper);overflow:hidden}
+.dig summary{cursor:pointer;padding:8px 14px;font-weight:800;color:var(--purple);list-style:none;display:flex;gap:8px}
+.dig summary::-webkit-details-marker{display:none}
+.dig summary:after{content:"＋";margin-inline-start:auto;transition:transform .3s}
+.dig[open] summary:after{transform:rotate(45deg)}
+.dig ul{margin:0;padding:4px 34px 12px 16px}.dig li::marker{color:var(--purple)}
+.fg{margin:8px 16px 0}.fg svg{width:min(460px,100%);display:block;margin:0 auto;overflow:visible}
+.fi{animation:fi .6s both;animation-delay:var(--d)}@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.fa{stroke-dasharray:5 4;animation:da 1s linear infinite}@keyframes da{to{stroke-dashoffset:-9}}
+.qz{margin-top:14px;border:2px solid var(--green);border-radius:12px;padding:10px 14px;background:var(--paper)}
+.qz b{color:var(--ink)}
+.qz button{font:inherit;display:block;width:100%;text-align:start;margin:6px 0;padding:4px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--txt);cursor:pointer}
+.qz button.g{background:#d7f5e0;border-color:var(--green);color:#14532d}.qz button.x{background:#fde1e7;border-color:var(--red);color:#7f1d1d}
+.qf{font-weight:800;color:var(--ink)}
+.flowline{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin:8px 0 0;font-weight:600;color:var(--ink)}
+.flowline span{background:var(--paper);border:2px solid var(--blue);border-radius:99px;padding:0 12px}.flowline i{color:var(--orange);font-style:normal}
+#art svg{width:min(760px,100%);height:auto;display:block;margin:0 auto 12px}
+code{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:.85em;background:color-mix(in srgb,var(--blue) 12%,var(--paper));border-radius:6px;padding:1px 6px}
+footer{text-align:center;padding:20px;font-weight:600;color:var(--ink)}
+.lg{position:absolute;top:12px;left:12px;z-index:10;border:2px solid var(--blue);background:var(--yel);color:#14235c;border-radius:99px;padding:2px 14px;font:800 14px Cairo,sans-serif;cursor:pointer}
+html[dir=ltr] .lg{left:auto;right:12px}
+html[dir=ltr] .page{padding:22px 20px 18px 44px}html[dir=ltr] .page:before{right:auto;left:10px}html[dir=ltr] .hero{left:auto;right:16px}
+html[dir=ltr] .dig ul{padding:4px 16px 12px 34px}
+.js .page{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.js .page.in{opacity:1;transform:none}
+.home{position:fixed;right:14px;bottom:14px;z-index:9999;padding:8px 14px;border-radius:999px;background:#165dce;color:#fff;text-decoration:none;font:700 13px system-ui,sans-serif;box-shadow:0 8px 24px #142b5740}
+@media (min-width:900px){
+html{scroll-padding-top:16px}body{padding-right:250px}
+nav{position:fixed;top:0;right:0;bottom:0;width:250px;flex-direction:column;align-items:stretch;overflow-y:auto;gap:6px;padding:20px 14px;background:var(--paper);border-left:2px solid var(--line);z-index:7}
+nav:before{content:attr(data-t);font-weight:800;color:var(--ink);font-size:18px;padding:0 4px 6px}
+nav a{white-space:normal;border-color:transparent;background:transparent;border-radius:10px;padding:7px 12px}nav a.on{border-color:var(--orange)}
+html[dir=ltr] body{padding:0 0 0 250px}html[dir=ltr] nav{right:auto;left:0;border-left:0;border-right:2px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .page{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="home" href="index.html">العودة إلى الصفحة الرئيسية</a>
+<header><button class="lg" id="lg"></button><div id="art"><svg viewBox="0 0 760 220" role="img" aria-label="Claude" direction="ltr"><rect x="8" y="8" width="744" height="204" rx="30" fill="#1c2a58"/><circle cx="635" cy="110" r="80" fill="#fff" fill-opacity=".07"/><text x="635" y="142" text-anchor="middle" font-size="90" fill="#ffd93b" font-family="monospace" font-weight="800">✳</text><text x="62" y="95" fill="#fff" font-family="Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="3">CLAUDE · AI TRAINING</text><text x="60" y="170" fill="#fff" font-family="Arial,sans-serif" font-size="72" font-weight="800">Cla<tspan fill="#ffd93b">ude</tspan></text><path d="M62 190h280" stroke="#ffd93b" stroke-width="5" stroke-linecap="round"/></svg></div><h1 id="h1"></h1><p class="flowline" id="fl"></p></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer id="ft"></footer>
+<script>
+const B='blue',G='green',O='orange',P='purple',R='red';
+let L=0;try{L=localStorage.getItem('cl13')=='fr'?1:0}catch(e){}
+const x=s=>{const p=s.split('|');return p[L]??p[0]};
+const D=[
+["مدخل إلى Claude|Introduction à Claude","فهم المساعد الذكي وما يمكنه فعله|Comprendre l’assistant et ses possibilités",[
+["ما Claude؟|Qu’est-ce que Claude ?",B,["Claude مساعد ذكاء اصطناعي طوّرته شركة Anthropic، ويمكنه فهم اللغة الطبيعية والتفاعل معها|Claude est un assistant d’intelligence artificielle développé par Anthropic, capable de comprendre et de traiter le langage naturel","يمكنه المساعدة في الكتابة والتلخيص والشرح والتحليل والبرمجة وتوليد الأفكار|Il peut aider à rédiger, résumer, expliquer, analyser, programmer et trouver des idées","تختلف الإمكانات المتاحة بحسب النموذج والخطة والأدوات المفعّلة|Les fonctionnalités disponibles dépendent du modèle, de l’offre et des outils activés"]],
+["كيف تتفاعل معه؟|Comment interagir avec lui ?",G,["اكتب طلبك في خانة المحادثة بلغة واضحة ومباشرة|Saisissez une demande claire et directe dans la conversation","قدّم السياق والهدف والجمهور وشكل النتيجة المطلوبة|Précisez le contexte, l’objectif, le public et le format souhaité","تابع الحوار واطلب التعديل أو التوضيح عند الحاجة|Poursuivez l’échange et demandez des ajustements si nécessaire"]],
+["ما الذي ينبغي تذكّره؟|À retenir",O,["قد يخطئ Claude أو يقدّم معلومات غير دقيقة؛ تحقّق من المعلومات المهمة|Claude peut se tromper ou fournir des informations inexactes ; vérifiez les informations importantes","لا تشارك كلمات المرور أو البيانات السرية أو المعلومات الشخصية الحساسة|Ne partagez pas de mots de passe, de secrets ni de données personnelles sensibles"]]],
+"تعامل مع Claude بوصفه مساعدًا يدعم عملك، لا مصدرًا معصومًا من الخطأ.|Considérez Claude comme un assistant, et non comme une source infaillible.","طلب واضح + سياق كافٍ + مراجعة النتيجة = استخدام أفضل.|Une demande claire + un bon contexte + une vérification = un meilleur usage.",
+["ابدأ بمهمة صغيرة، مثل تلخيص فقرة أو شرح مفهوم، ثم حسّن طلبك تدريجيًا.|Commencez par une petite tâche, comme résumer un paragraphe ou expliquer une notion.","اطلب من Claude أن يذكر ما لا يعرفه أو ما يحتاج إلى توضيح.|Demandez à Claude de signaler ce qu’il ignore ou ce qui nécessite une précision."],
+[['💬','اكتب طلبًا|Écrire'],['🧭','حدّد الهدف|Définir'],['✨','احصل على مساعدة|Obtenir'],['🔎','تحقّق|Vérifier']],
+["ما أفضل طريقة للتعامل مع Claude؟|Quelle est la meilleure manière d’utiliser Claude ?",["اعتباره مصدرًا لا يخطئ|Le considérer infaillible","تقديم طلب واضح ومراجعة النتيجة|Formuler une demande claire et vérifier le résultat","إرسال كلمات المرور إليه|Lui envoyer ses mots de passe"],1]],
+["صياغة الطلبات الفعّالة|Rédiger des prompts efficaces","حوّل فكرتك إلى تعليمات واضحة|Transformer une idée en consignes claires",[
+["عناصر الطلب الجيد|Les éléments d’une bonne demande",B,["المهمة: ما الذي تريد من Claude إنجازه؟|La tâche : que voulez-vous que Claude réalise ?","السياق: ما المعلومات التي يحتاج إليها لفهم الموقف؟|Le contexte : quelles informations lui permettent de comprendre ?","الدور والجمهور: لمن يكتب، وبأي مستوى؟|Le rôle et le public : pour qui écrit-il et à quel niveau ?","الشكل: قائمة أم جدول أم رسالة أم خطة؟|Le format : liste, tableau, message ou plan ?","القيود: الطول والنبرة واللغة وما يجب تجنّبه|Les contraintes : longueur, ton, langue et éléments à éviter"]],
+["مثال عملي|Exemple pratique",G,["طلب عام: «اشرح الطاقة»|Demande vague : « Explique l’énergie »","طلب أفضل: «اشرح مفهوم الطاقة لتلميذ في المرحلة الإعدادية باللغة العربية الفصحى، في 150 كلمة، مع مثالين من الحياة اليومية وثلاثة أسئلة قصيرة»|Demande améliorée : « Explique l’énergie à un collégien en arabe standard, en 150 mots, avec deux exemples du quotidien et trois questions courtes »"]],
+["حسّن النتيجة بالحوار|Améliorer par itération",O,["اطلب مثالًا إضافيًا أو تبسيط المصطلحات|Demandez un exemple supplémentaire ou des termes plus simples","اطلب إعادة التنظيم في جدول أو خطوات مرقّمة|Demandez une présentation en tableau ou en étapes numérotées","حدّد بدقة ما ينبغي تغييره بدل إعادة الطلب من البداية|Précisez ce qui doit changer au lieu de tout recommencer"]]],
+"لا تكتفِ بذكر الموضوع؛ اشرح المهمة والسياق وشكل الإجابة.|Ne donnez pas seulement un sujet : précisez la tâche, le contexte et le format.","كلما كانت تعليماتك محددة، زادت فرصة الحصول على نتيجة مناسبة.|Plus vos consignes sont précises, plus le résultat a des chances de répondre à votre besoin.",
+["يمكنك أن تطلب من Claude طرح أسئلة توضيحية قبل البدء إذا كان السياق ناقصًا.|Vous pouvez demander à Claude de poser des questions avant de commencer si le contexte est incomplet.","قسّم الأعمال الكبيرة إلى مراحل، وراجع نتيجة كل مرحلة قبل الانتقال إلى التالية.|Divisez les grands travaux en étapes et vérifiez chaque résultat."],
+[['🎯','المهمة|Tâche'],['📚','السياق|Contexte'],['👥','الجمهور|Public'],['📋','الشكل|Format']],
+["أي طلب أكثر فاعلية؟|Quelle demande est la plus efficace ?",["اكتب شيئًا عن التاريخ|Écris quelque chose sur l’histoire","اكتب ملخصًا من 5 نقاط عن أسباب الحرب العالمية الأولى لطلاب المرحلة الثانوية|Résume en 5 points les causes de la Première Guerre mondiale pour des lycéens","أجب بسرعة|Réponds vite"],1]],
+["الكتابة والتحليل والتعلّم|Rédaction, analyse et apprentissage","استخدم Claude لإنجاز مهام معرفية|Utiliser Claude pour les tâches intellectuelles",[
+["الكتابة والتحرير|Rédaction et révision",B,["صياغة الرسائل والتقارير والمقالات|Rédiger des messages, rapports et articles","تحسين الوضوح والأسلوب وتصحيح اللغة|Améliorer la clarté, le style et la langue","تكييف النص مع جمهور أو نبرة محدّدين|Adapter un texte à un public ou à un ton précis"]],
+["التلخيص والفهم|Résumé et compréhension",G,["تلخيص نص طويل مع الحفاظ على الأفكار الأساسية|Résumer un long texte en conservant ses idées essentielles","شرح المفاهيم الصعبة بأمثلة متدرجة|Expliquer des notions difficiles avec des exemples progressifs","استخراج الأفكار والحجج والأسئلة المفتوحة|Extraire les idées, arguments et questions ouvertes"]],
+["التحليل والتنظيم|Analyse et organisation",O,["مقارنة بدائل وفق معايير تحددها|Comparer des options selon des critères définis","تحويل الملاحظات إلى خطة أو جدول عمل|Transformer des notes en plan ou tableau de travail","استخراج معلومات من نصوص أو ملفات تقدّمها|Extraire des informations de textes ou de fichiers fournis"]],
+["التعلّم بالممارسة|Apprendre par la pratique",P,["اطلب اختبارًا قصيرًا مع تصحيح الإجابات|Demandez un petit quiz avec correction","اطلب تلميحات تدريجية بدل إعطائك الحل مباشرة|Demandez des indices progressifs plutôt que la solution immédiate","اطلب خطة مراجعة تناسب مستواك ووقتك|Demandez un programme de révision adapté à votre niveau et votre temps"]]],
+"قدّم النص أو البيانات اللازمة، واذكر المعايير التي تريد اعتمادها في التحليل.|Fournissez le texte ou les données nécessaires et précisez les critères d’analyse.","يمكن استخدام Claude للكتابة والفهم والتحليل والتعلّم، مع مراجعة المخرجات.|Claude peut aider à rédiger, comprendre, analyser et apprendre, à condition de vérifier ses résultats.",
+["في التحليل، اطلب فصل الحقائق الواردة في المصدر عن الاستنتاجات والافتراضات.|Pour une analyse, demandez de distinguer les faits présents dans la source des déductions et hypothèses.","في التعلّم، اطلب منه اختبار فهمك سؤالًا بعد سؤال.|Pour apprendre, demandez-lui de tester votre compréhension une question à la fois."],
+[['✍️','اكتب|Rédiger'],['📖','لخّص|Résumer'],['📊','حلّل|Analyser'],['🧠','تعلّم|Apprendre']],
+["ما الذي يساعد على تحليل أكثر دقة؟|Qu’est-ce qui favorise une analyse plus précise ?",["عدم تقديم أي سياق|Ne fournir aucun contexte","تحديد النص والمعايير المطلوبة|Fournir le texte et les critères souhaités","قبول كل نتيجة دون مراجعة|Accepter chaque résultat sans vérification"],1]],
+["العمل مع الملفات والمعلومات|Travailler avec des fichiers","اجعل مستنداتك جزءًا من سياق المحادثة|Intégrer vos documents au contexte",[
+["إضافة الملفات|Ajouter des fichiers",B,["بحسب الواجهة والخطة، يمكنك إرفاق ملفات أو صور بالمحادثة|Selon l’interface et l’offre, vous pouvez joindre des fichiers ou des images","اطلب تلخيص الملف أو استخراج نقاط محددة أو الإجابة بالاستناد إليه|Demandez un résumé, l’extraction de points précis ou des réponses fondées sur le fichier","اذكر اسم الملف أو القسم الذي تريد التركيز عليه|Indiquez le nom du fichier ou la section à examiner"]],
+["تعليمات مهمة|Consignes utiles",G,["قل: «اعتمد على الملف المرفق فقط، وإذا لم تجد الإجابة فاذكر ذلك»|Dites : « Appuie-toi uniquement sur le fichier joint et signale si l’information est absente »","اطلب الإشارة إلى العناوين أو الصفحات التي تدعم الإجابة متى أمكن|Demandez les titres ou pages qui étayent la réponse lorsque c’est possible","تحقّق من الأرقام والاقتباسات والبيانات الحساسة|Vérifiez les chiffres, citations et données sensibles"]],
+["حدود ينبغي معرفتها|Limites à connaître",O,["قد لا تُقرأ بعض الصفحات أو الجداول أو الصور بدقة كاملة|Certaines pages, tableaux ou images peuvent être mal interprétés","قد تختلف حدود حجم الملفات وأنواعها باختلاف الخطة والواجهة|Les limites de taille et les formats acceptés varient selon l’offre et l’interface","لا تفترض أن كل محتوى الملف قد فُهم؛ اختبره بأسئلة محددة|Ne supposez pas que tout le fichier a été compris ; vérifiez avec des questions ciblées"]]],
+"اطلب إجابة مستندة إلى الملف، واطلب التصريح بوضوح عند غياب المعلومة.|Demandez une réponse fondée sur le fichier et un signalement clair des informations absentes.","أرفق المصدر، حدّد المطلوب، ثم راجع الإجابة بالعودة إلى المستند الأصلي.|Joignez la source, précisez la demande, puis vérifiez la réponse dans le document original.",
+["ابدأ بسؤال بسيط للتحقق من أن الملف قُرئ كما ينبغي قبل طلب تحليل شامل.|Commencez par une question simple pour vérifier que le fichier a été correctement lu.","لا ترفع معلومات سرية أو ملفات لا تملك حق مشاركتها.|Ne téléversez pas d’informations confidentielles ni de fichiers que vous n’avez pas le droit de partager."],
+[['📎','أرفق|Joindre'],['🔍','استخرج|Extraire'],['💬','اسأل|Questionner'],['☑️','راجع|Vérifier']],
+["ماذا تفعل إذا لم يجد Claude المعلومة في الملف؟|Que faire si Claude ne trouve pas l’information dans le fichier ?",["تطلب منه اختلاق إجابة|Lui demander d’inventer une réponse","تطلب منه التصريح بأن المعلومة غير موجودة|Lui demander de signaler son absence","تتجاهل الملف|Ignorer le fichier"],1]],
+["Projects وArtifacts|Projects et Artifacts","نظّم العمل وأنشئ مخرجات قابلة لإعادة الاستخدام|Organiser le travail et créer des résultats réutilisables",[
+["Projects: مساحة عمل منظّمة|Projects : espace de travail",B,["أنشئ مشروعًا مستقلًا لكل موضوع أو هدف متكرر|Créez un projet distinct pour chaque sujet ou objectif récurrent","أضف تعليمات توضّح الدور والأسلوب والهدف|Ajoutez des instructions décrivant le rôle, le style et l’objectif","أضف الملفات المرجعية التي تحتاج إليها في هذا المشروع|Ajoutez les fichiers de référence utiles au projet","ابدأ محادثات مرتبطة بالمشروع للمحافظة على السياق|Lancez des conversations liées au projet pour conserver le contexte"]],
+["Artifacts: مخرجات مستقلة|Artifacts : contenus autonomes",G,["يمكن أن يعرض Claude مستندًا أو شيفرة أو محتوى تفاعليًا في مساحة مستقلة|Claude peut afficher un document, du code ou un contenu interactif dans un espace distinct","اطلب صراحةً إنشاء Artifact عندما تريد مخرجًا مستقلًا|Demandez explicitement un Artifact si vous souhaitez un résultat autonome","راجع المخرج واطلب تعديله قبل مشاركته أو استخدامه|Vérifiez le résultat et demandez des modifications avant de le partager ou de l’utiliser"]],
+["مثال تطبيقي|Exemple pratique",O,["أنشئ مشروعًا بعنوان «التدريب المهني»|Créez un projet intitulé « Formation professionnelle »","أضف أهداف التدريب والجمهور والمواد المرجعية إلى تعليمات المشروع وملفاته|Ajoutez les objectifs, le public et les ressources aux instructions et fichiers du projet","اطلب إعداد خطة تدريبية، ثم اطلب تحويلها إلى عرض أو صفحة تفاعلية|Demandez un plan de formation, puis transformez-le en présentation ou page interactive"]]],
+"توافر Projects وArtifacts وطريقة عملهما قد يختلفان بحسب الخطة والتحديثات.|La disponibilité et le fonctionnement de Projects et Artifacts peuvent varier selon l’offre et les mises à jour.","استخدم Projects لتنظيم السياق، وArtifacts لإنتاج محتوى مستقل يمكن مراجعته.|Utilisez Projects pour organiser le contexte et Artifacts pour créer un contenu autonome à réviser.",
+["اجعل تعليمات المشروع موجزة ومحددة، وحدّث الملفات المرجعية عند تغيّرها.|Gardez les instructions du projet concises et précises, et actualisez les fichiers lorsqu’ils changent.","اطلب من Claude تعديل جزء محدد من Artifact بدل إعادة إنشائه كاملًا.|Demandez à Claude de modifier une partie précise d’un Artifact plutôt que de tout recréer."],
+[['📁','مشروع|Projet'],['📝','تعليمات|Instructions'],['📄','مراجع|Sources'],['🪟','مخرج|Artifact']],
+["ما الاستخدام الأنسب لـ Projects؟|Quel est l’usage le plus adapté de Projects ?",["تنظيم موضوع متكرر مع تعليمات وملفات مرجعية|Organiser un sujet récurrent avec instructions et fichiers","حفظ كلمة المرور|Conserver un mot de passe","ضمان صحة كل إجابة تلقائيًا|Garantir automatiquement chaque réponse"],0]],
+["تطبيق عملي ومراجعة|Mise en pratique et révision","أنجز تمرينًا متكاملًا|Réaliser un exercice complet",[
+["المهمة|La mission",B,["اختر موضوعًا تريد إعداد درس أو تقرير قصير عنه|Choisissez un sujet pour préparer un cours ou un court rapport","حدّد الجمهور والهدف والطول واللغة المطلوبة|Précisez le public, l’objectif, la longueur et la langue","اطلب من Claude إعداد مخطط أولي منظم|Demandez à Claude de préparer un premier plan structuré"]],
+["التطوير|Amélioration",G,["اطلب إضافة أمثلة واقعية ومصطلحات أساسية|Demandez des exemples concrets et les termes essentiels","اطلب مراجعة الدقة والوضوح وتسلسل الأفكار|Demandez une vérification de la précision, de la clarté et de l’enchaînement","اطلب تحويل النتيجة إلى جدول أو عرض أو Artifact إذا كانت الأداة متاحة|Demandez une conversion en tableau, présentation ou Artifact si l’outil est disponible"]],
+["قائمة التحقق|Liste de vérification",O,["هل أجاب الناتج عن الهدف المحدد؟|Le résultat répond-il à l’objectif ?","هل المعلومات والأرقام مدعومة بمصادر موثوقة؟|Les informations et chiffres sont-ils appuyés par des sources fiables ?","هل اللغة مناسبة للجمهور؟|La langue convient-elle au public ?","هل راجعت المحتوى قبل استخدامه أو نشره؟|Avez-vous vérifié le contenu avant de l’utiliser ou de le publier ?"]]],
+"المهارة الأساسية ليست كتابة الطلب فقط، بل مراجعة الناتج وتحسينه.|La compétence essentielle ne consiste pas seulement à rédiger une demande, mais aussi à vérifier et améliorer le résultat.","تدرّب، راجع، حسّن، ثم استخدم النتيجة بمسؤولية.|Entraînez-vous, vérifiez, améliorez, puis utilisez le résultat de manière responsable.",
+["احتفظ بالطلبات الناجحة كنماذج قابلة لإعادة الاستخدام، وعدّلها بحسب كل مهمة.|Conservez les demandes efficaces comme modèles réutilisables et adaptez-les à chaque tâche.","تحمّل مسؤولية التحقق من المحتوى النهائي، خصوصًا في القرارات المهنية أو التعليمية أو المالية أو الصحية.|Vous restez responsable de la vérification du contenu final, notamment pour les décisions professionnelles, éducatives, financières ou médicales."],
+[['🎯','حدّد الهدف|Objectif'],['✍️','اكتب الطلب|Prompt'],['🔎','راجع|Vérifier'],['🚀','طوّر|Améliorer']],
+["ما الخطوة الأخيرة قبل استخدام الناتج؟|Quelle est la dernière étape avant d’utiliser le résultat ?",["نشره فورًا دون قراءة|Le publier sans le lire","مراجعته والتحقق من المعلومات المهمة|Le relire et vérifier les informations importantes","حذف سياق المهمة|Supprimer le contexte"],1]]
+];
+const HE=['🪟','📁','📝','📅','💡'],CL=['--blue','--green','--orange','--purple','--red'];
+const IC=[[/خطأ|erreur|règle|قاعدة/i,'⚠️'],[/artifact|نافذة|fenêtre/i,'🪟'],[/ملف|fichier|knowledge|RAG/i,'📄'],[/تعليمات|instruction/i,'📝'],[/مثال|exemple/i,'💡'],[/star|archive|رتّب|rangez/i,'⭐'],[/share|team|فرق|équipe/i,'👥'],[/new project|create|أنشئ|créer/i,'📁']];
+const ic=t=>{for(const[r,e]of IC)if(r.test(t))return e;return null};
+const $=i=>document.getElementById(i),nav=$('nav'),main=$('main');
+document.documentElement.classList.add('js');
+const TX=(a,y,t,z=12)=>`<text x="${a}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="600" fill="var(--ink)">${t}</text>`;
+function flow(it){const n=it.length,g=420/n;let o='';
+ it.forEach(([e,l],i)=>{const c=`var(${CL[i%5]})`,cx=L?g*(i+.5):420-g*(i+.5),d=L?1:-1;
+  o+=`<g class="fi" style="--d:${i*.25}s"><rect x="${cx-30}" y="18" width="60" height="60" rx="14" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2"/>${TX(cx,58,e,28)}${TX(cx,98,x(l),11)}</g>`;
+  if(i<n-1)o+=`<path class="fa" d="M${cx+d*36} 48H${cx+d*(g-36)}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`});
+ return `<svg viewBox="0 0 420 115" direction="ltr"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>${o}</svg>`}
+function qa(b,ok){b.classList.add(ok?'g':'x');b.parentNode.querySelector('.qf').textContent=ok?(L?'✔ Bravo !':'✔ أحسنت!'):(L?'✖ Réessayez':'✖ حاول مجددًا')}
+let io,so;
+function render(){
+ const H=document.documentElement;H.lang=L?'fr':'ar';H.dir=L?'ltr':'rtl';
+ document.title=L?'CodeLab – Formation Claude':'CodeLab – دورة Claude';
+ $('h1').textContent=L?'Apprendre Claude pas à pas':'الدورة التدريبية الشاملة لاستخدام Claude';
+ $('lg').textContent=L?'ع':'FR';$('lg').setAttribute('aria-label',L?'العربية':'Français');
+ $('fl').innerHTML=['🪟 Artifacts','📁 Projects','📝 Instructions','📄 Files'].map(s=>`<span style="direction:ltr">${s}</span>`).join(`<i>${L?'▶':'◀'}</i>`);
+ $('ft').textContent=L?'CodeLab — Apprenez, pratiquez, partagez':'CodeLab — تعلّم، وتدرّب، وشارك';
+ nav.dataset.t=L?'Sommaire':'الموضوعات';nav.innerHTML='';main.innerHTML='';
+ D.forEach((d,n)=>{const[t,s,bl,note,end,dg,fl,q]=d,id='p'+(n+1);
+  nav.insertAdjacentHTML('beforeend',`<a href="#${id}" title="${x(t)}"><b>${n+1}</b><span>${x(t)}</span></a>`);
+  const blocks=bl.map(([h,c,it,ol],k)=>{let body;
+   if(ol)body=`<div class="flow">${it.map((z,j)=>`<div class="st"><span class="ico">${ic(z)||'⭐'}</span><span class="num">${j+1}</span><b>${x(z)}</b></div>`).join(`<i class="ar">${L?'▶':'◀'}</i>`)}</div>`;
+   else body=`<ul class="il">${it.map(z=>`<li><span class="ib">${ic(z)||'✦'}</span><span>${x(z)}</span></li>`).join('')}</ul>`;
+   return `<section class="blk" style="--c:var(--${c})"><h3>${x(h)}</h3>${body}</section>`}).join('');
+  const quiz=`<div class="qz"><b>🧠 ${x(q[0])}</b>${q[1].map((o,i)=>`<button onclick="qa(this,${i==q[2]})">${x(o)}</button>`).join('')}<div class="qf"></div></div>`;
+  main.insertAdjacentHTML('beforeend',`<article class="page" id="${id}"><span class="hero" aria-hidden="true">${HE[n]}</span><h2>${x(t)}</h2><p class="sub">${x(s)}</p><div class="grid">${blocks}</div><div class="note">💡 ${x(note)}</div><div class="end"><b>${L?'À retenir : ':'الخلاصة: '}</b>${x(end)}</div>${quiz}<details class="dig"><summary>🔎 ${L?'Aller plus loin':'اطّلع على مزيد من التفاصيل'}</summary><figure class="fg">${flow(fl)}</figure><ul>${dg.map(z=>`<li>${x(z)}</li>`).join('')}</ul></details></article>`)});
+ io&&io.disconnect();so&&so.disconnect();
+ const pages=document.querySelectorAll('.page');
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});pages.forEach(p=>io.observe(p));
+ const links=[...nav.querySelectorAll('a')];
+ so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});pages.forEach(p=>so.observe(p));
+}
+$('lg').onclick=()=>{L=1-L;try{localStorage.setItem('cl13',L?'fr':'ar')}catch(e){}render()};
+render();
+</script>
+</body>
+</html>

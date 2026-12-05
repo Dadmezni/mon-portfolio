@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formation pratique pour comprendre les agents IA, leurs outils, leur mémoire et leurs limites.">
+  <meta property="og:title" content="Créer un agent IA — Formation pratique | Dhiaa Mezni">
+  <meta property="og:description" content="Comprendre le cycle d’un agent IA, ses outils et ses garde-fous grâce à un cours guidé et un atelier pratique.">
+  <meta name="theme-color" content="#0c1220">
+  <title>Agents IA — Formation pratique | Dhiaa Mezni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Public+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <style>
+    :root { color-scheme:dark; --bg:#0c1220; --panel:#131b2e; --panel2:#18223a; --line:rgba(200,210,240,.13); --text:#e9edf5; --muted:#a9b4cc; --violet:#9d8cff; --teal:#5fd8c8; --amber:#f2b45c; --serif:'Fraunces',Georgia,serif; --sans:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { margin:0; background:var(--bg); color:var(--text); font:400 1.04rem/1.75 var(--sans); }
+    a { color:#c6bdff; text-decoration:none; } a:hover { color:#fff; }
+    :focus-visible { outline:2px solid var(--teal); outline-offset:3px; border-radius:6px; }
+    .wrap { width:min(1080px,calc(100% - 40px)); margin:0 auto; }
+    .nav { position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:14px max(20px,calc((100vw - 1080px)/2)); background:rgba(12,18,32,.88); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); font-size:.95rem; }
+    .nav .brand { font:700 1.1rem var(--serif); color:#fff; } .nav .brand span { color:var(--teal); }
+    .track { height:3px; background:rgba(255,255,255,.06); position:sticky; top:55px; z-index:10; }
+    .track span { display:block; width:0; height:100%; background:linear-gradient(90deg,var(--violet),var(--teal)); }
+
+    /* Hero */
+    .hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:center; padding:64px 0 40px; }
+    h1,h2,h3 { font-family:var(--serif); font-weight:700; }
+    .hero h1 { font-size:clamp(2.6rem,5.6vw,4.4rem); line-height:1.04; letter-spacing:-.03em; margin:0 0 1.1rem; animation:rise .8s ease both; }
+    .lead { color:#c3cde0; font-size:1.15rem; max-width:34em; animation:rise .8s .12s ease both; }
+    .meta { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; animation:rise .8s .24s ease both; }
+    .meta span { padding:6px 14px; border:1px solid var(--line); border-radius:999px; font-size:.9rem; color:#d8dff0; background:rgba(255,255,255,.03); }
+    .lang-btn { margin-inline-start:10px; padding:8px 13px; color:var(--text); font:600 .9rem var(--sans); background:var(--panel2); border:1px solid var(--line); border-radius:10px; cursor:pointer; }
+    .lang-btn:hover { border-color:var(--teal); }
+    .btn { display:inline-block; margin-top:26px; padding:13px 24px; border-radius:10px; background:var(--violet); color:#14102e; font-weight:600; transition:transform .2s,background .2s; animation:rise .8s .36s ease both; }
+    .btn:hover { background:#b9acff; color:#14102e; transform:translateY(-2px); }
+    .stage { border:1px solid var(--line); border-radius:24px; background:radial-gradient(circle at 50% 50%,rgba(157,140,255,.16),transparent 62%),var(--panel); padding:10px; }
+    svg { display:block; width:100%; height:auto; }
+    .icon-sprite { position:absolute; width:0; height:0; overflow:hidden; }
+    .icon { display:inline-block; width:1.2em; height:1.2em; vertical-align:-.22em; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .card .card-icon { width:40px; height:40px; padding:9px; border-radius:11px; margin-bottom:12px; background:rgba(157,140,255,.14); color:var(--violet); }
+    .card.t .card-icon { background:rgba(95,216,200,.13); color:var(--teal); }
+    .card.a .card-icon { background:rgba(242,180,92,.14); color:var(--amber); }
+    svg text { font-family:var(--sans); fill:var(--text); }
+    .ring { fill:none; stroke:var(--violet); stroke-opacity:.45; stroke-width:1.5; stroke-dasharray:4 7; animation:dash 14s linear infinite; }
+    .st { fill:var(--bg); stroke:var(--teal); stroke-width:2; }
+    .lbl { font-size:15px; font-weight:600; }
+    .core rect { fill:#2a2656; stroke:var(--violet); stroke-width:1.5; }
+    .pulse { fill:none; stroke:var(--violet); stroke-width:1.5; transform-origin:220px 200px; animation:pulse 3s ease-out infinite; }
+    .pulse.p2 { animation-delay:1.5s; }
+
+    /* Sommaire */
+    .toc { display:flex; flex-wrap:wrap; gap:8px; padding:16px 0 26px; border-bottom:1px solid var(--line); }
+    .toc a { padding:6px 14px; border:1px solid var(--line); border-radius:999px; color:#c3cce0; font-size:.9rem; transition:border-color .2s,color .2s; }
+    .toc a:hover { border-color:var(--violet); color:#fff; }
+
+    /* Sections */
+    section { padding:56px 0 8px; }
+    .mod { color:var(--teal); font-weight:600; font-size:.9rem; margin:0; }
+    h2 { font-size:clamp(1.7rem,3.2vw,2.3rem); letter-spacing:-.02em; line-height:1.2; margin:.3rem 0 1rem; }
+    h3 { font-size:1.2rem; margin:0 0 6px; }
+    p { max-width:46em; }
+    .split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:34px; align-items:center; }
+    .note { border-left:3px solid var(--teal); padding:12px 18px; background:rgba(95,216,200,.07); border-radius:0 12px 12px 0; margin-top:18px; max-width:46em; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin-top:22px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px; }
+    .card p { margin:0; color:var(--muted); font-size:.98rem; }
+    .card i { display:grid; place-items:center; width:40px; height:40px; border-radius:11px; margin-bottom:12px; background:rgba(157,140,255,.14); color:var(--violet); font:700 1.2rem var(--serif); font-style:normal; }
+    .card.t i { background:rgba(95,216,200,.13); color:var(--teal); } .card.a i { background:rgba(242,180,92,.14); color:var(--amber); }
+
+    /* Diagramme composants */
+    .flow { fill:none; stroke:var(--teal); stroke-opacity:.7; stroke-width:2; stroke-dasharray:6 8; animation:dash 3s linear infinite; }
+    .node rect { fill:var(--panel2); stroke:var(--line); stroke-width:1.5; }
+    .node text { font-size:17px; font-weight:600; text-anchor:middle; }
+    .node.main rect { fill:#2a2656; stroke:var(--violet); }
+    .component-picker { display:flex; flex-wrap:wrap; gap:9px; margin:16px 0 0; }
+    .component-picker button { display:flex; align-items:center; gap:8px; border:1px solid var(--line); background:var(--panel2); color:var(--text); padding:9px 13px; border-radius:11px; font:500 .94rem var(--sans); cursor:pointer; transition:border-color .2s,transform .2s; }
+    .component-picker button:hover,.component-picker button[aria-pressed="true"] { border-color:var(--violet); transform:translateY(-2px); }
+    .component-picker .icon { color:var(--teal); }
+    .component-detail { min-height:106px; border:1px solid var(--line); border-radius:14px; background:linear-gradient(110deg,rgba(157,140,255,.08),rgba(95,216,200,.04)); padding:17px 20px; margin-top:12px; }
+    .component-detail h3,.step-detail h3 { margin:0 0 4px; }
+    .component-detail p,.step-detail p { color:var(--muted); margin:0; }
+
+    /* Stepper */
+    .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:26px 0 12px; counter-reset:s; }
+    .step { position:relative; text-align:left; font:inherit; color:inherit; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px 18px 18px; cursor:pointer; transition:border-color .3s,background .3s,transform .3s; }
+    .step:before { counter-increment:s; content:counter(s); display:grid; place-items:center; width:30px; height:30px; margin-bottom:10px; border-radius:50%; background:var(--panel2); font-weight:600; color:var(--muted); transition:background .3s,color .3s; }
+    .step b { display:block; margin-bottom:4px; font-family:var(--serif); font-size:1.05rem; }
+    .step .icon { display:block; width:25px; height:25px; margin-bottom:9px; color:var(--teal); }
+    .step span { color:var(--muted); font-size:.92rem; line-height:1.55; display:block; }
+    .step.on { border-color:var(--violet); background:#1a2142; transform:translateY(-4px); }
+    .step.on:before { background:var(--violet); color:#14102e; }
+    .step.human.on { border-color:var(--amber); background:#2a2417; } .step.human.on:before { background:var(--amber); }
+    .bar { height:4px; border-radius:4px; background:var(--panel2); overflow:hidden; } .bar i { display:block; height:100%; width:25%; background:linear-gradient(90deg,var(--violet),var(--teal)); transition:width .5s ease; }
+    .step-detail { display:grid; grid-template-columns:auto 1fr; gap:13px; align-items:center; min-height:88px; border:1px solid var(--line); border-radius:14px; padding:15px 18px; margin-top:14px; background:var(--panel); }
+    .step-detail .icon { width:34px; height:34px; padding:7px; color:var(--teal); background:rgba(95,216,200,.12); border-radius:10px; }
+    .guard { border:1px solid rgba(242,180,92,.4); background:rgba(242,180,92,.07); border-radius:12px; padding:12px 18px; margin-top:20px; max-width:46em; }
+
+    /* Garde-fous */
+    .rules { list-style:none; padding:0; margin:22px 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+    .rules li { display:flex; gap:14px; padding:18px; background:var(--panel); border:1px solid var(--line); border-radius:14px; }
+    .rules svg { width:28px; flex:none; margin-top:3px; } .rules path { fill:none; stroke:var(--teal); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:30; stroke-dashoffset:30; }
+    .rules.go path { animation:draw .7s ease forwards; } .rules li:nth-child(2) path { animation-delay:.15s; } .rules li:nth-child(3) path { animation-delay:.3s; } .rules li:nth-child(4) path { animation-delay:.45s; } .rules li:nth-child(5) path { animation-delay:.6s; }
+    .rules p { margin:0; color:#cfd7e8; font-size:.98rem; }
+
+    /* Atelier */
+    .fiche { display:grid; gap:14px; margin-top:22px; }
+    .fiche label { display:block; padding:16px 18px; background:var(--panel); border:1px solid var(--line); border-radius:14px; transition:border-color .2s; }
+    .fiche label:focus-within { border-color:var(--violet); }
+    .fiche b { font-family:var(--serif); font-size:1.05rem; } .fiche small { display:block; color:var(--muted); margin-bottom:8px; }
+    .fiche textarea { width:100%; min-height:62px; resize:vertical; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:inherit; font-size:.97rem; }
+    .actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:6px; }
+    .actions button, .qnext { font:600 1rem var(--sans); padding:12px 22px; border:0; border-radius:10px; background:var(--violet); color:#14102e; cursor:pointer; transition:background .2s; }
+    .actions button:hover, .qnext:hover { background:#b9acff; } #copied { color:var(--teal); }
+
+    /* Quiz */
+    .quiz { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:clamp(20px,4vw,32px); margin-top:20px; }
+    .qtop { display:flex; justify-content:space-between; color:var(--muted); font-size:.92rem; margin-bottom:10px; }
+    .quiz h3 { font-size:1.3rem; margin-bottom:14px; }
+    .opt { display:block; width:100%; text-align:left; margin:9px 0; padding:14px 16px; font:inherit; color:inherit; background:var(--panel2); border:1px solid var(--line); border-radius:12px; cursor:pointer; transition:border-color .2s,background .2s; }
+    .opt:hover:not(:disabled) { border-color:var(--violet); } .opt:disabled { cursor:default; }
+    .opt.ok { border-color:var(--teal); background:rgba(95,216,200,.12); } .opt.no { border-color:#ff8b8b; background:rgba(255,139,139,.1); }
+    #fb { min-height:3.4em; color:#d6d0ff; margin:12px 0 0; } .qnext { margin-top:8px; }
+    footer { margin-top:64px; padding:34px 0 54px; border-top:1px solid var(--line); color:var(--muted); font-size:.95rem; }
+
+    @keyframes rise { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+    @keyframes dash { to { stroke-dashoffset:-120; } }
+    @keyframes pulse { from { transform:scale(.9); opacity:.7; } to { transform:scale(1.9); opacity:0; } }
+    @keyframes draw { to { stroke-dashoffset:0; } }
+    @keyframes orbit { to { transform:rotate(360deg); } }
+    .flow-dot { fill:var(--teal); filter:drop-shadow(0 0 5px var(--teal)); }
+    .node .icon { color:var(--teal); width:22px; height:22px; }
+    body[dir="rtl"] { font-family:Tahoma,Arial,sans-serif; }
+    body[dir="rtl"] .hero, body[dir="rtl"] .split { direction:rtl; }
+    body[dir="rtl"] .note { border-left:0; border-right:3px solid var(--teal); border-radius:12px 0 0 12px; }
+    body[dir="rtl"] .rules li { text-align:right; }
+    body[dir="rtl"] .opt, body[dir="rtl"] .step { text-align:right; }
+    body[dir="rtl"] .qtop { direction:rtl; }
+    body[dir="rtl"] .fiche textarea { direction:rtl; }
+    body[dir="rtl"] .mod { font-family:Tahoma,Arial,sans-serif; }
+    body[dir="rtl"] .nav > div { direction:rtl; }
+    body[dir="rtl"] svg text { direction:rtl; unicode-bidi:plaintext; font-family:Tahoma,Arial,sans-serif; }
+    @media (max-width:860px) { .hero,.split { grid-template-columns:1fr; } .hero { padding-top:44px; } .steps { grid-template-columns:1fr 1fr; } }
+    @media (max-width:480px) { .wrap { width:calc(100% - 28px); } .steps { grid-template-columns:1fr; } .nav { padding:12px 14px; } }
+    @media (prefers-reduced-motion:reduce) { *,*:before,*:after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } .rules path { stroke-dashoffset:0; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenu" data-i18n="skip">Aller au contenu</a>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
+    <symbol id="i-agent" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01M9 17h6M2 12h2M20 12h2"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 18V5a3 3 0 0 0-5.8-1A4 4 0 0 0 4 11a4 4 0 0 0 2 7 3 3 0 0 0 6 0ZM12 18V5a3 3 0 0 1 5.8-1A4 4 0 0 1 20 11a4 4 0 0 1-2 7 3 3 0 0 1-6 0Z"/><path d="M8 8c2 0 2 2 2 2M16 8c-2 0-2 2-2 2M7 15h3M14 15h3"/></symbol>
+    <symbol id="i-instruction" viewBox="0 0 24 24"><path d="M7 3h10l4 4v14H7zM17 3v5h4M10 13h8M10 17h8M3 7v14h12"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+    <symbol id="i-memory" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  </svg>
+  <nav class="nav" aria-label="Navigation"><a class="brand" href="index.html">Dhiaa<span>.</span> Mezni</a><div><a href="formations.html" data-i18n="back">← Toutes les formations</a><button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch to Arabic" aria-pressed="false">العربية</button></div></nav>
+  <div class="track" aria-hidden="true"><span id="progress"></span></div>
+
+  <main id="contenu" class="wrap">
+    <header class="hero">
+      <div>
+        <h1 data-i18n="heroTitle">Créer un agent IA</h1>
+        <p class="lead" data-i18n="heroLead">Passez du chatbot à un système capable d’agir. Comprenez les composants d’un agent, définissez ses limites et concevez un premier scénario utile.</p>
+        <div class="meta" aria-label="Informations sur la formation"><span data-i18n="duration">3 heures</span><span data-i18n="level">Niveau intermédiaire</span><span data-i18n="language">En français</span><span data-i18n="format">Cours et atelier</span></div>
+        <a class="btn" href="#definition" data-i18n="start">Commencer le cours</a>
+      </div>
+      <div class="stage">
+        <svg viewBox="0 0 440 400" role="img" aria-label="Schéma animé : le cycle d’un agent IA, qui va de l’objectif à la planification, à l’action avec un outil, puis à la vérification, et recommence.">
+          <circle class="pulse" cx="220" cy="200" r="46"/><circle class="pulse p2" cx="220" cy="200" r="46"/>
+          <path id="loop" class="ring" d="M220 75A125 125 0 0 1 220 325A125 125 0 0 1 220 75"/>
+          <g class="core"><rect x="176" y="156" width="88" height="88" rx="22"/><text x="220" y="206" text-anchor="middle" font-size="19" font-weight="700" data-i18n="agent">Agent</text></g>
+          <circle class="st" cx="220" cy="75" r="9"/><circle class="st" cx="345" cy="200" r="9"/><circle class="st" cx="220" cy="325" r="9"/><circle class="st" cx="95" cy="200" r="9"/>
+          <text class="lbl" x="220" y="50" text-anchor="middle" data-i18n="goal">Objectif</text>
+          <text class="lbl" x="364" y="206" data-i18n="plan">Planifier</text>
+          <text class="lbl" x="220" y="358" text-anchor="middle" data-i18n="actTool">Agir avec un outil</text>
+          <text class="lbl" x="76" y="206" text-anchor="end" data-i18n="verify">Vérifier</text>
+          <circle r="7" fill="#5fd8c8"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#loop"/></animateMotion></circle>
+          <circle r="14" fill="#5fd8c8" opacity=".25"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle>
+        </svg>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="Sommaire du cours"><a href="#definition" data-i18n="toc1">Comprendre</a><a href="#composants" data-i18n="toc2">Composants</a><a href="#exemple" data-i18n="toc3">Exemple</a><a href="#securite" data-i18n="toc4">Garde-fous</a><a href="#atelier" data-i18n="toc5">Atelier</a><a href="#quiz-title" data-i18n="toc6">Quiz</a></nav>
+
+    <section aria-labelledby="definition">
+      <p class="mod" data-i18n="mod1">Module 1 · Les bases</p>
+      <h2 id="definition" data-i18n="definitionTitle">Qu’est-ce qu’un agent IA ?</h2>
+      <div class="split">
+        <div>
+          <p data-i18n="definitionText">C’est un système qui reçoit un objectif, utilise un modèle d’IA pour décider quoi faire, puis peut appeler des outils autorisés. Il observe le résultat et poursuit ou s’arrête selon des règles définies.</p>
+          <div class="note"><strong data-i18n="remember">À retenir :</strong> <span data-i18n="rememberText">un chatbot répond principalement avec du texte. Un agent peut aussi déclencher des actions. Ces actions doivent rester limitées et vérifiables.</span></div>
+        </div>
+        <div class="grid" style="margin:0;grid-template-columns:1fr 1fr">
+          <div class="card"><svg class="icon card-icon" aria-hidden="true"><use href="#i-chat"/></svg><h3 data-i18n="chatbot">Chatbot</h3><p data-i18n="chatbotText">Reçoit une question, répond avec du texte.</p></div>
+          <div class="card t"><svg class="icon card-icon" aria-hidden="true"><use href="#i-agent"/></svg><h3 data-i18n="agent">Agent</h3><p data-i18n="agentText">Planifie, utilise des outils, vérifie le résultat.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="composants">
+      <p class="mod" data-i18n="mod2">Module 2 · Architecture</p>
+      <h2 id="composants" data-i18n="componentsTitle">Les composants essentiels</h2>
+      <div class="stage" style="padding:18px">
+        <svg viewBox="0 0 560 290" role="img" aria-label="Schéma animé : le modèle est au centre et échange avec les instructions, les outils et la mémoire.">
+          <path id="c1" class="flow" d="M200 125L140 70"/><path id="c2" class="flow" d="M360 125L420 70"/><path id="c3" class="flow" d="M200 165L140 220"/><path id="c4" class="flow" d="M360 165L420 220"/>
+          <circle class="flow-dot" r="4"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#c1"/></animateMotion></circle><circle class="flow-dot" r="4"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#c2"/></animateMotion></circle><circle class="flow-dot" r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#c3"/></animateMotion></circle><circle class="flow-dot" r="4"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#c4"/></animateMotion></circle>
+          <g class="node"><rect x="20" y="40" width="190" height="48" rx="14"/><text x="115" y="70" data-i18n="instructions">Instructions</text></g>
+          <g class="node"><rect x="350" y="40" width="190" height="48" rx="14"/><text x="445" y="70" data-i18n="tools">Outils</text></g>
+          <g class="node"><rect x="20" y="202" width="190" height="48" rx="14"/><text x="115" y="232" data-i18n="memory">Mémoire</text></g>
+          <g class="node"><rect x="350" y="202" width="190" height="48" rx="14"/><text x="445" y="232" data-i18n="results">Résultats à vérifier</text></g>
+          <g class="node main"><rect x="195" y="105" width="170" height="80" rx="20"/><text x="280" y="152" style="font-size:20px" data-i18n="model">Modèle IA</text></g>
+        </svg>
+      </div>
+      <p data-i18n="componentHint">Sélectionnez un composant pour voir son rôle dans le cycle.</p>
+      <div class="component-picker" role="group" aria-label="Composants interactifs">
+        <button type="button" data-component="instructions" aria-pressed="true"><svg class="icon"><use href="#i-instruction"/></svg><span data-i18n="instructions">Instructions</span></button>
+        <button type="button" data-component="model"><svg class="icon"><use href="#i-brain"/></svg><span data-i18n="model">Modèle IA</span></button>
+        <button type="button" data-component="tools"><svg class="icon"><use href="#i-tool"/></svg><span data-i18n="tools">Outils</span></button>
+        <button type="button" data-component="memory"><svg class="icon"><use href="#i-memory"/></svg><span data-i18n="memory">Mémoire</span></button>
+        <button type="button" data-component="results"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="results">Résultats à vérifier</span></button>
+      </div>
+      <div class="component-detail" id="component-detail" aria-live="polite"><h3 id="component-name">Instructions</h3><p id="component-description">Elles encadrent la tâche : rôle de l’agent, objectif, format attendu et actions interdites.</p></div>
+      <div class="grid">
+        <article class="card"><svg class="icon card-icon"><use href="#i-brain"/></svg><h3 data-i18n="modelCard">Le modèle</h3><p data-i18n="modelText">Interprète la demande et propose la prochaine étape. Il peut se tromper : sa proposition n’est pas une preuve.</p></article>
+        <article class="card"><svg class="icon card-icon"><use href="#i-instruction"/></svg><h3 data-i18n="instructionsCard">Les instructions</h3><p data-i18n="instructionsText">Définissent le rôle, l’objectif, le format attendu et les limites à respecter.</p></article>
+        <article class="card t"><svg class="icon card-icon"><use href="#i-tool"/></svg><h3 data-i18n="toolsCard">Les outils</h3><p data-i18n="toolsText">Permettent de rechercher, calculer ou consulter une application. Chaque outil doit avoir un accès précis.</p></article>
+        <article class="card t"><svg class="icon card-icon"><use href="#i-memory"/></svg><h3 data-i18n="memoryCard">La mémoire</h3><p data-i18n="memoryText">Conserve le contexte utile. On ne mémorise que les informations nécessaires, avec une durée adaptée.</p></article>
+      </div>
+    </section>
+
+    <section aria-labelledby="exemple">
+      <p class="mod" data-i18n="mod3">Module 3 · Cas pratique</p>
+      <h2 id="exemple" data-i18n="exampleTitle">Exemple : agent de suivi des demandes</h2>
+      <p data-i18n="exampleIntro"><strong>Objectif :</strong> aider une équipe à traiter les demandes reçues par e-mail. Cliquez sur une étape, ou laissez le cycle défiler.</p>
+      <div class="steps" id="steps">
+        <button class="step on" type="button"><svg class="icon"><use href="#i-chat"/></svg><b data-i18n="read">Lire</b><span data-i18n="readText">Extraire le sujet et l’urgence du message.</span></button>
+        <button class="step" type="button"><svg class="icon"><use href="#i-search"/></svg><b data-i18n="search">Rechercher</b><span data-i18n="searchText">Trouver une réponse dans la base documentaire.</span></button>
+        <button class="step" type="button"><svg class="icon"><use href="#i-edit"/></svg><b data-i18n="draft">Rédiger</b><span data-i18n="draftText">Préparer un brouillon avec la source utilisée.</span></button>
+        <button class="step human" type="button"><svg class="icon"><use href="#i-shield"/></svg><b data-i18n="validate">Valider</b><span data-i18n="validateText">Une personne vérifie et envoie le message.</span></button>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="stepbar"></i></div>
+      <div class="step-detail" id="step-detail" aria-live="polite"><svg class="icon"><use href="#i-chat"/></svg><div><h3 id="step-detail-title">Ce que fait l’agent</h3><p id="step-detail-text">Il extrait le sujet, l’expéditeur et les indices d’urgence. Il ne répond pas encore.</p></div></div>
+      <p class="guard" data-i18n="guard"><strong>Garde-fou :</strong> l’agent prépare une réponse, mais ne l’envoie jamais seul.</p>
+    </section>
+
+    <section aria-labelledby="securite">
+      <p class="mod" data-i18n="mod4">Module 4 · Fiabilité</p>
+      <h2 id="securite" data-i18n="safetyTitle">Concevoir avec prudence</h2>
+      <ul class="rules" id="rules">
+        <li><svg class="icon"><use href="#i-shield"/></svg><p data-i18n="rule1">Donnez à l’agent uniquement les outils et données nécessaires.</p></li>
+        <li><svg class="icon"><use href="#i-check"/></svg><p data-i18n="rule2">Fixez un nombre maximal d’étapes et prévoyez une condition d’arrêt.</p></li>
+        <li><svg class="icon"><use href="#i-agent"/></svg><p data-i18n="rule3">Demandez une validation humaine avant une action importante ou irréversible.</p></li>
+        <li><svg class="icon"><use href="#i-memory"/></svg><p data-i18n="rule4">Journalisez les actions et testez les cas inhabituels, les erreurs et les demandes malveillantes.</p></li>
+        <li><svg class="icon"><use href="#i-shield"/></svg><p data-i18n="rule5">Protégez les données personnelles et vérifiez les résultats avant de les utiliser.</p></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="atelier">
+      <p class="mod" data-i18n="workshopEyebrow">À vous de jouer</p>
+      <h2 id="atelier" data-i18n="workshopTitle">Atelier : dessiner votre premier agent</h2>
+      <p data-i18n="workshopIntro">Choisissez une tâche répétitive, par exemple préparer un compte rendu de réunion, puis complétez cette fiche.</p>
+      <form class="fiche" id="fiche" onsubmit="return false">
+        <label><b data-i18n="fieldGoal">Objectif</b><small data-i18n="fieldGoalHint">Quel résultat concret l’agent doit-il produire ?</small><textarea data-name-fr="Objectif" data-name-ar="الهدف"></textarea></label>
+        <label><b data-i18n="fieldInput">Entrées</b><small data-i18n="fieldInputHint">Quelles informations peut-il lire ?</small><textarea data-name-fr="Entrées" data-name-ar="المدخلات"></textarea></label>
+        <label><b data-i18n="fieldTools">Outils</b><small data-i18n="fieldToolsHint">Quelles actions sont nécessaires ?</small><textarea data-name-fr="Outils" data-name-ar="الأدوات"></textarea></label>
+        <label><b data-i18n="fieldValidation">Validation</b><small data-i18n="fieldValidationHint">À quel moment une personne doit-elle intervenir ?</small><textarea data-name-fr="Validation" data-name-ar="المراجعة البشرية"></textarea></label>
+        <label><b data-i18n="fieldStop">Arrêt</b><small data-i18n="fieldStopHint">Que fait l’agent s’il ne trouve pas une information fiable ?</small><textarea data-name-fr="Arrêt" data-name-ar="التوقف"></textarea></label>
+        <div class="actions"><button type="button" id="copy" data-i18n="copy">Copier ma fiche</button><span id="copied" aria-live="polite"></span></div>
+      </form>
+      <p data-i18n="workshopTest">Testez ensuite votre scénario avec un exemple normal, un exemple incomplet et une demande qui sort du cadre.</p>
+    </section>
+
+    <section aria-labelledby="quiz-title">
+      <p class="mod" data-i18n="quizEyebrow">Vérifiez vos acquis</p>
+      <h2 id="quiz-title" data-i18n="quizTitle">Quiz rapide</h2>
+      <div class="quiz" id="quiz"></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span data-i18n="footerTitle">Formation Agents IA</span> · <a href="formations.html" data-i18n="footerBack">Retour aux formations</a> · Dhiaa Mezni</div></footer>
+
+  <script>
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var bar = document.getElementById('progress');
+      function prog() { var h = document.documentElement.scrollHeight - innerHeight; bar.style.width = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + '%'; }
+      addEventListener('scroll', prog, { passive: true }); prog();
+      if (reduce) document.querySelectorAll('svg').forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
+
+      // Coches animées
+      var rules = document.getElementById('rules');
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { rules.classList.add('go'); o.disconnect(); } }, { threshold: .3 }).observe(rules);
+      } else rules.classList.add('go');
+
+      // Étapes
+      var steps = [].slice.call(document.querySelectorAll('#steps .step')), cur = 0, timer;
+      function show(i) { cur = i; steps.forEach(function (s, k) { s.classList.toggle('on', k === i); }); document.getElementById('stepbar').style.width = (i + 1) * 25 + '%'; }
+      function run() { if (!reduce) timer = setInterval(function () { show((cur + 1) % 4); }, 2600); }
+      steps.forEach(function (s, i) { s.addEventListener('click', function () { clearInterval(timer); show(i); run(); }); });
+      run();
+
+      // Fiche
+      document.getElementById('copy').addEventListener('click', function () {
+        var ar = document.documentElement.lang === 'ar';
+        var txt = [].map.call(document.querySelectorAll('#fiche textarea'), function (t) { return (ar ? t.dataset.nameAr : t.dataset.nameFr) + ' : ' + (t.value || '…'); }).join('\n');
+        var out = document.getElementById('copied');
+        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { out.textContent = ar ? 'تم نسخ النموذج.' : 'Fiche copiée.'; }, function () { out.textContent = ar ? 'تعذر النسخ؛ حدّد النص يدويًا.' : 'Copie impossible : sélectionnez le texte manuellement.'; });
+      });
+
+      // Quiz
+      var Q = [
+        { q: 'Pourquoi demander une validation humaine avant l’envoi d’un e-mail généré par un agent ?', o: ['Pour rendre l’agent plus rapide.', 'Pour vérifier le contenu et garder le contrôle de l’action.', 'Parce qu’un agent ne peut jamais utiliser d’outil.'], a: 1, e: 'La validation réduit les erreurs et laisse la décision finale à une personne.', ar: {q:'لماذا نطلب مراجعة بشرية قبل إرسال بريد إلكتروني أنشأه الوكيل؟',o:['لجعل الوكيل أسرع.','للتحقق من المحتوى والاحتفاظ بالتحكم في الإجراء.','لأن الوكيل لا يستطيع استخدام الأدوات مطلقًا.'],e:'تقلل المراجعة من الأخطاء وتُبقي القرار النهائي بيد الإنسان.'} },
+        { q: 'Que permet de limiter un nombre maximal d’étapes ?', o: ['Le risque que l’agent tourne sans fin.', 'La taille du modèle.', 'La langue des réponses.'], a: 0, e: 'Une condition d’arrêt évite les boucles et les actions en cascade.', ar: {q:'ما الخطر الذي يحدّ منه تحديد عدد أقصى للخطوات؟',o:['خطر استمرار الوكيل في العمل بلا نهاية.','حجم النموذج.','لغة الإجابات.'],e:'يمنع شرط التوقف الحلقات المتكررة وتسلسل الإجراءات.'} },
+        { q: 'Que faire d’un outil dont l’agent n’a pas besoin ?', o: ['Le lui donner au cas où.', 'Ne pas lui donner accès.', 'Lui donner tous les accès pour gagner du temps.'], a: 1, e: 'Moins d’outils et de données, c’est moins de risques.', ar: {q:'ماذا نفعل بأداة لا يحتاج إليها الوكيل؟',o:['نمنحه إياها تحسبًا لأي طارئ.','لا نمنحه صلاحية الوصول إليها.','نمنحه جميع الصلاحيات لتوفير الوقت.'],e:'كلما قلّت الأدوات والبيانات، انخفضت المخاطر.'} }
+      ], box = document.getElementById('quiz'), i = 0, score = 0, quizLang = 'fr';
+      function render() {
+        var ar = quizLang === 'ar', again = ar ? 'أعد المحاولة' : 'Recommencer';
+        if (i >= Q.length) { box.innerHTML = '<h3>' + (ar ? 'النتيجة: ' : 'Score : ') + score + ' / ' + Q.length + '</h3><p>' + (score === Q.length ? (ar ? 'ممتاز، أنت جاهز للورشة.' : 'Parfait, vous êtes prêt pour l’atelier.') : (ar ? 'راجع الوحدات المعنية ثم أعد المحاولة.' : 'Relisez les modules concernés, puis recommencez.')) + '</p><button class="qnext" id="again" type="button">' + again + '</button>'; document.getElementById('again').onclick = function () { i = 0; score = 0; render(); }; return; }
+        var c = Q[i], question = ar ? c.ar : c;
+        box.innerHTML = '<div class="qtop"><span>' + (ar ? 'السؤال ' : 'Question ') + (i + 1) + (ar ? ' من ' : ' sur ') + Q.length + '</span><span>' + (ar ? 'النتيجة: ' : 'Score : ') + score + '</span></div><h3>' + question.q + '</h3>' + question.o.map(function (t, k) { return '<button class="opt" type="button" data-k="' + k + '">' + t + '</button>'; }).join('') + '<p id="fb" aria-live="polite"></p>';
+        [].forEach.call(box.querySelectorAll('.opt'), function (b) {
+          b.onclick = function () {
+            var k = +b.dataset.k, all = box.querySelectorAll('.opt');
+            [].forEach.call(all, function (x) { x.disabled = true; });
+            all[c.a].classList.add('ok'); if (k !== c.a) b.classList.add('no'); else score++;
+            document.getElementById('fb').textContent = (ar ? (k === c.a ? 'إجابة صحيحة. ' : 'ليست الإجابة الصحيحة. ') : (k === c.a ? 'Bonne réponse. ' : 'Pas tout à fait. ')) + question.e;
+            var n = document.createElement('button'); n.className = 'qnext'; n.type = 'button'; n.textContent = i < Q.length - 1 ? (ar ? 'السؤال التالي' : 'Question suivante') : (ar ? 'عرض النتيجة' : 'Voir mon score');
+            n.onclick = function () { i++; render(); }; box.appendChild(n); n.focus();
+          };
+        });
+      }
+      render();
+      window.setQuizLanguage = function (lang) { quizLang = lang; render(); };
+    })();
+  </script>
+  <script>
+    (function () {
+      var translations = {
+        back:{fr:'← Toutes les formations',ar:'← كل الدورات'}, heroTitle:{fr:'Créer un agent IA',ar:'أنشئ وكيلًا للذكاء الاصطناعي'},
+        heroLead:{fr:'Passez du chatbot à un système capable d’agir. Comprenez les composants d’un agent, définissez ses limites et concevez un premier scénario utile.',ar:'انتقل من روبوت المحادثة إلى نظام قادر على تنفيذ المهام. تعرّف إلى مكوّنات الوكيل، وحدّد حدوده، وصمّم سيناريو عمليًا أوليًا.'},
+        duration:{fr:'3 heures',ar:'3 ساعات'},level:{fr:'Niveau intermédiaire',ar:'المستوى: متوسط'},language:{fr:'En français',ar:'بالفرنسية'},format:{fr:'Cours et atelier',ar:'درس وتطبيق'},start:{fr:'Commencer le cours',ar:'ابدأ الدرس'},
+        goal:{fr:'Objectif',ar:'الهدف'},plan:{fr:'Planifier',ar:'التخطيط'},actTool:{fr:'Agir avec un outil',ar:'التنفيذ بأداة'},verify:{fr:'Vérifier',ar:'التحقق'},
+        toc1:{fr:'Comprendre',ar:'المفهوم'},toc2:{fr:'Composants',ar:'المكوّنات'},toc3:{fr:'Exemple',ar:'مثال'},toc4:{fr:'Garde-fous',ar:'ضوابط الأمان'},toc5:{fr:'Atelier',ar:'تطبيق'},toc6:{fr:'Quiz',ar:'اختبار'},
+        mod1:{fr:'Module 1 · Les bases',ar:'الوحدة ١ · الأساسيات'},definitionTitle:{fr:'Qu’est-ce qu’un agent IA ?',ar:'ما هو وكيل الذكاء الاصطناعي؟'},
+        definitionText:{fr:'C’est un système qui reçoit un objectif, utilise un modèle d’IA pour décider quoi faire, puis peut appeler des outils autorisés. Il observe le résultat et poursuit ou s’arrête selon des règles définies.',ar:'هو نظام يتلقى هدفًا، ويستخدم نموذجًا للذكاء الاصطناعي لتحديد الخطوة التالية، ثم يستعين بأدوات مسموح بها. يراقب النتيجة ويواصل العمل أو يتوقف وفق قواعد محددة.'},
+        remember:{fr:'À retenir :',ar:'تذكّر:'},rememberText:{fr:'un chatbot répond principalement avec du texte. Un agent peut aussi déclencher des actions. Ces actions doivent rester limitées et vérifiables.',ar:'روبوت المحادثة يجيب غالبًا بالنص، بينما يستطيع الوكيل أيضًا تنفيذ إجراءات. يجب أن تبقى هذه الإجراءات محدودة وقابلة للتحقق.'},
+        chatbot:{fr:'Chatbot',ar:'روبوت محادثة'},chatbotText:{fr:'Reçoit une question, répond avec du texte.',ar:'يتلقى سؤالًا ويجيب عنه بالنص.'},agent:{fr:'Agent',ar:'وكيل ذكي'},agentText:{fr:'Planifie, utilise des outils, vérifie le résultat.',ar:'يخطط ويستخدم الأدوات ويتحقق من النتيجة.'},
+        mod2:{fr:'Module 2 · Architecture',ar:'الوحدة ٢ · البنية'},componentsTitle:{fr:'Les composants essentiels',ar:'المكوّنات الأساسية'},instructions:{fr:'Instructions',ar:'التعليمات'},tools:{fr:'Outils',ar:'الأدوات'},memory:{fr:'Mémoire',ar:'الذاكرة'},results:{fr:'Résultats à vérifier',ar:'نتائج للتحقق'},model:{fr:'Modèle IA',ar:'نموذج الذكاء الاصطناعي'},
+        modelCard:{fr:'Le modèle',ar:'النموذج'},modelText:{fr:'Interprète la demande et propose la prochaine étape. Il peut se tromper : sa proposition n’est pas une preuve.',ar:'يفهم الطلب ويقترح الخطوة التالية. وقد يخطئ؛ فاقتراحه ليس دليلًا مؤكدًا.'},
+        instructionsCard:{fr:'Les instructions',ar:'التعليمات'},instructionsText:{fr:'Définissent le rôle, l’objectif, le format attendu et les limites à respecter.',ar:'تحدد الدور والهدف والتنسيق المطلوب والحدود التي يجب احترامها.'},
+        toolsCard:{fr:'Les outils',ar:'الأدوات'},toolsText:{fr:'Permettent de rechercher, calculer ou consulter une application. Chaque outil doit avoir un accès précis.',ar:'تتيح البحث أو الحساب أو استخدام تطبيق. يجب تحديد صلاحيات كل أداة بدقة.'},
+        memoryCard:{fr:'La mémoire',ar:'الذاكرة'},memoryText:{fr:'Conserve le contexte utile. On ne mémorise que les informations nécessaires, avec une durée adaptée.',ar:'تحتفظ بالسياق المفيد. لا تُحفظ إلا المعلومات الضرورية وللمدة المناسبة.'},
+        mod3:{fr:'Module 3 · Cas pratique',ar:'الوحدة ٣ · تطبيق عملي'},exampleTitle:{fr:'Exemple : agent de suivi des demandes',ar:'مثال: وكيل لمتابعة الطلبات'},exampleIntro:{fr:'<strong>Objectif :</strong> aider une équipe à traiter les demandes reçues par e-mail. Cliquez sur une étape, ou laissez le cycle défiler.',ar:'<strong>الهدف:</strong> مساعدة فريق على معالجة الطلبات الواردة عبر البريد الإلكتروني. انقر على خطوة أو اترك الدورة تعمل تلقائيًا.'},
+        read:{fr:'Lire',ar:'قراءة'},readText:{fr:'Extraire le sujet et l’urgence du message.',ar:'استخراج موضوع الرسالة ومدى استعجالها.'},search:{fr:'Rechercher',ar:'بحث'},searchText:{fr:'Trouver une réponse dans la base documentaire.',ar:'العثور على إجابة في قاعدة المعرفة.'},draft:{fr:'Rédiger',ar:'صياغة'},draftText:{fr:'Préparer un brouillon avec la source utilisée.',ar:'إعداد مسودة مع ذكر المصدر المستخدم.'},validate:{fr:'Valider',ar:'مراجعة'},validateText:{fr:'Une personne vérifie et envoie le message.',ar:'يراجع شخصٌ الرسالة ثم يرسلها.'},guard:{fr:'<strong>Garde-fou :</strong> l’agent prépare une réponse, mais ne l’envoie jamais seul.',ar:'<strong>ضابط أمان:</strong> يُعدّ الوكيل الرد، لكنه لا يرسله من تلقاء نفسه.'},
+        mod4:{fr:'Module 4 · Fiabilité',ar:'الوحدة ٤ · الموثوقية'},safetyTitle:{fr:'Concevoir avec prudence',ar:'صمّم بحذر'},rule1:{fr:'Donnez à l’agent uniquement les outils et données nécessaires.',ar:'امنح الوكيل الأدوات والبيانات الضرورية فقط.'},rule2:{fr:'Fixez un nombre maximal d’étapes et prévoyez une condition d’arrêt.',ar:'حدّد عددًا أقصى للخطوات وضع شرطًا واضحًا للتوقف.'},rule3:{fr:'Demandez une validation humaine avant une action importante ou irréversible.',ar:'اطلب مراجعة بشرية قبل أي إجراء مهم أو غير قابل للتراجع.'},rule4:{fr:'Journalisez les actions et testez les cas inhabituels, les erreurs et les demandes malveillantes.',ar:'سجّل الإجراءات واختبر الحالات غير المعتادة والأخطاء والطلبات الضارة.'},rule5:{fr:'Protégez les données personnelles et vérifiez les résultats avant de les utiliser.',ar:'احمِ البيانات الشخصية وتحقق من النتائج قبل استخدامها.'},
+        workshopEyebrow:{fr:'À vous de jouer',ar:'حان دورك'},workshopTitle:{fr:'Atelier : dessiner votre premier agent',ar:'تطبيق: صمّم وكيلك الأول'},workshopIntro:{fr:'Choisissez une tâche répétitive, par exemple préparer un compte rendu de réunion, puis complétez cette fiche.',ar:'اختر مهمة متكررة، مثل إعداد محضر اجتماع، ثم أكمل هذه البطاقة.'},
+        fieldGoal:{fr:'Objectif',ar:'الهدف'},fieldGoalHint:{fr:'Quel résultat concret l’agent doit-il produire ?',ar:'ما النتيجة المحددة التي ينبغي للوكيل إنتاجها؟'},fieldInput:{fr:'Entrées',ar:'المدخلات'},fieldInputHint:{fr:'Quelles informations peut-il lire ?',ar:'ما المعلومات التي يمكنه قراءتها؟'},fieldTools:{fr:'Outils',ar:'الأدوات'},fieldToolsHint:{fr:'Quelles actions sont nécessaires ?',ar:'ما الإجراءات اللازمة؟'},fieldValidation:{fr:'Validation',ar:'المراجعة البشرية'},fieldValidationHint:{fr:'À quel moment une personne doit-elle intervenir ?',ar:'متى يجب أن يتدخل شخص للمراجعة؟'},fieldStop:{fr:'Arrêt',ar:'التوقف'},fieldStopHint:{fr:'Que fait l’agent s’il ne trouve pas une information fiable ?',ar:'ماذا يفعل الوكيل إذا لم يجد معلومة موثوقة؟'},copy:{fr:'Copier ma fiche',ar:'انسخ إجاباتي'},workshopTest:{fr:'Testez ensuite votre scénario avec un exemple normal, un exemple incomplet et une demande qui sort du cadre.',ar:'اختبر السيناريو بمثال عادي، ومثال ناقص، وطلب خارج النطاق المحدد.'},
+        quizEyebrow:{fr:'Vérifiez vos acquis',ar:'تحقق مما تعلمته'},quizTitle:{fr:'Quiz rapide',ar:'اختبار سريع'},footerTitle:{fr:'Formation Agents IA',ar:'دورة الوكلاء الأذكياء'},footerBack:{fr:'Retour aux formations',ar:'العودة إلى الدورات'},skip:{fr:'Aller au contenu',ar:'انتقل إلى المحتوى'}
+      };
+      var button = document.getElementById('lang-toggle');
+      function setLanguage(lang) {
+        var ar = lang === 'ar';
+        document.documentElement.lang = lang;
+        document.body.dir = ar ? 'rtl' : 'ltr';
+        document.title = ar ? 'إنشاء وكيل ذكاء اصطناعي | دورة تطبيقية — Dhiaa Mezni' : 'Agents IA — Formation pratique | Dhiaa Mezni';
+        document.querySelector('meta[name="description"]').content = ar ? 'دورة عملية لفهم الوكلاء الأذكياء وأدواتهم وذاكرتهم وحدودهم.' : 'Formation pratique pour comprendre les agents IA, leurs outils, leur mémoire et leurs limites.';
+        document.querySelectorAll('[data-i18n]').forEach(function (el) { var item = translations[el.dataset.i18n]; if (item) el.innerHTML = item[lang]; });
+        button.textContent = ar ? 'Français' : 'العربية';
+        button.setAttribute('aria-label', ar ? 'Passer au français' : 'التبديل إلى العربية');
+        button.setAttribute('aria-pressed', String(ar));
+        document.querySelector('.nav').setAttribute('aria-label', ar ? 'التنقل' : 'Navigation');
+        document.querySelector('.toc').setAttribute('aria-label', ar ? 'فهرس الدورة' : 'Sommaire du cours');
+        document.querySelector('.meta').setAttribute('aria-label', ar ? 'معلومات عن الدورة' : 'Informations sur la formation');
+        document.querySelector('.stage svg').setAttribute('aria-label', ar ? 'مخطط دورة الوكيل الذكي: هدف، تخطيط، تنفيذ بأداة، ثم تحقق وإعادة الدورة.' : 'Schéma animé : le cycle d’un agent IA, qui va de l’objectif à la planification, à l’action avec un outil, puis à la vérification, et recommence.');
+        document.querySelector('.stage[style] svg').setAttribute('aria-label', ar ? 'مخطط المكونات: يتفاعل النموذج مع التعليمات والأدوات والذاكرة والنتائج التي يجب التحقق منها.' : 'Schéma animé : le modèle est au centre et échange avec les instructions, les outils et la mémoire.');
+        document.querySelectorAll('#fiche textarea').forEach(function (t) { t.dir = ar ? 'rtl' : 'ltr'; });
+        if (window.setQuizLanguage) window.setQuizLanguage(lang);
+        try { localStorage.setItem('agents-ia-lang', lang); } catch (e) {}
+      }
+      button.addEventListener('click', function () { setLanguage(document.documentElement.lang === 'fr' ? 'ar' : 'fr'); });
+      var saved = 'fr';
+      try { saved = localStorage.getItem('agents-ia-lang') || 'fr'; } catch (e) {}
+      setLanguage(saved === 'ar' ? 'ar' : 'fr');
+    })();
+  </script>
+</body>
+</html>
