@@ -4,29 +4,31 @@ declare(strict_types=1);
 /** Lit les variables DB_* depuis le fichier .env sans dépendance externe. */
 function lireEnv(string $chemin): array
 {
-    if (!is_file($chemin) || !is_readable($chemin)) {
-        throw new RuntimeException('Le fichier .env est absent ou illisible.');
+    $env = [];
+    if (is_file($chemin) && is_readable($chemin)) {
+        foreach (file($chemin, FILE_IGNORE_NEW_LINES) as $ligne) {
+            $ligne = trim($ligne);
+            if ($ligne === '' || str_starts_with($ligne, '#') || !str_contains($ligne, '=')) {
+                continue;
+            }
+
+            [$cle, $valeur] = explode('=', $ligne, 2);
+            $cle = trim($cle);
+            $valeur = trim($valeur);
+            if ($valeur !== '' && (($valeur[0] === '"' && str_ends_with($valeur, '"')) || ($valeur[0] === "'" && str_ends_with($valeur, "'")))) {
+                $valeur = substr($valeur, 1, -1);
+            }
+
+            if (in_array($cle, ['DB_HOST', 'DB_PORT', 'DB_DATABASE', 'DB_USERNAME', 'DB_PASSWORD'], true)) {
+                $env[$cle] = $valeur;
+            }
+        }
     }
 
-    $env = [];
-    foreach (file($chemin, FILE_IGNORE_NEW_LINES) as $ligne) {
-        $ligne = trim($ligne);
-        if ($ligne === '' || str_starts_with($ligne, '#')) {
-            continue;
-        }
-
-        if (!str_contains($ligne, '=')) {
-            continue;
-        }
-
-        [$cle, $valeur] = explode('=', $ligne, 2);
-        $cle = trim($cle);
-        $valeur = trim($valeur);
-        if ($valeur !== '' && (($valeur[0] === '"' && str_ends_with($valeur, '"')) || ($valeur[0] === "'" && str_ends_with($valeur, "'")))) {
-            $valeur = substr($valeur, 1, -1);
-        }
-
-        if (in_array($cle, ['DB_HOST', 'DB_PORT', 'DB_DATABASE', 'DB_USERNAME', 'DB_PASSWORD'], true)) {
+    // En production, les secrets doivent venir des variables d'environnement du service.
+    foreach (['DB_HOST', 'DB_PORT', 'DB_DATABASE', 'DB_USERNAME', 'DB_PASSWORD'] as $cle) {
+        $valeur = getenv($cle);
+        if ($valeur !== false) {
             $env[$cle] = $valeur;
         }
     }
