@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atelier projet IT : Web, Mobile, IA et Scrum</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9edf5;--paper:#fdfdfb;--line:#dbe3f2;--ink:#14235c;--txt:#2b3557;--blue:#1f3fa0;--green:#2e9e57;--orange:#ee8a1f;--purple:#6a3fb5;--red:#d6335b;--yel:#ffd93b;--note:#fff3a6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1226;--paper:#182142;--line:#26325c;--ink:#dfe7ff;--txt:#c3cdee;--note:#6b5f1c}}
+:root[data-theme="dark"]{--bg:#0c1226;--paper:#182142;--line:#26325c;--ink:#dfe7ff;--txt:#c3cdee;--note:#6b5f1c}
+html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Cairo,Tahoma,Arial,sans-serif;line-height:1.7}
+header{text-align:center;padding:28px 16px 8px}
+header h1{margin:0;color:var(--ink);font-size:clamp(24px,5vw,38px);font-weight:800}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--bg)}
+nav a{flex:none;display:flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink);border:2px solid var(--blue);border-radius:99px;padding:2px 12px;background:var(--paper)}
+nav a:focus-visible,nav a:hover{background:var(--yel);color:#14235c}
+nav a b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:800}
+nav a.on{background:var(--yel);color:#14235c;border-color:var(--orange)}nav a.on b{background:var(--orange)}
+main{width:100%;margin:0;padding:8px 14px 40px;display:grid;gap:28px}
+.page{position:relative;background:var(--paper);border-radius:10px;padding:22px 20px 18px 44px;box-shadow:0 2px 0 var(--line),0 10px 24px rgba(20,35,92,.12);background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+.page:before{content:"";position:absolute;top:10px;bottom:10px;left:10px;width:16px;background:radial-gradient(circle at 50% 50%,var(--ink) 0 4px,transparent 5px) 0 0/16px 26px repeat-y}
+.page h2{margin:2px 0 0;color:var(--ink);font-size:clamp(24px,5vw,34px);font-weight:800;line-height:1.35;display:inline;background:linear-gradient(transparent 62%,var(--yel) 62% 92%,transparent 92%)}
+.sub{margin:6px 0 14px;font-weight:600;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.blk{background:var(--paper);border:2px dashed var(--c);border-radius:12px;padding:12px 14px;margin-top:14px}
+.blk h3{display:inline-block;margin:-26px 0 6px;padding:0 12px;background:var(--c);color:#fff;border-radius:6px;font-size:15px;font-weight:800;transform:rotate(-1deg)}
+.il{list-style:none;padding:0;margin:0}
+.il li{display:flex;gap:8px;align-items:flex-start;margin:3px 0}
+.ib{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,var(--paper));font-size:19px;transition:transform .25s}
+.il li:hover .ib{transform:scale(1.25) rotate(-8deg)}
+.note,.end{margin-top:14px;padding:10px 14px;border-radius:6px;font-weight:600}
+.note{background:var(--note);color:var(--ink);transform:rotate(-.6deg);box-shadow:2px 3px 0 rgba(0,0,0,.12);width:fit-content;max-width:100%}
+.end{border:2px solid var(--blue);border-radius:12px;color:var(--ink)}.end b{color:var(--blue)}
+footer{text-align:center;padding:20px;font-weight:600;color:var(--ink)}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:4px;z-index:9;background:linear-gradient(90deg,var(--blue),var(--yel));background-size:200% 100%;animation:sh 3s linear infinite;transform-origin:left;transform:scaleX(0)}
+@keyframes sh{to{background-position:-200% 0}}
+.hero{position:absolute;top:14px;right:16px;font-size:clamp(42px,9vw,64px);animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+.flow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 2px;margin-top:6px}
+.st{flex:1 1 92px;min-width:92px;max-width:170px;text-align:center}
+.ico{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 4px;border-radius:16px;background:color-mix(in srgb,var(--c) 14%,var(--paper));border:2px solid var(--c);font-size:36px;transition:transform .25s;animation:gl 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*.45s)}
+@keyframes gl{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}}
+.st:hover .ico{transform:translateY(-4px) rotate(-6deg) scale(1.08)}
+.num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:800}
+.st b{display:block;font-size:13px;line-height:1.4;color:var(--ink)}.st small{display:block;font-size:11.5px;line-height:1.45}
+.ar{align-self:center;margin-top:-30px;color:var(--c);font-style:normal;font-size:14px;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+.js .page{opacity:0;transform:translateY(36px) rotate(.5deg);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .page.in{opacity:1;transform:none}
+.js .page h2{background-repeat:no-repeat;background-size:0 100%;transition:background-size .9s .35s}
+.js .page.in h2{background-size:100% 100%}
+.js .blk{opacity:0;transform:translateY(22px) scale(.97);transition:opacity .5s,transform .5s;transition-delay:calc(var(--k)*90ms + 250ms)}
+.js .in .blk{opacity:1;transform:none}
+.js .in .blk:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 8px 18px rgba(20,35,92,.15)}
+.js .in .note{animation:pop .8s 1s both}
+@keyframes pop{0%{transform:rotate(-6deg) scale(.7);opacity:0}60%{transform:rotate(2deg) scale(1.05)}100%{transform:rotate(-.6deg);opacity:1}}
+#art svg{width:min(760px,100%);height:auto;display:block;margin:0 auto 12px;filter:drop-shadow(0 12px 24px rgba(20,35,92,.16))}
+.flowline{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin:8px 0 0;font-weight:600;color:var(--ink)}
+.flowline span{background:var(--paper);border:2px solid var(--blue);border-radius:99px;padding:0 12px;animation:fl 3s ease-in-out infinite}
+.flowline span:nth-of-type(2){animation-delay:.5s}.flowline span:nth-of-type(3){animation-delay:1s}
+.flowline i{color:var(--orange);font-style:normal}
+@keyframes fl{50%{background:var(--yel);color:#14235c;transform:translateY(-3px)}}
+.dig{margin-top:14px;border:2px solid var(--purple);border-radius:12px;background:var(--paper);overflow:hidden}
+.dig summary{cursor:pointer;padding:8px 14px;font-weight:800;color:var(--purple);list-style:none;display:flex;align-items:center;gap:8px}
+.dig summary::-webkit-details-marker{display:none}
+.dig summary:after{content:"＋";margin-left:auto;transition:transform .3s}
+.dig[open] summary:after{transform:rotate(45deg)}
+.dig ul{margin:0;padding:4px 16px 12px 34px;animation:dg .5s}.dig li{margin:4px 0}.dig li::marker{color:var(--purple)}
+@keyframes dg{from{opacity:0;transform:translateY(-8px)}}
+.fg{margin:8px 16px 0}.fg svg{width:min(460px,100%);display:block;margin:0 auto;overflow:visible}
+.fi{animation:fi .6s both;animation-delay:var(--d)}@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.fa{stroke-dasharray:5 4;animation:da 1s linear infinite}@keyframes da{to{stroke-dashoffset:-9}}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.85em;background:color-mix(in srgb,var(--blue) 12%,var(--paper));border-radius:6px;padding:1px 6px}
+.ph{background:var(--yel);color:#14235c;border-radius:4px;padding:0 5px;font-weight:700}
+.cta{display:inline-block;margin-top:14px;background:var(--yel);color:#14235c;border:2px solid var(--blue);border-radius:99px;padding:8px 26px;font-weight:800;text-decoration:none;transition:transform .2s}
+.cta:hover{transform:translateY(-3px) rotate(-1deg)}
+.cta:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+#top{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));right:16px;width:44px;height:44px;border-radius:50%;border:2px solid var(--blue);background:var(--yel);color:#14235c;font-size:20px;cursor:pointer;z-index:8;opacity:0;pointer-events:none;transform:scale(.6);transition:.3s}
+#top.show{opacity:1;pointer-events:auto;transform:none}
+.hm{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9999;padding:8px 14px;border-radius:999px;background:#165dce;color:#fff;text-decoration:none;font:700 13px system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 8px 24px #142b5740}
+@media (min-width:900px){
+html{scroll-padding-top:16px}
+body{padding-left:250px}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;flex-direction:column;align-items:stretch;overflow-y:auto;overflow-x:hidden;gap:6px;padding:20px 14px;background:var(--paper);border-right:2px solid var(--line);z-index:7}
+nav:before{content:"Sommaire";font-weight:800;color:var(--ink);font-size:18px;padding:0 4px 6px}
+nav a{white-space:normal;line-height:1.4;padding:7px 12px;border-color:transparent;background:transparent;border-radius:10px;font-size:14px;transition:transform .2s}
+nav a.on{border-color:var(--orange)}nav a:hover{transform:translateX(4px)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .page,.js .blk{opacity:1;transform:none}.js .page h2{background-size:100% 100%}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="hm" href="index.html">← Accueil</a>
+<header><div id="art"><svg viewBox="0 0 760 220" role="img" aria-label="Atelier projet IT" direction="ltr"><rect x="8" y="8" width="744" height="204" rx="30" fill="#1c2a58"/><circle cx="635" cy="110" r="80" fill="#fff" fill-opacity=".07"/><text x="635" y="142" text-anchor="middle" font-size="90" fill="#ffd93b" font-family="monospace" font-weight="800">&lt;/&gt;</text><text x="62" y="95" fill="#fff" font-family="Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="3">CODE · SCRUM · PRESENT</text><text x="60" y="165" fill="#fff" font-family="Arial,sans-serif" font-size="58" font-weight="800">Atelier <tspan fill="#ffd93b">Projet IT</tspan></text><path d="M62 190h280" stroke="#ffd93b" stroke-width="5" stroke-linecap="round"/></svg></div>
+<h1>Web, mobile, IA et données en équipe Scrum</h1>
+<p class="flowline"><span>🧭 Scrum</span><i>▶</i><span>📱 Web &amp; Mobile</span><i>▶</i><span>🧠 IA &amp; Data</span><i>▶</i><span>🎤 Soutenance</span></p>
+<p style="margin:10px 0 0;font-weight:600">Programme présenté à Madame <span class="ph">[Nom de l’enseignante]</span> · par Dhiaa Mezni, formateur IT</p></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>Dhiaa Mezni — Développeur Full Stack &amp; Formateur IT · Jendouba, Tunisie</footer>
+<script>
+const B='blue',G='green',O='orange',P='purple',R='red';
+const D=[
+["Présentation du programme","Un atelier projet pour étudiants IT",[
+["Le principe",B,["12 séances de 3 h consacrées à un seul projet d’équipe","Application web et mobile avec IA et analyse de données"]],
+["À qui ?",G,["Étudiants IT avec des bases en programmation","Équipes de 3 à 5 étudiants, rôles Scrum en rotation"]],
+["Ce que vous gagnez",O,["Un projet complet pour votre portfolio","Un retour personnalisé du jury et une attestation"]]],
+"Vous travaillez comme dans une vraie équipe de développement.","12 séances = 4 modules, 3 sprints et 1 soutenance finale.",
+["Prérequis : variables, conditions, boucles, fonctions et HTML.","Les outils (Laravel, React, Python) sont enseignés pendant le parcours."],
+[['🧭','Conception'],['📱','Web & mobile'],['🧠','IA & data'],['🎤','Soutenance']]],
+["Conception et méthodologie Scrum","Module 1 · 2 séances · 6 h",[
+["Cadrer le projet",B,["Cahier des charges et user stories","Backlog priorisé"]],
+["Modéliser",G,["Cas d’utilisation et modèle de base de données","Maquettes et prototypage"]],
+["Travailler en équipe",O,["Rôles : Product Owner, Scrum Master, équipe","Git, branches et revues de code"]]],
+"Un bon backlog évite la moitié des problèmes du projet.","Livrable : cahier des charges, backlog et maquettes validés.",
+["Chaque sprint se termine par une revue et une rétrospective.","Le formateur joue le rôle de coach agile."],
+[['📝','Besoin'],['📋','Backlog'],['🎨','Maquettes'],['🌿','Git']]],
+["Applications web et mobile","Module 2 · 4 séances · 12 h",[
+["API et base de données",B,["API REST avec Laravel","Base PostgreSQL et authentification"]],
+["Interfaces",G,["Interface web avec React","Application mobile avec React Native"]],
+["Qualité et déploiement",O,["Sécurité : validation, rôles et variables d’environnement","Conteneurs avec Docker"]]],
+"Une seule API alimente le web et le mobile.","Livrable : application web et mobile fonctionnelle, connectée à l’API.",
+["Commencez par les fonctionnalités à plus forte valeur.","Testez à chaque sprint, pas seulement à la fin."],
+[['🗄️','PostgreSQL'],['🔌','API Laravel'],['⚛️','React'],['📱','React Native']]],
+["IA et analyse de données","Module 3 · 3 séances · 9 h",[
+["Données",B,["Collecte et nettoyage avec Python","Analyse et visualisation"]],
+["Intelligence artificielle",G,["Prompts efficaces, embeddings et RAG","Intégrer une fonction d’IA dans le produit"]],
+["Fiabilité",R,["Évaluer et vérifier les réponses de l’IA","Protéger la clé API : toujours côté serveur"]]],
+"L’IA propose, l’équipe vérifie et décide.","Livrable : tableau de bord de données et fonction d’IA intégrée.",
+["Séparez les données d’entraînement et de test.","Documentez vos prompts comme du code."],
+[['🗃️','Données'],['🧹','Nettoyage'],['📊','Analyse'],['🤖','IA']]],
+["Suivi, soutenance et présentation","Module 4 · 3 séances · 9 h",[
+["Suivi par sprint",B,["Point d’avancement avec le formateur","Revue de sprint et rétrospective"]],
+["Préparer la démo",G,["Scénario de démonstration clair","Support de présentation de 15 minutes"]],
+["Évaluation",O,["Conception et méthode","Application, IA et données, présentation"]]],
+"Une démo qui marche vaut mieux que dix diapositives.","Livrable : démonstration finale devant jury, par équipe.",
+["Répétez la soutenance au moins une fois.","Barème et pondération à définir avec l’établissement."],
+[['🔁','Sprint'],['🎬','Démo'],['🎤','Soutenance'],['🏆','Attestation']]],
+["Inscription","Rejoignez une équipe Scrum",[
+["Informations pratiques",B,["Début : <span class='ph'>[date]</span>","Lieu : <span class='ph'>[lieu ou en ligne]</span>","Places : <span class='ph'>[nombre]</span>"]],
+["Pour s’inscrire",G,["Écrivez-nous avec votre nom et votre filière","Constituez votre équipe ou rejoignez-en une"]]],
+"Places limitées : les équipes se forment dans l’ordre d’inscription.","Réservez votre place et lancez votre premier sprint.",
+["Besoin d’un renseignement ? Contactez le formateur.","Le programme peut être adapté au calendrier de l’établissement."],
+[['✉️','Inscription'],['👥','Équipe'],['🚀','Sprint 0'],['🎓','Projet']]]
+];
+const HE=['🎓','🧭','📱','🧠','🎤','✉️'],CL=['--blue','--green','--orange','--purple','--red'];
+const IC=[[/danger|fiabilité|clé/i,'⚠️'],[/données|nettoyage/i,'🗃️'],[/intelligence|prompts/i,'🤖'],[/api|base|postgre/i,'🗄️'],[/interface|react/i,'📱'],[/qualité|sécurité|docker/i,'🛡️'],[/cadrer|besoin|cahier/i,'📝'],[/modél|maquette/i,'🎨'],[/équipe|rôles|travailler|git/i,'👥'],[/suivi|sprint/i,'🔁'],[/démo|soutenance|présentation/i,'🎬'],[/évaluation|conception/i,'🏆'],[/principe|pratiques|informations/i,'🧭'],[/gagnez|portfolio|projet/i,'🎓'],[/qui|inscri/i,'✉️']];
+const ic=t=>{for(const[r,e]of IC)if(r.test(t))return e;return null};
+const $=i=>document.getElementById(i),nav=$('nav'),main=$('main');
+document.documentElement.classList.add('js');
+const TX=(a,y,t,z=12)=>`<text x="${a}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="600" fill="var(--ink)">${t}</text>`;
+function flow(it){const n=it.length,g=420/n;let o='';
+ it.forEach(([e,l],i)=>{const c=`var(${CL[i%5]})`,cx=g*(i+.5);
+  o+=`<g class="fi" style="--d:${i*.25}s"><rect x="${cx-30}" y="18" width="60" height="60" rx="14" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2"/>${TX(cx,58,e,28)}${TX(cx,98,l,11)}</g>`;
+  if(i<n-1)o+=`<path class="fa" d="M${cx+36} 48H${cx+g-36}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`});
+ return `<svg viewBox="0 0 420 115" direction="ltr"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>${o}</svg>`}
+D.forEach((d,n)=>{const[t,s,bl,note,end,dg,fl]=d,id='p'+(n+1);
+ nav.insertAdjacentHTML('beforeend',`<a href="#${id}" title="${t}"><b>${n+1}</b><span>${t}</span></a>`);
+ const blocks=bl.map(([h,c,it],k)=>`<section class="blk" style="--c:var(--${c});--k:${k}"><h3>${ic(h)||''} ${h}</h3><ul class="il">${it.map(z=>`<li><span class="ib">${ic(z)||'✦'}</span><span>${z}</span></li>`).join('')}</ul></section>`).join('');
+ const cta=n==5?`<a class="cta" href="mailto:contact@example.com?subject=Inscription%20Atelier%20projet%20IT">✉️ Je réserve ma place</a>`:'';
+ main.insertAdjacentHTML('beforeend',`<article class="page" id="${id}"><span class="hero" aria-hidden="true">${HE[n]}</span><h2>${t}</h2><p class="sub">${s}</p><div class="grid">${blocks}</div><div class="note">💡 ${note}</div><div class="end"><b>À retenir : </b>${end}</div>${cta}<details class="dig"><summary>🔎 Aller plus loin</summary><figure class="fg">${flow(fl)}</figure><ul>${dg.map(z=>`<li>${z}</li>`).join('')}</ul></details></article>`)});
+const pages=document.querySelectorAll('.page');
+if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.08});pages.forEach(p=>o.observe(p))}else pages.forEach(p=>p.classList.add('in'));
+const links=[...nav.querySelectorAll('a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})})}),{rootMargin:'-30% 0px -60% 0px'});pages.forEach(p=>so.observe(p));
+const tb=document.createElement('button');tb.id='top';tb.textContent='↑';tb.setAttribute('aria-label','Haut de page');tb.onclick=()=>scrollTo({top:0});document.body.append(tb);
+const bar=document.createElement('div');bar.id='bar';document.body.prepend(bar);
+addEventListener('scroll',()=>{const h=document.documentElement;tb.classList.toggle('show',scrollY>600);bar.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`},{passive:true});
+</script>
+</body>
+</html>
