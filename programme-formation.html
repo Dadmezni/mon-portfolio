@@ -90,11 +90,73 @@ nav a{white-space:normal;line-height:1.4;padding:7px 12px;border-color:transpare
 nav a.on{border-color:var(--orange)}nav a:hover{transform:translateX(4px)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .page,.js .blk{opacity:1;transform:none}.js .page h2{background-size:100% 100%}html{scroll-behavior:auto}}
+
+.si{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+.ib .si{width:18px;height:18px;color:var(--c)}
+.blk h3 .si{width:15px;height:15px;margin-right:4px;vertical-align:-.15em}
+.tile{position:absolute;top:14px;right:16px;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--c1,var(--blue)),var(--purple));box-shadow:0 10px 24px rgba(20,35,92,.3);animation:bob 3.2s ease-in-out infinite}
+.tile .si{width:30px;height:30px}
+.page h2{padding-right:76px}
+.vis{margin:18px 0 4px;background:color-mix(in srgb,var(--blue) 6%,var(--paper));border:2px solid var(--line);border-radius:16px;padding:14px;overflow:hidden}
+.vis>b{display:flex;align-items:center;gap:8px;color:var(--ink);margin-bottom:8px;font-size:15px}
+.vis svg.v{width:100%;height:auto;display:block;overflow:visible}
+.cnts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:14px}
+.cn{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px;text-align:center;transition:transform .25s,border-color .25s}
+.cn:hover{transform:translateY(-4px);border-color:var(--c)}
+.cn .si{width:26px;height:26px;color:var(--c)}
+.cn strong{display:block;font-size:2rem;line-height:1.1;color:var(--ink);font-weight:800}
+.cn span{font-size:12.5px}
+.rm{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rm i{width:calc(8.33% - 6px);min-width:34px;height:34px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;font:800 13px Cairo,sans-serif;opacity:.18;animation:lit 6s infinite;animation-delay:calc(var(--k)*.4s)}
+@keyframes lit{0%,6%{opacity:.18;transform:scale(.9)}12%,70%{opacity:1;transform:scale(1)}100%{opacity:.18}}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:12.5px}
+.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+.kb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;height:190px}
+.kb>div{background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:6px;font-weight:800;font-size:12.5px;color:var(--ink);text-align:center}
+.kc{position:absolute;width:calc(33.3% - 16px);height:38px;border-radius:9px;color:#fff;font:700 12px Cairo,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.18);background:var(--c);top:calc(34px + var(--r)*44px);left:8px;animation:mv 9s ease-in-out infinite;animation-delay:calc(var(--d)*1s)}
+@keyframes mv{0%,18%{left:8px}30%,55%{left:calc(33.3% + 4px)}68%,92%{left:calc(66.6% + 2px)}100%{left:8px}}
+.pul{animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:gr 3.5s ease-in-out infinite;animation-delay:calc(var(--k)*.2s)}
+@keyframes gr{0%{transform:scaleY(.1)}35%,85%{transform:scaleY(1)}100%{transform:scaleY(.1)}}
+.dr{stroke-dasharray:420;stroke-dashoffset:420;animation:drw 4.5s ease-in-out infinite}
+@keyframes drw{0%{stroke-dashoffset:420}60%,100%{stroke-dashoffset:0}}
+.msg{opacity:0;animation:rv 6s infinite}
+.msg.b{animation-delay:1.2s}
+@keyframes rv{0%{opacity:0;transform:translateY(8px)}12%,88%{opacity:1;transform:none}100%{opacity:0}}
+.flt{animation:ft 4s ease-in-out infinite;animation-delay:calc(var(--k)*.6s)}
+@keyframes ft{50%{transform:translateY(-9px)}}
+.ln{transform-box:fill-box;transform-origin:left;animation:ty 4s ease-in-out infinite;animation-delay:calc(var(--k)*.35s)}
+@keyframes ty{0%{transform:scaleX(0)}30%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.stp{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.stp div{flex:1 1 150px;display:flex;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:700;color:var(--ink);font-size:14px}
+.stp .si{width:34px;height:34px;padding:7px;border-radius:50%;background:var(--c);color:#fff}
+.cta{animation:cp 2.4s ease-in-out infinite}
+@keyframes cp{0%,100%{box-shadow:0 0 0 0 rgba(255,217,59,.7)}50%{box-shadow:0 0 0 12px rgba(255,217,59,0)}}
+.hm,.cta{display:inline-flex;align-items:center;gap:8px}
+@media (prefers-reduced-motion:reduce){.rm i{opacity:1}.kc,.bar,.msg,.flt,.ln,.pul{animation:none!important}.dr{stroke-dashoffset:0}.msg{opacity:1}.ln,.bar{transform:none}}
 </style>
 </head>
 <body>
 <a class="hm" href="index.html">← Accueil</a>
-<header><div id="art"><svg viewBox="0 0 760 220" role="img" aria-label="Atelier projet IT" direction="ltr"><rect x="8" y="8" width="744" height="204" rx="30" fill="#1c2a58"/><circle cx="635" cy="110" r="80" fill="#fff" fill-opacity=".07"/><text x="635" y="142" text-anchor="middle" font-size="90" fill="#ffd93b" font-family="monospace" font-weight="800">&lt;/&gt;</text><text x="62" y="95" fill="#fff" font-family="Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="3">CODE · SCRUM · PRESENT</text><text x="60" y="165" fill="#fff" font-family="Arial,sans-serif" font-size="58" font-weight="800">Atelier <tspan fill="#ffd93b">Projet IT</tspan></text><path d="M62 190h280" stroke="#ffd93b" stroke-width="5" stroke-linecap="round"/></svg></div>
+<header><div id="art"><svg viewBox="0 0 760 270" role="img" aria-label="Atelier projet IT : ordinateur, mobile, données et IA" direction="ltr">
+<defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1c2a58"/><stop offset="1" stop-color="#4c1d95"/></linearGradient></defs>
+<rect x="8" y="8" width="744" height="254" rx="30" fill="url(#gb)"/>
+<circle cx="560" cy="135" r="104" fill="#fff" fill-opacity=".06"/><circle cx="560" cy="135" r="80" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="2" stroke-dasharray="6 8"/>
+<text x="56" y="92" fill="#a5f3fc" font-family="Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="3">CODE · SCRUM · PRESENT</text>
+<text x="54" y="156" fill="#fff" font-family="Arial,sans-serif" font-size="56" font-weight="800">Atelier</text>
+<text x="54" y="218" fill="#ffd93b" font-family="Arial,sans-serif" font-size="56" font-weight="800">Projet IT</text>
+<path d="M56 234h200" stroke="#ffd93b" stroke-width="5" stroke-linecap="round"/>
+<g class="flt" style="--k:0"><rect x="440" y="62" width="190" height="124" rx="10" fill="#0b1222" stroke="#cbd5e1" stroke-width="3"/><rect x="452" y="74" width="166" height="100" rx="5" fill="#111c3a"/>
+<rect class="ln" style="--k:0" x="462" y="84" width="90" height="7" rx="3" fill="#4ade80"/><rect class="ln" style="--k:1" x="472" y="98" width="110" height="7" rx="3" fill="#22d3ee"/><rect class="ln" style="--k:2" x="472" y="112" width="70" height="7" rx="3" fill="#ffd93b"/><rect class="ln" style="--k:3" x="462" y="126" width="120" height="7" rx="3" fill="#a78bfa"/><rect class="ln" style="--k:4" x="472" y="140" width="80" height="7" rx="3" fill="#f472b6"/><rect class="ln" style="--k:5" x="462" y="154" width="60" height="7" rx="3" fill="#4ade80"/>
+<path d="M420 186h230l-14 14H434z" fill="#cbd5e1"/></g>
+<g class="flt" style="--k:2"><rect x="646" y="98" width="70" height="128" rx="14" fill="#0b1222" stroke="#cbd5e1" stroke-width="3"/><rect x="654" y="112" width="54" height="94" rx="6" fill="#111c3a"/>
+<rect class="bar" style="--k:0" x="661" y="170" width="9" height="28" fill="#4ade80"/><rect class="bar" style="--k:1" x="675" y="150" width="9" height="48" fill="#22d3ee"/><rect class="bar" style="--k:2" x="689" y="130" width="9" height="68" fill="#ffd93b"/></g>
+<g class="flt" style="--k:1"><rect x="410" y="214" width="88" height="30" rx="15" fill="#16a34a"/><text x="454" y="234" text-anchor="middle" fill="#fff" font-family="Arial" font-size="14" font-weight="700">Laravel</text></g>
+<g class="flt" style="--k:3"><rect x="508" y="22" width="76" height="30" rx="15" fill="#0891b2"/><text x="546" y="42" text-anchor="middle" fill="#fff" font-family="Arial" font-size="14" font-weight="700">React</text></g>
+<g class="flt" style="--k:4"><rect x="602" y="34" width="84" height="30" rx="15" fill="#f59e0b"/><text x="644" y="54" text-anchor="middle" fill="#14235c" font-family="Arial" font-size="14" font-weight="700">Python</text></g>
+<g class="flt" style="--k:5"><rect x="520" y="222" width="76" height="30" rx="15" fill="#7c3aed"/><text x="558" y="242" text-anchor="middle" fill="#fff" font-family="Arial" font-size="14" font-weight="700">Scrum</text></g>
+</svg></div>
 <h1>Web, mobile, IA et données en équipe Scrum</h1>
 <p class="flowline"><span>🧭 Scrum</span><i>▶</i><span>📱 Web &amp; Mobile</span><i>▶</i><span>🧠 IA &amp; Data</span><i>▶</i><span>🎤 Soutenance</span></p>
 <p style="margin:10px 0 0;font-weight:600">Programme présenté à Madame <span class="ph">[Nom de l’enseignante]</span> · par Dhiaa Mezni, formateur IT</p></header>
@@ -103,6 +165,9 @@ nav a.on{border-color:var(--orange)}nav a:hover{transform:translateX(4px)}
 <footer>Dhiaa Mezni — Développeur Full Stack &amp; Formateur IT · Jendouba, Tunisie</footer>
 <script>
 const B='blue',G='green',O='orange',P='purple',R='red';
+const CL=['--blue','--green','--orange','--purple','--red'];
+const PI={code:'M16 18l6-6-6-6M8 6l-6 6 6 6',phone:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2',cpu:'M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z',users:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',flag:'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7',db:'M12 8c5 0 9-1.3 9-3s-4-3-9-3-9 1.3-9 3 4 3 9 3zM21 12c0 1.7-4 3-9 3s-9-1.3-9-3M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5',shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',chart:'M18 20V10M12 20V4M6 20v-6',git:'M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9',rocket:'M12 15l-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 3-1 8-6 11a22 22 0 0 1-4 2zM9 12H4s1-3 2-4c2-1 5 0 5 0M12 15v5s3-1 4-2c1-2 0-5 0-5M5 17c-1.5 1.3-2 5-2 5s3.7-.5 5-2',mail:'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6',layers:'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',target:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',cal:'M3 4h18v18H3zM16 2v4M8 2v4M3 10h18',check:'M20 6L9 17l-5-5',pres:'M2 3h20v13H2zM12 16v5M8 21h8',clip:'M9 2h6v4H9zM5 4h14v18H5zM9 12h6M9 16h6',alert:'M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01',pen:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',award:'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.2 13.9L7 23l5-3 5 3-1.2-9.1',cap:'M22 10L12 5 2 10l10 5 10-5zM6 12v5c0 1 3 3 6 3s6-2 6-3v-5',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',repeat:'M17 2l4 4-4 4M3 11V10a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3',globe:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20'};
+const I=(n,c='')=>`<svg class="si ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${PI[n]||PI.check}"/></svg>`;
 const D=[
 ["Présentation du programme","Un atelier projet pour étudiants IT",[
 ["Le principe",B,["12 séances de 3 h consacrées à un seul projet d’équipe","Application web et mobile avec IA et analyse de données"]],
@@ -110,63 +175,84 @@ const D=[
 ["Ce que vous gagnez",O,["Un projet complet pour votre portfolio","Un retour personnalisé du jury et une attestation"]]],
 "Vous travaillez comme dans une vraie équipe de développement.","12 séances = 4 modules, 3 sprints et 1 soutenance finale.",
 ["Prérequis : variables, conditions, boucles, fonctions et HTML.","Les outils (Laravel, React, Python) sont enseignés pendant le parcours."],
-[['🧭','Conception'],['📱','Web & mobile'],['🧠','IA & data'],['🎤','Soutenance']]],
+[['flag','Conception'],['phone','Web & mobile'],['cpu','IA & data'],['pres','Soutenance']]],
 ["Conception et méthodologie Scrum","Module 1 · 2 séances · 6 h",[
 ["Cadrer le projet",B,["Cahier des charges et user stories","Backlog priorisé"]],
 ["Modéliser",G,["Cas d’utilisation et modèle de base de données","Maquettes et prototypage"]],
 ["Travailler en équipe",O,["Rôles : Product Owner, Scrum Master, équipe","Git, branches et revues de code"]]],
 "Un bon backlog évite la moitié des problèmes du projet.","Livrable : cahier des charges, backlog et maquettes validés.",
 ["Chaque sprint se termine par une revue et une rétrospective.","Le formateur joue le rôle de coach agile."],
-[['📝','Besoin'],['📋','Backlog'],['🎨','Maquettes'],['🌿','Git']]],
+[['clip','Besoin'],['layers','Backlog'],['pen','Maquettes'],['git','Git']]],
 ["Applications web et mobile","Module 2 · 4 séances · 12 h",[
 ["API et base de données",B,["API REST avec Laravel","Base PostgreSQL et authentification"]],
 ["Interfaces",G,["Interface web avec React","Application mobile avec React Native"]],
 ["Qualité et déploiement",O,["Sécurité : validation, rôles et variables d’environnement","Conteneurs avec Docker"]]],
 "Une seule API alimente le web et le mobile.","Livrable : application web et mobile fonctionnelle, connectée à l’API.",
 ["Commencez par les fonctionnalités à plus forte valeur.","Testez à chaque sprint, pas seulement à la fin."],
-[['🗄️','PostgreSQL'],['🔌','API Laravel'],['⚛️','React'],['📱','React Native']]],
+[['db','PostgreSQL'],['code','API Laravel'],['globe','React'],['phone','React Native']]],
 ["IA et analyse de données","Module 3 · 3 séances · 9 h",[
 ["Données",B,["Collecte et nettoyage avec Python","Analyse et visualisation"]],
 ["Intelligence artificielle",G,["Prompts efficaces, embeddings et RAG","Intégrer une fonction d’IA dans le produit"]],
 ["Fiabilité",R,["Évaluer et vérifier les réponses de l’IA","Protéger la clé API : toujours côté serveur"]]],
 "L’IA propose, l’équipe vérifie et décide.","Livrable : tableau de bord de données et fonction d’IA intégrée.",
 ["Séparez les données d’entraînement et de test.","Documentez vos prompts comme du code."],
-[['🗃️','Données'],['🧹','Nettoyage'],['📊','Analyse'],['🤖','IA']]],
+[['db','Données'],['repeat','Nettoyage'],['chart','Analyse'],['cpu','IA']]],
 ["Suivi, soutenance et présentation","Module 4 · 3 séances · 9 h",[
 ["Suivi par sprint",B,["Point d’avancement avec le formateur","Revue de sprint et rétrospective"]],
 ["Préparer la démo",G,["Scénario de démonstration clair","Support de présentation de 15 minutes"]],
 ["Évaluation",O,["Conception et méthode","Application, IA et données, présentation"]]],
 "Une démo qui marche vaut mieux que dix diapositives.","Livrable : démonstration finale devant jury, par équipe.",
 ["Répétez la soutenance au moins une fois.","Barème et pondération à définir avec l’établissement."],
-[['🔁','Sprint'],['🎬','Démo'],['🎤','Soutenance'],['🏆','Attestation']]],
+[['repeat','Sprint'],['target','Démo'],['pres','Soutenance'],['award','Attestation']]],
 ["Inscription","Rejoignez une équipe Scrum",[
 ["Informations pratiques",B,["Début : <span class='ph'>[date]</span>","Lieu : <span class='ph'>[lieu ou en ligne]</span>","Places : <span class='ph'>[nombre]</span>"]],
 ["Pour s’inscrire",G,["Écrivez-nous avec votre nom et votre filière","Constituez votre équipe ou rejoignez-en une"]]],
 "Places limitées : les équipes se forment dans l’ordre d’inscription.","Réservez votre place et lancez votre premier sprint.",
 ["Besoin d’un renseignement ? Contactez le formateur.","Le programme peut être adapté au calendrier de l’établissement."],
-[['✉️','Inscription'],['👥','Équipe'],['🚀','Sprint 0'],['🎓','Projet']]]
+[['mail','Inscription'],['users','Équipe'],['rocket','Sprint 0'],['cap','Projet']]]
 ];
-const HE=['🎓','🧭','📱','🧠','🎤','✉️'],CL=['--blue','--green','--orange','--purple','--red'];
-const IC=[[/danger|fiabilité|clé/i,'⚠️'],[/données|nettoyage/i,'🗃️'],[/intelligence|prompts/i,'🤖'],[/api|base|postgre/i,'🗄️'],[/interface|react/i,'📱'],[/qualité|sécurité|docker/i,'🛡️'],[/cadrer|besoin|cahier/i,'📝'],[/modél|maquette/i,'🎨'],[/équipe|rôles|travailler|git/i,'👥'],[/suivi|sprint/i,'🔁'],[/démo|soutenance|présentation/i,'🎬'],[/évaluation|conception/i,'🏆'],[/principe|pratiques|informations/i,'🧭'],[/gagnez|portfolio|projet/i,'🎓'],[/qui|inscri/i,'✉️']];
-const ic=t=>{for(const[r,e]of IC)if(r.test(t))return e;return null};
+const HI=['cap','flag','phone','cpu','pres','mail'],TC=['--blue','--purple','--green','--orange','--red','--blue'];
+const IC=[[/danger|fiabilité|clé/i,'alert'],[/données|nettoyage/i,'db'],[/intelligence|prompts/i,'cpu'],[/api|base|postgre/i,'db'],[/interface|react/i,'phone'],[/qualité|sécurité|docker/i,'shield'],[/cadrer|besoin|cahier/i,'clip'],[/modél|maquette/i,'pen'],[/équipe|rôles|travailler|git/i,'users'],[/suivi|sprint/i,'repeat'],[/démo|soutenance|présentation/i,'pres'],[/évaluation|conception/i,'award'],[/principe|pratiques|informations/i,'target'],[/gagnez|portfolio|projet/i,'rocket'],[/qui|inscri/i,'mail']];
+const ic=t=>{for(const[r,e]of IC)if(r.test(t))return e;return 'check'};
 const $=i=>document.getElementById(i),nav=$('nav'),main=$('main');
 document.documentElement.classList.add('js');
 const TX=(a,y,t,z=12)=>`<text x="${a}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="600" fill="var(--ink)">${t}</text>`;
 function flow(it){const n=it.length,g=420/n;let o='';
  it.forEach(([e,l],i)=>{const c=`var(${CL[i%5]})`,cx=g*(i+.5);
-  o+=`<g class="fi" style="--d:${i*.25}s"><rect x="${cx-30}" y="18" width="60" height="60" rx="14" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2"/>${TX(cx,58,e,28)}${TX(cx,98,l,11)}</g>`;
+  o+=`<g class="fi" style="--d:${i*.25}s"><rect x="${cx-30}" y="18" width="60" height="60" rx="14" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2"/><g transform="translate(${cx-14} 34) scale(1.17)" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${PI[e]}"/></g>${TX(cx,98,l,11)}</g>`;
   if(i<n-1)o+=`<path class="fa" d="M${cx+36} 48H${cx+g-36}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`});
  return `<svg viewBox="0 0 420 115" direction="ltr"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>${o}</svg>`}
+const MC=['--purple','--blue','--green','--orange'];
+const VIS=[
+()=>`<div class="vis"><b>${I('chart')} Le programme en chiffres</b><div class="cnts">${[['cal',12,'séances'],['clock',36,'heures'],['repeat',3,'sprints'],['layers',4,'modules']].map((c,i)=>`<div class="cn" style="--c:var(${CL[i]})">${I(c[0])}<strong data-n="${c[1]}">0</strong><span>${c[2]}</span></div>`).join('')}</div>
+<div class="rm" aria-label="12 séances">${[0,0,1,1,1,1,2,2,2,3,3,3].map((m,i)=>`<i style="--c:var(${MC[m]});--k:${i}">${i+1}</i>`).join('')}</div>
+<div class="leg"><span style="--c:var(--purple)">Conception</span><span style="--c:var(--blue)">Web &amp; mobile</span><span style="--c:var(--green)">IA &amp; data</span><span style="--c:var(--orange)">Suivi &amp; soutenance</span></div></div>`,
+()=>`<div class="vis"><b>${I('repeat')} Un tableau Scrum en mouvement</b><div class="kb"><div>À faire</div><div>En cours</div><div>Terminé</div>${[['Maquettes','--purple',0,0],['API produits','--blue',1,1.6],['Login mobile','--green',2,3.2]].map(c=>`<span class="kc" style="--c:var(${c[1]});--r:${c[2]};--d:${-c[3]}">${c[0]}</span>`).join('')}</div></div>`,
+()=>`<div class="vis"><b>${I('layers')} Une API, deux interfaces</b><svg class="v" viewBox="0 0 420 190" direction="ltr"><defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--blue)"/></marker></defs>
+<path id="l1" d="M95 60C130 60 150 90 175 90" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 4" class="fa"/><path id="l2" d="M325 60C290 60 270 90 245 90" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 4" class="fa"/><path id="l3" d="M210 118V150" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 4" class="fa"/>
+<circle r="5" fill="var(--orange)"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#l1"/></animateMotion></circle><circle r="5" fill="var(--green)"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#l2"/></animateMotion></circle><circle r="5" fill="var(--purple)"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#l3"/></animateMotion></circle>
+<g class="pul"><rect x="175" y="68" width="70" height="50" rx="12" fill="var(--green)"/><text x="210" y="97" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">API</text><text x="210" y="111" text-anchor="middle" fill="#fff" font-size="10">Laravel</text></g>
+<rect x="30" y="34" width="66" height="50" rx="8" fill="var(--paper)" stroke="var(--blue)" stroke-width="2.5"/><rect x="38" y="42" width="50" height="30" rx="3" fill="var(--blue)" fill-opacity=".25"/>${TX(63,104,'Web · React',11)}
+<rect x="326" y="26" width="38" height="66" rx="9" fill="var(--paper)" stroke="var(--blue)" stroke-width="2.5"/><rect x="332" y="36" width="26" height="40" rx="3" fill="var(--blue)" fill-opacity=".25"/>${TX(345,108,'Mobile',11)}
+<ellipse cx="210" cy="158" rx="30" ry="9" fill="var(--purple)"/><path d="M180 158v16c0 5 14 9 30 9s30-4 30-9v-16" fill="var(--purple)" fill-opacity=".6"/>${TX(210,190,'PostgreSQL',11)}</svg></div>`,
+()=>`<div class="vis"><b>${I('cpu')} Des données à l’IA</b><svg class="v" viewBox="0 0 420 170" direction="ltr"><path d="M30 10V135H200" fill="none" stroke="var(--ink)"/>${[60,95,70,115,100].map((h,i)=>`<rect class="bar" style="--k:${i}" x="${45+i*30}" y="${135-h}" width="20" height="${h}" rx="3" fill="var(${CL[i%5]})"/>`).join('')}${TX(115,155,'Analyse des données',11)}
+<g class="msg"><rect x="220" y="14" width="190" height="42" rx="12" fill="var(--blue)"/><text x="232" y="32" fill="#fff" font-size="11" font-weight="700">Prompt</text><text x="232" y="47" fill="#fff" font-size="11">Résume les ventes par mois</text></g>
+<g class="msg b"><rect x="220" y="70" width="190" height="58" rx="12" fill="var(--green)"/><text x="232" y="88" fill="#fff" font-size="11" font-weight="700">Réponse de l’IA</text><text x="232" y="104" fill="#fff" font-size="11">Pic en mars, baisse en juin.</text><text x="232" y="119" fill="#fff" font-size="10">À vérifier par l’équipe</text></g></svg></div>`,
+()=>`<div class="vis"><b>${I('target')} Le sprint jusqu’à la soutenance</b><svg class="v" viewBox="0 0 420 170" direction="ltr"><path d="M40 10V135H400" fill="none" stroke="var(--ink)"/><path d="M40 20L390 135" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 5"/><polyline class="dr" fill="none" stroke="var(--orange)" stroke-width="4" stroke-linejoin="round" points="40,20 100,34 160,60 220,70 280,96 340,112 390,132"/><circle class="pul" cx="390" cy="132" r="7" fill="var(--green)"/>${TX(215,156,'Jours du sprint',11)}${TX(110,12,'Travail restant',11)}${TX(350,100,'Idéal',11)}</svg></div>`,
+()=>`<div class="vis"><b>${I('rocket')} Votre parcours en 3 étapes</b><div class="stp"><div style="--c:var(--blue)">${I('mail')}1. Inscrivez-vous</div><div style="--c:var(--green)">${I('users')}2. Formez l’équipe</div><div style="--c:var(--orange)">${I('rocket')}3. Lancez le Sprint 0</div></div></div>`
+];
 D.forEach((d,n)=>{const[t,s,bl,note,end,dg,fl]=d,id='p'+(n+1);
  nav.insertAdjacentHTML('beforeend',`<a href="#${id}" title="${t}"><b>${n+1}</b><span>${t}</span></a>`);
- const blocks=bl.map(([h,c,it],k)=>`<section class="blk" style="--c:var(--${c});--k:${k}"><h3>${ic(h)||''} ${h}</h3><ul class="il">${it.map(z=>`<li><span class="ib">${ic(z)||'✦'}</span><span>${z}</span></li>`).join('')}</ul></section>`).join('');
- const cta=n==5?`<a class="cta" href="mailto:contact@example.com?subject=Inscription%20Atelier%20projet%20IT">✉️ Je réserve ma place</a>`:'';
- main.insertAdjacentHTML('beforeend',`<article class="page" id="${id}"><span class="hero" aria-hidden="true">${HE[n]}</span><h2>${t}</h2><p class="sub">${s}</p><div class="grid">${blocks}</div><div class="note">💡 ${note}</div><div class="end"><b>À retenir : </b>${end}</div>${cta}<details class="dig"><summary>🔎 Aller plus loin</summary><figure class="fg">${flow(fl)}</figure><ul>${dg.map(z=>`<li>${z}</li>`).join('')}</ul></details></article>`)});
+ const blocks=bl.map(([h,c,it],k)=>`<section class="blk" style="--c:var(--${c});--k:${k}"><h3>${I(ic(h))}${h}</h3><ul class="il">${it.map(z=>`<li><span class="ib">${I(ic(z))}</span><span>${z}</span></li>`).join('')}</ul></section>`).join('');
+ const cta=n==5?`<a class="cta" href="mailto:contact@example.com?subject=Inscription%20Atelier%20projet%20IT">${I('mail')} Je réserve ma place</a>`:'';
+ main.insertAdjacentHTML('beforeend',`<article class="page" id="${id}"><span class="tile" style="--c1:var(${TC[n]})" aria-hidden="true">${I(HI[n])}</span><h2>${t}</h2><p class="sub">${s}</p><div class="grid">${blocks}</div>${VIS[n]()}<div class="note">${note}</div><div class="end"><b>À retenir : </b>${end}</div>${cta}<details class="dig"><summary>${I('target')} Aller plus loin</summary><figure class="fg">${flow(fl)}</figure><ul>${dg.map(z=>`<li>${z}</li>`).join('')}</ul></details></article>`)});
 const pages=document.querySelectorAll('.page');
-if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.08});pages.forEach(p=>o.observe(p))}else pages.forEach(p=>p.classList.add('in'));
+const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function count(el){const v=+el.dataset.n;if(red){el.textContent=v;return}let t0=null;(function f(t){if(t0===null)t0=t;const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(v*p);if(p<1)requestAnimationFrame(f)})(performance.now())}
+if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);o.unobserve(e.target)}}),{threshold:.08});pages.forEach(p=>o.observe(p))}else{pages.forEach(p=>{p.classList.add('in');p.querySelectorAll('[data-n]').forEach(c=>c.textContent=c.dataset.n)})}
 const links=[...nav.querySelectorAll('a')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})})}),{rootMargin:'-30% 0px -60% 0px'});pages.forEach(p=>so.observe(p));
-const tb=document.createElement('button');tb.id='top';tb.textContent='↑';tb.setAttribute('aria-label','Haut de page');tb.onclick=()=>scrollTo({top:0});document.body.append(tb);
+const tb=document.createElement('button');tb.id='top';tb.innerHTML=I('code').replace('M16 18l6-6-6-6M8 6l-6 6 6 6','M18 15l-6-6-6 6');tb.setAttribute('aria-label','Haut de page');tb.onclick=()=>scrollTo({top:0});document.body.append(tb);
 const bar=document.createElement('div');bar.id='bar';document.body.prepend(bar);
 addEventListener('scroll',()=>{const h=document.documentElement;tb.classList.toggle('show',scrollY>600);bar.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`},{passive:true});
 </script>
