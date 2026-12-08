@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Atelier projet IT : Web, Mobile, IA et Scrum</title>
+<title>Programme de formation : Atelier projet IT, web, mobile, IA et Scrum</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e9edf5;--paper:#fdfdfb;--line:#dbe3f2;--ink:#14235c;--txt:#2b3557;--blue:#1f3fa0;--green:#2e9e57;--orange:#ee8a1f;--purple:#6a3fb5;--red:#d6335b;--yel:#ffd93b;--note:#fff3a6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -135,6 +135,38 @@ nav a.on{border-color:var(--orange)}nav a:hover{transform:translateX(4px)}
 @keyframes cp{0%,100%{box-shadow:0 0 0 0 rgba(255,217,59,.7)}50%{box-shadow:0 0 0 12px rgba(255,217,59,0)}}
 .hm,.cta{display:inline-flex;align-items:center;gap:8px}
 @media (prefers-reduced-motion:reduce){.rm i{opacity:1}.kc,.bar,.msg,.flt,.ln,.pul{animation:none!important}.dr{stroke-dashoffset:0}.msg{opacity:1}.ln,.bar{transform:none}}
+
+.rp{display:grid;gap:8px;counter-reset:r}
+.rp div{display:flex;align-items:center;gap:12px;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;color:var(--ink);font-size:14px;animation:rpl 8s infinite;animation-delay:calc(var(--k)*.7s)}
+.rp div:before{counter-increment:r;content:counter(r);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:800;font-size:13px}
+.rp div span{margin-left:auto;font-weight:600;font-size:12px;color:var(--txt)}
+@keyframes rpl{0%,8%{border-color:var(--line);transform:none}14%,40%{border-color:var(--c);transform:translateX(6px)}50%,100%{border-color:var(--line);transform:none}}
+.ck{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:8px}
+.ck fieldset{border:2px solid var(--line);border-radius:12px;padding:8px 12px 10px;margin:0;background:var(--paper)}
+.ck legend{font-weight:800;color:var(--ink);padding:0 8px;font-size:14px}
+.ck label{display:flex;gap:10px;align-items:flex-start;padding:4px 0;cursor:pointer;font-size:14.5px}
+.ck input{width:19px;height:19px;margin-top:4px;accent-color:var(--green);flex:none}
+.ck input:checked+span{text-decoration:line-through;opacity:.65}
+.pgb{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.pgb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .4s}
+.ckt{font-weight:800;color:var(--ink);font-size:14px}
+@media (prefers-reduced-motion:reduce){.rp div{animation:none!important}}
+
+.ng{display:none}
+.tbw{padding:0;overflow-x:auto}
+.tbw>b{display:flex;align-items:center;gap:8px;color:var(--ink);padding:12px 14px 6px;font-size:15px}
+.tb{width:100%;border-collapse:collapse;font-size:14px;background:var(--paper)}
+.tb th,.tb td{text-align:left;padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+.tb thead th{background:var(--ink);color:var(--paper);font-size:12px;text-transform:uppercase;letter-spacing:.05em;border:0}
+.tb tbody th{color:var(--ink);font-weight:800;white-space:nowrap}
+.tb tbody tr:nth-child(even){background:color-mix(in srgb,var(--blue) 5%,var(--paper))}
+.tb tbody tr:hover{background:color-mix(in srgb,var(--yel) 30%,var(--paper))}
+.tb .cd{display:inline-block;min-width:34px;text-align:center;border-radius:8px;background:var(--blue);color:#fff;padding:1px 8px;font-weight:800;font-size:12.5px}
+.tb .tt th,.tb .tt td{background:color-mix(in srgb,var(--green) 16%,var(--paper));font-weight:800;color:var(--ink)}
+.doc{margin:12px 0 0;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+@media (min-width:900px){.ng{display:block;font:800 11px Cairo,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);padding:12px 6px 0}}
+@media print{nav,#bar,#top,.hm,.cta,.ng{display:none!important}body{padding:0!important}.js .page,.js .blk{opacity:1!important;transform:none!important}.page{box-shadow:none;break-inside:avoid-page}*{animation:none!important}}
+main{grid-template-columns:minmax(0,1fr)}.page{min-width:0}.tb tbody th{white-space:normal}@media(min-width:700px){.tb tbody th{white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -159,6 +191,7 @@ nav a.on{border-color:var(--orange)}nav a:hover{transform:translateX(4px)}
 </svg></div>
 <h1>Web, mobile, IA et données en équipe Scrum</h1>
 <p class="flowline"><span>🧭 Scrum</span><i>▶</i><span>📱 Web &amp; Mobile</span><i>▶</i><span>🧠 IA &amp; Data</span><i>▶</i><span>🎤 Soutenance</span></p>
+<p class="doc">Programme de formation · Version 1.0 · Réf. <span class="ph">[référence]</span> · <span class="ph">[date]</span></p>
 <p style="margin:10px 0 0;font-weight:600">Programme présenté à Madame <span class="ph">[Nom de l’enseignante]</span> · par Dhiaa Mezni, formateur IT</p></header>
 <nav id="nav"></nav>
 <main id="main"></main>
@@ -166,53 +199,176 @@ nav a.on{border-color:var(--orange)}nav a:hover{transform:translateX(4px)}
 <script>
 const B='blue',G='green',O='orange',P='purple',R='red';
 const CL=['--blue','--green','--orange','--purple','--red'];
-const PI={code:'M16 18l6-6-6-6M8 6l-6 6 6 6',phone:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2',cpu:'M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z',users:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',flag:'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7',db:'M12 8c5 0 9-1.3 9-3s-4-3-9-3-9 1.3-9 3 4 3 9 3zM21 12c0 1.7-4 3-9 3s-9-1.3-9-3M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5',shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',chart:'M18 20V10M12 20V4M6 20v-6',git:'M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9',rocket:'M12 15l-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 3-1 8-6 11a22 22 0 0 1-4 2zM9 12H4s1-3 2-4c2-1 5 0 5 0M12 15v5s3-1 4-2c1-2 0-5 0-5M5 17c-1.5 1.3-2 5-2 5s3.7-.5 5-2',mail:'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6',layers:'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',target:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',cal:'M3 4h18v18H3zM16 2v4M8 2v4M3 10h18',check:'M20 6L9 17l-5-5',pres:'M2 3h20v13H2zM12 16v5M8 21h8',clip:'M9 2h6v4H9zM5 4h14v18H5zM9 12h6M9 16h6',alert:'M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01',pen:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',award:'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.2 13.9L7 23l5-3 5 3-1.2-9.1',cap:'M22 10L12 5 2 10l10 5 10-5zM6 12v5c0 1 3 3 6 3s6-2 6-3v-5',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',repeat:'M17 2l4 4-4 4M3 11V10a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3',globe:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20'};
+const PI={table:'M3 3h18v18H3zM3 9h18M3 15h18M9 3v18',book:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5V22h16',info:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01',tool:'M14.7 6.3a4 4 0 0 0 5 5L22 13.6 13.6 22 2 10.4 10.4 2z',scale:'M12 3v18M5 7l7-4 7 4M5 7l-3 8a4 4 0 0 0 6 0zM19 7l-3 8a4 4 0 0 0 6 0z',building:'M3 21h18M5 21V7l7-4 7 4v14M9 9h2M13 9h2M9 13h2M9 17h6M13 13h2',code:'M16 18l6-6-6-6M8 6l-6 6 6 6',phone:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2',cpu:'M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z',users:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',flag:'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7',db:'M12 8c5 0 9-1.3 9-3s-4-3-9-3-9 1.3-9 3 4 3 9 3zM21 12c0 1.7-4 3-9 3s-9-1.3-9-3M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5',shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',chart:'M18 20V10M12 20V4M6 20v-6',git:'M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9',rocket:'M12 15l-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 3-1 8-6 11a22 22 0 0 1-4 2zM9 12H4s1-3 2-4c2-1 5 0 5 0M12 15v5s3-1 4-2c1-2 0-5 0-5M5 17c-1.5 1.3-2 5-2 5s3.7-.5 5-2',mail:'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6',layers:'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',target:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',cal:'M3 4h18v18H3zM16 2v4M8 2v4M3 10h18',check:'M20 6L9 17l-5-5',pres:'M2 3h20v13H2zM12 16v5M8 21h8',clip:'M9 2h6v4H9zM5 4h14v18H5zM9 12h6M9 16h6',alert:'M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01',pen:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',award:'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.2 13.9L7 23l5-3 5 3-1.2-9.1',cap:'M22 10L12 5 2 10l10 5 10-5zM6 12v5c0 1 3 3 6 3s6-2 6-3v-5',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',repeat:'M17 2l4 4-4 4M3 11V10a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3',globe:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20'};
 const I=(n,c='')=>`<svg class="si ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${PI[n]||PI.check}"/></svg>`;
+const TBL=(t,ico,h,r,cls='')=>`<div class="vis tbw"><b>${I(ico)} ${t}</b><table class="tb ${cls}"><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${r.map(row=>`<tr${row.t?' class="tt"':''}>${(row.t?row.t:row).map((c,i)=>i==0?`<th scope="row">${c}</th>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const PH=x=>`<span class="ph">${x}</span>`;
+const CMP=c=>`<span class="cd">${c}</span>`;
+const GR=['Cadrage','Pédagogie','Programme','Évaluation et suivi','Inscription'];
 const D=[
-["Présentation du programme","Un atelier projet pour étudiants IT",[
-["Le principe",B,["12 séances de 3 h consacrées à un seul projet d’équipe","Application web et mobile avec IA et analyse de données"]],
-["À qui ?",G,["Étudiants IT avec des bases en programmation","Équipes de 3 à 5 étudiants, rôles Scrum en rotation"]],
-["Ce que vous gagnez",O,["Un projet complet pour votre portfolio","Un retour personnalisé du jury et une attestation"]]],
-"Vous travaillez comme dans une vraie équipe de développement.","12 séances = 4 modules, 3 sprints et 1 soutenance finale.",
-["Prérequis : variables, conditions, boucles, fonctions et HTML.","Les outils (Laravel, React, Python) sont enseignés pendant le parcours."],
-[['flag','Conception'],['phone','Web & mobile'],['cpu','IA & data'],['pres','Soutenance']]],
-["Conception et méthodologie Scrum","Module 1 · 2 séances · 6 h",[
-["Cadrer le projet",B,["Cahier des charges et user stories","Backlog priorisé"]],
-["Modéliser",G,["Cas d’utilisation et modèle de base de données","Maquettes et prototypage"]],
-["Travailler en équipe",O,["Rôles : Product Owner, Scrum Master, équipe","Git, branches et revues de code"]]],
-"Un bon backlog évite la moitié des problèmes du projet.","Livrable : cahier des charges, backlog et maquettes validés.",
-["Chaque sprint se termine par une revue et une rétrospective.","Le formateur joue le rôle de coach agile."],
-[['clip','Besoin'],['layers','Backlog'],['pen','Maquettes'],['git','Git']]],
-["Applications web et mobile","Module 2 · 4 séances · 12 h",[
-["API et base de données",B,["API REST avec Laravel","Base PostgreSQL et authentification"]],
-["Interfaces",G,["Interface web avec React","Application mobile avec React Native"]],
-["Qualité et déploiement",O,["Sécurité : validation, rôles et variables d’environnement","Conteneurs avec Docker"]]],
-"Une seule API alimente le web et le mobile.","Livrable : application web et mobile fonctionnelle, connectée à l’API.",
-["Commencez par les fonctionnalités à plus forte valeur.","Testez à chaque sprint, pas seulement à la fin."],
-[['db','PostgreSQL'],['code','API Laravel'],['globe','React'],['phone','React Native']]],
-["IA et analyse de données","Module 3 · 3 séances · 9 h",[
-["Données",B,["Collecte et nettoyage avec Python","Analyse et visualisation"]],
-["Intelligence artificielle",G,["Prompts efficaces, embeddings et RAG","Intégrer une fonction d’IA dans le produit"]],
-["Fiabilité",R,["Évaluer et vérifier les réponses de l’IA","Protéger la clé API : toujours côté serveur"]]],
-"L’IA propose, l’équipe vérifie et décide.","Livrable : tableau de bord de données et fonction d’IA intégrée.",
-["Séparez les données d’entraînement et de test.","Documentez vos prompts comme du code."],
-[['db','Données'],['repeat','Nettoyage'],['chart','Analyse'],['cpu','IA']]],
-["Suivi, soutenance et présentation","Module 4 · 3 séances · 9 h",[
-["Suivi par sprint",B,["Point d’avancement avec le formateur","Revue de sprint et rétrospective"]],
-["Préparer la démo",G,["Scénario de démonstration clair","Support de présentation de 15 minutes"]],
-["Évaluation",O,["Conception et méthode","Application, IA et données, présentation"]]],
-"Une démo qui marche vaut mieux que dix diapositives.","Livrable : démonstration finale devant jury, par équipe.",
-["Répétez la soutenance au moins une fois.","Barème et pondération à définir avec l’établissement."],
-[['repeat','Sprint'],['target','Démo'],['pres','Soutenance'],['award','Attestation']]],
-["Inscription","Rejoignez une équipe Scrum",[
-["Informations pratiques",B,["Début : <span class='ph'>[date]</span>","Lieu : <span class='ph'>[lieu ou en ligne]</span>","Places : <span class='ph'>[nombre]</span>"]],
-["Pour s’inscrire",G,["Écrivez-nous avec votre nom et votre filière","Constituez votre équipe ou rejoignez-en une"]]],
+["Fiche signalétique du programme","Identification et caractéristiques générales",[
+["Finalité",B,["Former des étudiants IT à conduire un projet logiciel de bout en bout","De l’expression du besoin à la soutenance, en démarche agile"]],
+["Valeur ajoutée",G,["Un produit complet : API, web, mobile, données et IA","Un dossier de projet prêt pour le portfolio et le PFE"]],
+["Positionnement",O,["Atelier de professionnalisation en pédagogie par projet","Complémentaire aux enseignements disciplinaires"]]],
+"Cette fiche constitue le document de référence du programme.","Un seul projet, quatre modules, trois sprints et une soutenance.",
+["Le programme peut être adapté au calendrier et au référentiel de l’établissement.","Les champs surlignés sont à renseigner avant diffusion."],
+[['clip','Cadrage'],['code','Réalisation'],['check','Validation'],['award','Certification']],0,'clip',
+()=>VIS[0]()+TBL('Fiche signalétique','table',['Rubrique','Description'],[
+['Intitulé','Atelier projet IT : conception et réalisation d’une application web et mobile intégrant IA et analyse de données'],
+['Référence',PH('[référence]')+' · Version 1.0'],
+['Public cible','Étudiants en informatique (licence, cycle ingénieur ou master)'],
+['Niveau d’entrée','Bases en programmation, HTML et bases de données'],
+['Durée','12 séances de 3 h, soit 36 h'],
+['Modalité','Présentiel ou hybride, en mode projet'],
+['Effectif',PH('[nombre]')+' participants, équipes de 3 à 5 étudiants'],
+['Démarche','Pédagogie par projet, framework Scrum'],
+['Validation','Soutenance devant jury et attestation de participation'],
+['Formateur','Dhiaa Mezni, développeur Full Stack et formateur IT']])],
+["Contexte, enjeux et finalité","Pourquoi ce programme",[
+["Contexte",B,["Le PFE exige la maîtrise du cycle complet d’un projet informatique","Les pratiques agiles et l’IA générative s’imposent dans les équipes de développement"]],
+["Problématique",R,["Passer de la conception à une application complète et documentée reste difficile","Les étudiants manquent d’une méthode de travail structurée et d’un suivi régulier"]],
+["Réponse proposée",G,["Un projet fil rouge conduit en équipe Scrum, avec encadrement par sprint","Une méthode transposable à leur propre PFE"]]],
+"Le programme répond à un besoin de méthode autant que de technique.","Objectif : rendre l’étudiant autonome sur un projet réel, de la spécification à la présentation.",
+["Approche orientée résultats : chaque module aboutit à un livrable vérifiable.","La démarche est alignée sur les phases d’un rapport de PFE."],
+[['info','Constat'],['target','Objectif'],['layers','Méthode'],['rocket','Résultat']],0,'info',null],
+["Objectifs et compétences visées","Référentiel de compétences",[
+["Objectif général",B,["Concevoir, développer, tester et présenter une application web et mobile intégrant IA et analyse de données, en équipe agile"]],
+["Objectifs spécifiques",G,["Spécifier et modéliser un système d’information","Développer une API et des interfaces web et mobile","Exploiter des données et intégrer une fonction d’IA fiable","Piloter un projet avec Scrum et le présenter à un jury"]],
+["Démarche d’acquisition",O,["Apports courts, mise en pratique immédiate","Validation par livrables à chaque sprint"]]],
+"Chaque compétence est évaluée à partir d’un livrable observable.","À l’issue du programme, six compétences sont validées, de C1 à C6.",
+["Les compétences C1 à C6 servent de référentiel pour la grille d’évaluation.","Elles correspondent aux rubriques de la fiche de suivi."],
+[['target','Objectifs'],['book','Contenus'],['flag','Livrables'],['award','Compétences']],1,'target',
+()=>TBL('Référentiel de compétences','award',['Code','Compétence visée','Preuve de maîtrise'],[
+[CMP('C1'),'Cadrer et spécifier un besoin','Cahier des charges, user stories, backlog'],
+[CMP('C2'),'Modéliser un système d’information','Diagrammes UML, modèle conceptuel et relationnel'],
+[CMP('C3'),'Développer une API et des interfaces web et mobile','Application fonctionnelle et sécurisée'],
+[CMP('C4'),'Exploiter et visualiser des données','Jeu de données documenté, tableau de bord'],
+[CMP('C5'),'Intégrer une fonction d’IA de manière fiable','Fonction d’IA évaluée et documentée'],
+[CMP('C6'),'Piloter un projet agile et communiquer','Revues de sprint, soutenance']])],
+["Public, prérequis et organisation","Conditions d’accès et fonctionnement",[
+["Public cible",B,["Étudiants en informatique préparant un PFE ou un projet de fin de cycle","Cycles licence, ingénieur et master"]],
+["Prérequis",G,["Algorithmique et programmation de base","HTML, CSS et notions de bases de données","Ordinateur personnel et connexion Internet"]],
+["Organisation",O,["Équipes de 3 à 5 étudiants avec rotation des rôles","Le formateur agit comme coach agile et évaluateur"]]],
+"Les rôles Scrum tournent à chaque sprint pour que chacun les pratique.","Des rôles clairs et une équipe stable garantissent un travail collectif de qualité.",
+["Un positionnement initial permet d’identifier le niveau de chaque équipe.","Les équipes peuvent être constituées par affinité ou par complémentarité."],
+[['users','Équipe'],['flag','Sprint'],['repeat','Revue'],['award','Bilan']],1,'users',
+()=>TBL('Rôles et responsabilités','users',['Rôle','Responsabilités'],[
+['Product Owner','Porte la vision du produit, priorise le backlog, valide les incréments'],
+['Scrum Master','Facilite les cérémonies, lève les obstacles, veille au respect du cadre'],
+['Équipe de développement','Conçoit, développe et teste l’incrément à chaque sprint'],
+['Formateur','Coach agile : accompagne, conseille et évalue'],
+['Jury','Évalue la démonstration et la soutenance finale']])],
+["Architecture pédagogique","Démarche, méthodes et moyens",[
+["Approche pédagogique",B,["Pédagogie active par projet, itérative et incrémentale","Apprentissage par la production de livrables"]],
+["Méthodes mobilisées",G,["Apports théoriques courts et démonstrations","Travaux pratiques guidés puis autonomes","Coaching d’équipe, revues par les pairs"]],
+["Moyens et outils",O,["Git et GitHub, VS Code, tableau Kanban numérique","Laravel, React, React Native, PostgreSQL, Docker, Python"]]],
+"Le temps de pratique prime sur le temps d’exposé.","Quatre phases structurent la démarche : cadrer, concevoir, réaliser, valider et présenter.",
+["Un tableau Kanban partagé rend l’avancement visible pour toute l’équipe.","Les cours interactifs en ligne servent de support et de révision."],
+[['clip','Cadrer'],['pen','Concevoir'],['code','Réaliser'],['pres','Valider']],1,'layers',
+()=>`<div class="vis"><b>${I('layers')} Les quatre phases de la démarche</b><div class="rp">${[['Cadrer','Sprint 0 · besoins et backlog'],['Concevoir','Modélisation et maquettes'],['Réaliser','Sprints 1 à 3 · incréments'],['Valider et présenter','Tests, rapport, soutenance']].map((r,i)=>`<div style="--c:var(${CL[i%5]});--k:${i}">${r[0]}<span>${r[1]}</span></div>`).join('')}</div></div>`],
+["Module 1 · Conception et méthodologie Scrum","2 séances · 6 h",[
+["Objectifs opérationnels",B,["Formaliser un besoin en user stories avec critères d’acceptation","Construire et prioriser un backlog produit","Modéliser le système avec UML et un modèle de données","Mettre en place le dépôt Git et les conventions d’équipe"]],
+["Contenus",G,["Cahier des charges : périmètre, exigences fonctionnelles et non fonctionnelles","Cas d’utilisation, diagrammes de classes et de séquence","Maquettes et prototypage","Cérémonies Scrum : planification, mêlée quotidienne, revue, rétrospective"]],
+["Livrables et jalons",O,["Cahier des charges et backlog priorisé","Dossier de modélisation UML et maquettes validées","Définition de « terminé » (Definition of Done)"]]],
+"Un backlog bien formulé réduit les ambiguïtés dès le départ.","Livrable : cahier des charges, backlog priorisé, modèles et maquettes validés.",
+["Chaque sprint se termine par une revue et une rétrospective.","La traçabilité des exigences relie chaque diagramme à un besoin."],
+[['clip','Besoin'],['layers','Backlog'],['pen','Maquettes'],['git','Git']],2,'flag',1],
+["Module 2 · Applications web et mobile","4 séances · 12 h",[
+["Objectifs opérationnels",B,["Concevoir une architecture en couches : API, web, mobile","Développer une API REST sécurisée","Implémenter des interfaces web et mobile consommant l’API","Conteneuriser et déployer l’application"]],
+["Contenus",G,["Laravel : routage, validation, Eloquent et migrations","PostgreSQL : modèle relationnel et requêtes","Authentification, autorisations, protection CSRF et XSS, gestion des secrets","React et React Native, Docker"]],
+["Livrables et critères d’acceptation",O,["API REST documentée et testée","Application web et mobile fonctionnelle","Conteneurs Docker et revue de sprint validée"]]],
+"Une seule API alimente le web et le mobile : elle est le socle du produit.","Livrable : application web et mobile connectée à l’API, sécurisée et déployable.",
+["Priorisez les fonctionnalités à plus forte valeur : approche MVP.","Testez à chaque sprint : l’intégration continue détecte les régressions."],
+[['db','PostgreSQL'],['code','API Laravel'],['globe','React'],['phone','React Native']],2,'phone',2],
+["Module 3 · IA et analyse de données","3 séances · 9 h",[
+["Objectifs opérationnels",B,["Collecter, nettoyer et analyser un jeu de données","Produire des visualisations et des indicateurs (KPI)","Intégrer une fonctionnalité d’IA via une API","Évaluer la pertinence, les limites et les biais des résultats"]],
+["Contenus",G,["Python et Pandas : préparation et analyse des données","Tableau de bord et visualisation","Prompt engineering, embeddings et RAG","Sécurité : clé API côté serveur, confidentialité des données"]],
+["Livrables et critères d’acceptation",O,["Jeu de données documenté","Tableau de bord opérationnel","Fonction d’IA intégrée avec rapport d’évaluation"]]],
+"L’IA propose, l’équipe vérifie, valide et assume la décision.","Livrable : tableau de bord de données et fonction d’IA intégrée et évaluée.",
+["Séparez données d’entraînement et de test pour évaluer honnêtement.","Documentez les prompts comme du code : versionnés et testés."],
+[['db','Données'],['repeat','Nettoyage'],['chart','Analyse'],['cpu','IA']],2,'cpu',3],
+["Module 4 · Suivi, validation et soutenance","3 séances · 9 h",[
+["Objectifs opérationnels",B,["Valider la conformité aux exigences par des tests et une recette","Finaliser le dossier et le rapport de PFE","Préparer et conduire une soutenance","Mener une rétrospective et formuler des perspectives"]],
+["Contenus",G,["Plan de tests, tests fonctionnels et recette","Rédaction du rapport selon la structure proposée","Démonstration scénarisée et support de 15 minutes"]],
+["Livrables et jalons",O,["Dossier de tests et rapport finalisé","Support de présentation et démonstration","Soutenance devant jury"]]],
+"Une démonstration fiable vaut mieux que dix diapositives.","Livrable : produit validé, rapport finalisé, soutenance réalisée.",
+["Répétez la soutenance au moins une fois, chronomètre en main.","Anticipez les questions du jury sur les choix techniques."],
+[['repeat','Sprint'],['target','Démo'],['pres','Soutenance'],['award','Bilan']],2,'pres',4],
+["Planning prévisionnel","Déroulé des 12 séances",[
+["Principe de déroulement",B,["Un module = un ensemble de séquences et un jalon","Une revue de sprint à la fin de chaque sprint"]],
+["Sprints",G,["Sprint 0 : cadrage, Sprints 1 à 3 : incréments","Un livrable vérifiable à chaque jalon"]],
+["Souplesse",O,["Ordre et durée ajustables selon le calendrier","Séances supplémentaires possibles pour le suivi"]]],
+"Le planning est prévisionnel et se réajuste à chaque rétrospective.","12 séances, 3 sprints, des jalons de validation à chaque étape.",
+["Les jalons servent de points de contrôle pour la fiche de suivi.","Le calendrier précis sera communiqué avant le démarrage."],
+[['cal','Séance'],['repeat','Sprint'],['flag','Jalon'],['pres','Soutenance']],2,'cal',
+()=>TBL('Planning prévisionnel','cal',['Séance','Module','Séquence','Livrable ou jalon'],[
+['1','M1','Cadrage, user stories, constitution des équipes','Cahier des charges v1'],
+['2','M1','Backlog, modélisation UML, maquettes','Backlog et maquettes'],
+['3','M2','Architecture, base de données, API REST (Sprint 1)','Modèle de données, API v1'],
+['4','M2','Authentification et sécurité (Sprint 1)','Revue du Sprint 1'],
+['5','M2','Interface web React (Sprint 2)','Incrément web'],
+['6','M2','Application mobile et déploiement Docker (Sprint 2)','Revue du Sprint 2'],
+['7','M3','Collecte, nettoyage et analyse des données','Jeu de données'],
+['8','M3','Visualisation et tableau de bord','Tableau de bord'],
+['9','M3','Intégration de l’IA : prompts, RAG, évaluation (Sprint 3)','Fonction d’IA, revue du Sprint 3'],
+['10','M4','Tests, recette et rédaction du rapport','Dossier de tests'],
+['11','M4','Répétition et préparation de la démonstration','Support de présentation'],
+['12','M4','Soutenance devant jury','Évaluation finale']])],
+["Structure du rapport de PFE","Une méthode à appliquer à votre projet",[
+["Introduction générale",B,["Contexte, problématique et objectifs","Organisation du rapport"]],
+["Chapitre 1 · Étude préalable et besoins",G,["Existant, critique et solution proposée","Acteurs, besoins fonctionnels et non fonctionnels","Cas d’utilisation et prototype"]],
+["Chapitre 2 · Analyse et modélisation",O,["Classes d’analyse, collaboration et séquence","Diagramme de classes global"]],
+["Chapitre 3 · Conception du système",P,["Modèle de données et schéma relationnel","États-transitions, activités et déploiement"]],
+["Chapitre 4 · Réalisation",R,["Environnement matériel et logiciel, langages","Base de données, fonctionnalités et interfaces"]],
+["Chapitre 5 · Tests et validation",B,["Stratégie, tests fonctionnels, accès et base de données","Résultats attendus et obtenus"]],
+["Conclusion et perspectives",G,["Bilan, limites et améliorations"]]],
+"Cette structure est une proposition pédagogique inspirée d’un rapport de PFE (site web dynamique de comparaison des prix), pas une copie de son sommaire.","Chaque chapitre répond au précédent : besoins, analyse, conception, réalisation, tests.",
+["TP chapitre 1 : choisir un sujet, identifier les acteurs et les besoins, réaliser le cas d’utilisation global.","TP chapitre 2 : pour chaque fonctionnalité clé, cas d’utilisation, classes d’analyse, séquence et collaboration.","TP chapitre 3 : transformer les classes en tables, réaliser un diagramme d’activités, présenter l’architecture.","TP chapitre 4 : créer la base de données, développer l’authentification, les écrans CRUD et les fonctionnalités principales.","Exemple du rapport étudié : acteurs administrateur, client et fournisseur."],
+[['clip','Besoins'],['layers','Analyse'],['pen','Conception'],['code','Réalisation'],['shield','Tests']],2,'book',5],
+["Dispositif d’évaluation et de certification","Modalités, critères et pondération",[
+["Évaluation diagnostique",B,["Positionnement initial des acquis en séance 1","Constitution d’équipes équilibrées"]],
+["Évaluation formative",G,["Revue et rétrospective à chaque sprint","Fiche de suivi complétée par l’équipe"]],
+["Évaluation sommative",O,["Livrables finaux et dossier de tests","Soutenance devant jury"]]],
+"La pondération est proposée à titre indicatif et validée avec l’établissement.","La note finale combine les livrables, la démarche et la soutenance.",
+["Une attestation de participation est délivrée à l’issue du parcours.","Le seuil de réussite est à définir avec l’établissement."],
+[['target','Diagnostic'],['repeat','Formatif'],['pres','Sommatif'],['award','Attestation']],3,'scale',
+()=>TBL('Grille d’évaluation (sur 20)','scale',['Critère','Éléments observés','Points'],[
+['Conception et documentation','Cahier des charges, modélisation UML, rapport','4'],
+['Application web et mobile','Fonctionnalités, qualité du code, sécurité, déploiement','6'],
+['IA et données','Pertinence de l’analyse, intégration et vérification de l’IA','4'],
+['Démarche Scrum','Backlog, sprints, revues, travail d’équipe','3'],
+['Soutenance et communication','Clarté, démonstration, réponses au jury','3'],
+{t:['Total','Note finale','20']}])],
+["Fiche de suivi et livrables","À compléter par chaque étudiant",[
+["Règles de cohérence",B,["Chaque diagramme UML répond à un besoin identifié","Chaque fonctionnalité est décrite avant son développement","Le diagramme de classes est cohérent avec le modèle relationnel","Les technologies utilisées sont justifiées"]],
+["Qualité du rapport",G,["Captures d’écran accompagnées d’explications","Tests présentés en tableaux : résultat attendu et obtenu","Cohérence besoins, analyse, conception et réalisation","Relire les acteurs et la numérotation des cas d’utilisation"]],
+["Livrables finaux",O,["Cahier des charges et cas d’utilisation (global et fiches)","Diagrammes UML et modèle conceptuel et relationnel","Application fonctionnelle et dossier de tests","Rapport de PFE structuré et cohérent"]],
+["Répartition indicative (30 h)",P,["Méthodologie et introduction : 3 h","Étude de l’existant et besoins : 5 h","UML et analyse : 7 h","Conception et base de données : 5 h","Réalisation : 6 h","Tests, validation et rédaction : 4 h"]]],
+"La répartition de 30 h est indicative : elle s’adapte aux 12 séances de l’atelier.","Cochez chaque étape de la fiche : votre progression est mémorisée sur cet appareil.",
+["Les incohérences d’un rapport (acteurs, numérotation) sont l’occasion d’apprendre à contrôler la qualité de sa documentation.","Présentez la fiche remplie au formateur à chaque revue de sprint."],
+[['clip','Fiche'],['repeat','Sprint'],['check','Validation'],['award','Rapport']],3,'check',6],
+["Encadrement, ressources et indicateurs","Moyens mobilisés et suivi de la qualité",[
+["Encadrement",B,["Dhiaa Mezni, développeur Full Stack et formateur IT","Enseignant en informatique, concepteur de cours interactifs"]],
+["Ressources pédagogiques",G,["Cours interactifs en ligne : Laravel, React, PostgreSQL, Docker, Python","Quiz, exercices et fiches de synthèse"]],
+["Moyens techniques",O,["Salle équipée ou plateforme en ligne","Postes avec Git, éditeur de code et connexion Internet"]]],
+"Un retour d’expérience est recueilli à la fin pour améliorer la prochaine session.","Le dispositif est piloté par des indicateurs simples et mesurables.",
+["Les cibles des indicateurs sont à définir avec l’établissement.","Un questionnaire de satisfaction clôture la session."],
+[['users','Formateur'],['book','Ressources'],['tool','Moyens'],['chart','Indicateurs']],3,'tool',
+()=>TBL('Indicateurs de suivi','chart',['Indicateur','Mesure','Cible'],[
+['Assiduité','Présence aux séances',PH('[à définir]')],
+['Livrables','Remis dans les délais à chaque jalon',PH('[à définir]')],
+['Qualité des sprints','Objectifs de sprint atteints',PH('[à définir]')],
+['Réussite','Équipes ayant soutenu avec succès',PH('[à définir]')],
+['Satisfaction','Questionnaire de fin de session',PH('[à définir]')]])],
+["Modalités d’inscription","Rejoignez une équipe Scrum",[
+["Informations pratiques",B,["Début : <span class='ph'>[date]</span>","Lieu : <span class='ph'>[lieu ou en ligne]</span>","Places : <span class='ph'>[nombre]</span>","Date limite : <span class='ph'>[date]</span>"]],
+["Pour s’inscrire",G,["Écrivez-nous avec votre nom, votre filière et votre niveau","Constituez votre équipe ou rejoignez-en une","Confirmation envoyée par e-mail"]]],
 "Places limitées : les équipes se forment dans l’ordre d’inscription.","Réservez votre place et lancez votre premier sprint.",
 ["Besoin d’un renseignement ? Contactez le formateur.","Le programme peut être adapté au calendrier de l’établissement."],
-[['mail','Inscription'],['users','Équipe'],['rocket','Sprint 0'],['cap','Projet']]]
+[['mail','Inscription'],['users','Équipe'],['rocket','Sprint 0'],['cap','Projet']],4,'mail',7]
 ];
-const HI=['cap','flag','phone','cpu','pres','mail'],TC=['--blue','--purple','--green','--orange','--red','--blue'];
-const IC=[[/danger|fiabilité|clé/i,'alert'],[/données|nettoyage/i,'db'],[/intelligence|prompts/i,'cpu'],[/api|base|postgre/i,'db'],[/interface|react/i,'phone'],[/qualité|sécurité|docker/i,'shield'],[/cadrer|besoin|cahier/i,'clip'],[/modél|maquette/i,'pen'],[/équipe|rôles|travailler|git/i,'users'],[/suivi|sprint/i,'repeat'],[/démo|soutenance|présentation/i,'pres'],[/évaluation|conception/i,'award'],[/principe|pratiques|informations/i,'target'],[/gagnez|portfolio|projet/i,'rocket'],[/qui|inscri/i,'mail']];
+const TC=0;
+const IC=[[/objectif/i,'target'],[/contenus/i,'book'],[/livrables|critères/i,'flag'],[/public|prérequis|organisation|rôle|encadrement/i,'users'],[/moyens|outils|ressources|méthodes/i,'tool'],[/évaluation|certification/i,'scale'],[/contexte|constat|problématique|réponse|finalité|valeur|positionnement/i,'info'],[/approche|démarche|principe|sprints|souplesse/i,'layers'],[/compétence/i,'award'],[/chapitre 1|introduction générale/i,'clip'],[/chapitre 2/i,'layers'],[/chapitre 3/i,'pen'],[/chapitre 4/i,'code'],[/chapitre 5|tests/i,'shield'],[/conclusion|livrables/i,'flag'],[/règles|recommandations|qualité du rapport/i,'check'],[/répartition/i,'clock'],[/danger|fiabilité|clé/i,'alert'],[/données|nettoyage/i,'db'],[/intelligence|prompts/i,'cpu'],[/api|base|postgre/i,'db'],[/interface|react/i,'phone'],[/qualité|sécurité|docker/i,'shield'],[/cadrer|besoin|cahier/i,'clip'],[/modél|maquette/i,'pen'],[/équipe|rôles|travailler|git/i,'users'],[/suivi|sprint/i,'repeat'],[/démo|soutenance|présentation/i,'pres'],[/évaluation|conception/i,'award'],[/principe|pratiques|informations/i,'target'],[/gagnez|portfolio|projet/i,'rocket'],[/qui|inscri/i,'mail']];
 const ic=t=>{for(const[r,e]of IC)if(r.test(t))return e;return 'check'};
 const $=i=>document.getElementById(i),nav=$('nav'),main=$('main');
 document.documentElement.classList.add('js');
@@ -222,6 +378,8 @@ function flow(it){const n=it.length,g=420/n;let o='';
   o+=`<g class="fi" style="--d:${i*.25}s"><rect x="${cx-30}" y="18" width="60" height="60" rx="14" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2"/><g transform="translate(${cx-14} 34) scale(1.17)" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${PI[e]}"/></g>${TX(cx,98,l,11)}</g>`;
   if(i<n-1)o+=`<path class="fa" d="M${cx+36} 48H${cx+g-36}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`});
  return `<svg viewBox="0 0 420 115" direction="ltr"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>${o}</svg>`}
+const CK=[["Étape 1 · Compréhension",["Présenter le contexte","Identifier la problématique","Définir les objectifs","Étudier l’existant"]],["Étape 2 · Spécification",["Identifier les acteurs","Besoins fonctionnels","Besoins non fonctionnels","Élaborer les cas d’utilisation"]],["Étape 3 · Analyse",["Diagrammes de séquence","Diagrammes de collaboration","Diagrammes de classes"]],["Étape 4 · Conception",["Concevoir la base de données","Schéma relationnel","Définir l’architecture","Diagrammes complémentaires"]],["Étape 5 · Réalisation",["Préparer l’environnement","Créer la base de données","Développer les fonctionnalités","Réaliser les interfaces"]],["Étape 6 · Validation",["Effectuer les tests","Corriger les anomalies","Vérifier les fonctionnalités","Préparer la démonstration"]]];
+const CKN=CK.reduce((a,g)=>a+g[1].length,0);
 const MC=['--purple','--blue','--green','--orange'];
 const VIS=[
 ()=>`<div class="vis"><b>${I('chart')} Le programme en chiffres</b><div class="cnts">${[['cal',12,'séances'],['clock',36,'heures'],['repeat',3,'sprints'],['layers',4,'modules']].map((c,i)=>`<div class="cn" style="--c:var(${CL[i]})">${I(c[0])}<strong data-n="${c[1]}">0</strong><span>${c[2]}</span></div>`).join('')}</div>
@@ -239,13 +397,21 @@ const VIS=[
 <g class="msg"><rect x="220" y="14" width="190" height="42" rx="12" fill="var(--blue)"/><text x="232" y="32" fill="#fff" font-size="11" font-weight="700">Prompt</text><text x="232" y="47" fill="#fff" font-size="11">Résume les ventes par mois</text></g>
 <g class="msg b"><rect x="220" y="70" width="190" height="58" rx="12" fill="var(--green)"/><text x="232" y="88" fill="#fff" font-size="11" font-weight="700">Réponse de l’IA</text><text x="232" y="104" fill="#fff" font-size="11">Pic en mars, baisse en juin.</text><text x="232" y="119" fill="#fff" font-size="10">À vérifier par l’équipe</text></g></svg></div>`,
 ()=>`<div class="vis"><b>${I('target')} Le sprint jusqu’à la soutenance</b><svg class="v" viewBox="0 0 420 170" direction="ltr"><path d="M40 10V135H400" fill="none" stroke="var(--ink)"/><path d="M40 20L390 135" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 5"/><polyline class="dr" fill="none" stroke="var(--orange)" stroke-width="4" stroke-linejoin="round" points="40,20 100,34 160,60 220,70 280,96 340,112 390,132"/><circle class="pul" cx="390" cy="132" r="7" fill="var(--green)"/>${TX(215,156,'Jours du sprint',11)}${TX(110,12,'Travail restant',11)}${TX(350,100,'Idéal',11)}</svg></div>`,
+()=>`<div class="vis"><b>${I('clip')} Les 7 parties du rapport</b><div class="rp">${[['Introduction générale','Contexte et objectifs'],['Chapitre 1 · Étude préalable','Besoins et cas d’utilisation'],['Chapitre 2 · Analyse','UML d’analyse'],['Chapitre 3 · Conception','Données et architecture'],['Chapitre 4 · Réalisation','Code et interfaces'],['Chapitre 5 · Tests','Validation'],['Conclusion','Bilan et perspectives']].map((r,i)=>`<div style="--c:var(${CL[i%5]});--k:${i}">${r[0]}<span>${r[1]}</span></div>`).join('')}</div></div>`,
+()=>`<div class="vis"><b>${I('check')} Ma fiche de suivi de projet</b><div class="pgb"><i id="ckp"></i></div><div class="ckt" id="ckt">0 sur ${CKN}</div><div class="ck">${CK.map((g,gi)=>`<fieldset><legend>${g[0]}</legend>${g[1].map((t,i)=>`<label><input type="checkbox" data-g="${gi}" data-i="${i}"><span>${t}</span></label>`).join('')}</fieldset>`).join('')}</div></div>`,
 ()=>`<div class="vis"><b>${I('rocket')} Votre parcours en 3 étapes</b><div class="stp"><div style="--c:var(--blue)">${I('mail')}1. Inscrivez-vous</div><div style="--c:var(--green)">${I('users')}2. Formez l’équipe</div><div style="--c:var(--orange)">${I('rocket')}3. Lancez le Sprint 0</div></div></div>`
 ];
-D.forEach((d,n)=>{const[t,s,bl,note,end,dg,fl]=d,id='p'+(n+1);
+let lastG=-1;
+D.forEach((d,n)=>{const[t,s,bl,note,end,dg,fl,g,icon,vi]=d,id='p'+(n+1);
+ if(g!==lastG){lastG=g;nav.insertAdjacentHTML('beforeend',`<div class="ng">${GR[g]}</div>`)}
  nav.insertAdjacentHTML('beforeend',`<a href="#${id}" title="${t}"><b>${n+1}</b><span>${t}</span></a>`);
  const blocks=bl.map(([h,c,it],k)=>`<section class="blk" style="--c:var(--${c});--k:${k}"><h3>${I(ic(h))}${h}</h3><ul class="il">${it.map(z=>`<li><span class="ib">${I(ic(z))}</span><span>${z}</span></li>`).join('')}</ul></section>`).join('');
- const cta=n==5?`<a class="cta" href="mailto:contact@example.com?subject=Inscription%20Atelier%20projet%20IT">${I('mail')} Je réserve ma place</a>`:'';
- main.insertAdjacentHTML('beforeend',`<article class="page" id="${id}"><span class="tile" style="--c1:var(${TC[n]})" aria-hidden="true">${I(HI[n])}</span><h2>${t}</h2><p class="sub">${s}</p><div class="grid">${blocks}</div>${VIS[n]()}<div class="note">${note}</div><div class="end"><b>À retenir : </b>${end}</div>${cta}<details class="dig"><summary>${I('target')} Aller plus loin</summary><figure class="fg">${flow(fl)}</figure><ul>${dg.map(z=>`<li>${z}</li>`).join('')}</ul></details></article>`)});
+ const cta=n==D.length-1?`<a class="cta" href="mailto:contact@example.com?subject=Inscription%20Atelier%20projet%20IT">${I('mail')} Je réserve ma place</a>`:'';
+ const vis=typeof vi==='number'?VIS[vi]():(vi?vi():'');
+ main.insertAdjacentHTML('beforeend',`<article class="page" id="${id}"><span class="tile" style="--c1:var(${CL[n%5]})" aria-hidden="true">${I(icon)}</span><h2>${t}</h2><p class="sub">${s}</p><div class="grid">${blocks}</div>${vis}<div class="note">${note}</div><div class="end"><b>À retenir : </b>${end}</div>${cta}<details class="dig"><summary>${I('target')} Aller plus loin</summary><figure class="fg">${flow(fl)}</figure><ul>${dg.map(z=>`<li>${z}</li>`).join('')}</ul></details></article>`)});
+(function(){const box=document.querySelectorAll('.ck input');if(!box.length)return;const key='pfe-fiche-v1';let st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){st={}}
+function upd(){let n=0;box.forEach(c=>{if(c.checked)n++});document.getElementById('ckp').style.width=100*n/CKN+'%';document.getElementById('ckt').textContent=n+' sur '+CKN+(n===CKN?' : fiche complète !':'')}
+box.forEach(c=>{const k=c.dataset.g+'-'+c.dataset.i;c.checked=!!st[k];c.onchange=()=>{st[k]=c.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}upd()}});upd()})();
 const pages=document.querySelectorAll('.page');
 const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function count(el){const v=+el.dataset.n;if(red){el.textContent=v;return}let t0=null;(function f(t){if(t0===null)t0=t;const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(v*p);if(p<1)requestAnimationFrame(f)})(performance.now())}
