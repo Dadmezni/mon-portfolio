@@ -84,6 +84,7 @@ body.nlock{overflow:hidden}body.nlock .home{display:none}
 #mbtn:focus-visible,.ngh:focus-visible,.ncta:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 @media (max-width:899px){body{padding-top:52px}#bar{top:calc(52px + env(safe-area-inset-top,0px))}}
 @media (min-width:900px){#nav{width:285px;transform:none;visibility:visible;box-shadow:none;z-index:7}body{padding-left:285px}.topbar,.scrim,.home{display:none}}
+.exo{margin:14px 0;border:2px solid var(--purple);border-radius:12px;padding:10px 14px;background:var(--paper)}.exo>b{color:var(--ink)}.exo p{margin:4px 0 8px}.exo summary{cursor:pointer;font-weight:800;color:var(--purple)}.exo summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -91,7 +92,7 @@ body.nlock{overflow:hidden}body.nlock .home{display:none}
 <a class="home" href="index.html">← Accueil</a>
 <header>
 <h1>Comprendre l'IA pas à pas</h1>
-<p class="lead">De « qu'est-ce que l'IA ? » jusqu'au RAG et à l'éthique : 9 étapes, chacune avec un schéma, un exemple concret et un quiz.</p>
+<p class="lead">De « qu'est-ce que l'IA ? » jusqu'au RAG et à l'éthique : 12 étapes, chacune avec un schéma, un exemple concret et un quiz.</p>
 </header>
 <div class="topbar"><button type="button" id="mbtn" aria-label="Ouvrir le sommaire" aria-expanded="false" aria-controls="nav">☰</button><span id="tbt">Cours IA</span><span id="tbp">0 %</span></div>
 <div class="scrim" id="scrim"></div>
@@ -167,6 +168,21 @@ const D=[
  ex:["Mêmes mots-clés, 4 IA","Le modèle réutilisable ci-dessus fonctionne sur ChatGPT, Claude, DeepSeek et Gemini. Seul le détail change : balises XML pour Claude, énoncé direct pour DeepSeek, fichiers joints pour Gemini."],
  v:["Enrichir un prompt, étape par étape",()=>flow([['🎭','Rôle'],['📍','Contexte'],['📋','Format'],['🚧','Contraintes'],['🔁','Itérer']])],note:"Terminez par « pose-moi des questions si besoin » : l'IA comble elle-même les informations manquantes.",end:"Rôle, public, format, contraintes et exemples enrichissent n'importe quel prompt, sur toutes les IA.",
  q:["Quelle phrase aide l'IA à combler les informations manquantes ?",["« Réponds vite »","« Pose-moi des questions avant de répondre si besoin »","« Écris plus long »"],1]},
+{h:'🧰',t:"Artifacts, Markdown et astuces avancées",s:"Les outils qui font gagner du temps avec les LLM",
+ b:[["Artifact (ou Canvas)",'purple',["Un espace à côté du chat où l'IA produit un contenu complet : page HTML, application, document, schéma, code","Vous voyez le résultat en direct, puis vous demandez des retouches ciblées","Claude l'appelle artifact ; ChatGPT et Gemini proposent un équivalent nommé Canvas"]],
+ ["Markdown (.md)",'blue',["Du texte formaté avec des symboles simples : # titre, **gras**, - liste, [lien](url)","Les LLM répondent presque toujours en Markdown","Demandez « réponds en Markdown » pour coller le texte dans GitHub, Notion ou un fichier README.md"]],
+ ["Astuces de formats",'green',["Mermaid : un diagramme décrit en texte (flux, séquence, organigramme)","JSON : « réponds uniquement en JSON » pour récupérer la réponse dans votre code PHP","Tableau : « présente en tableau comparatif »"]],
+ ["Astuces de méthode",'orange',["Few-shot : donnez 2 ou 3 exemples avant la vraie demande","Étape par étape : améliore maths, logique et débogage","Questions inversées : « pose-moi des questions avant de répondre »","Découper : plan d'abord, puis chaque partie, puis relecture"]],
+ ["Gérer la mémoire",'red',["Fenêtre de contexte : l'IA ne retient qu'une quantité limitée de texte","Dans une très longue conversation, elle oublie le début : ouvrez un nouveau chat avec un résumé","Instructions personnalisées et projets : fixez langue, ton et fichiers de référence"]]],
+ html:`<div class="bad"><b>❌ Sans exemple :</b> « Classe ces avis clients. »</div><div class="good"><b>✅ Few-shot :</b> « Classe chaque avis en Positif ou Négatif. Exemples : "Livraison rapide, merci" → Positif. "Produit cassé" → Négatif. Maintenant : "Service lent mais agréable" → ? »</div><div class="good"><b>✅ Format imposé :</b> « Donne 3 idées de projet PHP. Réponds uniquement en JSON : [{"titre": "", "niveau": "", "duree": ""}]. »</div>`,
+ code:`flowchart LR
+  A[Question] --> B[Recherche]
+  B --> C[LLM]
+  C --> D[Réponse]
+// Collez ce texte dans un outil Mermaid (ou demandez à l'IA de le rendre) pour obtenir le schéma.`,
+ ex:["Un schéma en une phrase","Vous demandez : « Fais un diagramme Mermaid du pipeline RAG ». L'IA écrit le code ci-dessus, vous le collez, et vous obtenez un schéma propre. Pour une page complète comme vos cours, demandez « une page HTML autonome » et retouchez-la par petites demandes dans l'artifact."],
+ v:["Du prompt au livrable",()=>flow([['💬','Prompt'],['🧩','Format MD / JSON'],['🖼️','Artifact'],['🔁','Retouches']])],note:"Plusieurs petites demandes valent mieux qu'une énorme. Vérifiez toujours chiffres, dates et code.",end:"Choisissez le bon format (Markdown, JSON, Mermaid, artifact) et guidez l'IA avec des exemples.",
+ q:["Que fait le few-shot ?",["Donner quelques exemples du résultat attendu avant la demande","Raccourcir la réponse","Supprimer l'historique"],0]},
 {h:'📚',t:"RAG et agents",s:"Donner à l'IA vos propres documents et des outils",
  b:[["RAG : génération augmentée par récupération",'purple',["1. Vos documents sont découpés et transformés en embeddings","2. La question est comparée aux documents : on récupère les passages pertinents","3. Le LLM répond en s'appuyant sur ces passages, avec sources"]],
  ["Agents IA",'orange',["Un LLM qui peut utiliser des outils : chercher sur le web, lire un fichier, envoyer un mail","Il planifie, agit, observe, recommence","Gardez un humain pour valider les actions sensibles"]]],
@@ -178,10 +194,79 @@ const D=[
  ["Bonnes pratiques",'green',["Vérifier les sorties importantes avant de les utiliser","Citer l'usage de l'IA dans vos travaux","Garder une supervision humaine sur les décisions","Protéger les clés API : jamais dans le code visible du navigateur"]]],
  ex:["Un tri de CV biaisé","Une IA entraînée sur les anciens recrutements d'une entreprise préfère les profils déjà dominants. Solution : auditer les données et vérifier les résultats par groupe."],
  v:["Quatre points de vigilance",ethic],note:"L'IA assiste, la responsabilité reste humaine.",end:"Une IA utile est une IA vérifiée, transparente et supervisée.",
- q:["Qui reste responsable d'une décision prise avec l'aide d'une IA ?",["L'humain","L'IA","Personne"],0]}
+ q:["Qui reste responsable d'une décision prise avec l'aide d'une IA ?",["L'humain","L'IA","Personne"],0]},
+{h:'🐘',t:"Exercices PHP pour pratiquer",s:"Six exercices pour manipuler les idées du cours avec du vrai code",
+ b:[["Avant de commencer",'blue',["Créez un fichier <code>exo.php</code> et lancez-le : <code>php exo.php</code>","Ou démarrez un serveur local : <code>php -S localhost:8000</code>","Essayez d'abord seul, puis ouvrez la correction"]],
+ ["Ce que vous allez pratiquer",'green',["Nettoyer et séparer des données (étapes 2 et 3)","Une règle écrite à la main face au ML (étape 2)","Tokens, embeddings et similarité (étape 5)","Appeler une IA depuis PHP en sécurité (étapes 6 et 8)"]]],
+ html:[
+ ["Exercice 1 · Nettoyer les données (étape 3)","Le tableau <code>$prix</code> contient des valeurs vides, négatives et des doublons. Gardez uniquement les prix valides et uniques, puis affichez la moyenne.",`<?php
+$prix = [120000, null, 95000, 95000, -5, 180000, ""];
+$propres = array_unique(array_filter($prix, fn($p) => is_numeric($p) && $p > 0));
+echo "Moyenne : " . array_sum($propres) / count($propres);
+// Résultat : 131666.67`],
+ ["Exercice 2 · Séparer entraînement et test (étape 3)","Mélangez les nombres de 1 à 10, puis coupez-les en 70 % pour l'entraînement et 30 % pour le test.",`<?php
+$data = range(1, 10);
+shuffle($data);
+$coupe = (int) round(count($data) * 0.7);
+$train = array_slice($data, 0, $coupe);
+$test  = array_slice($data, $coupe);
+echo count($train) . " entraînement / " . count($test) . " test";`],
+ ["Exercice 3 · Un détecteur de spam à règles (étape 2)","Écrivez une fonction qui donne un point par mot suspect trouvé dans un mail. À 2 points ou plus, c'est un spam. Question : pourquoi un modèle de ML ferait-il mieux sur des milliers de mails ?",`<?php
+function scoreSpam(string $mail): int {
+    $motifs = ['gratuit', 'gagnez', 'urgent', 'cliquez'];
+    $score = 0;
+    foreach ($motifs as $m) {
+        if (str_contains(strtolower($mail), $m)) $score++;
+    }
+    return $score;
+}
+$mail = "URGENT : gagnez un iPhone gratuit !";
+echo scoreSpam($mail) >= 2 ? "SPAM" : "Normal";
+// Les règles sont figées : le ML, lui, apprend les motifs à partir d'exemples.`],
+ ["Exercice 4 · Découper un texte en tokens (étape 5)","Découpez une phrase en mots (en minuscules) et comptez la fréquence de chacun, du plus fréquent au moins fréquent.",`<?php
+$texte = "L'IA aide, l'IA apprend, l'IA progresse";
+$mots = preg_split('/[^[:alpha:]]+/u', mb_strtolower($texte), -1, PREG_SPLIT_NO_EMPTY);
+$freq = array_count_values($mots);
+arsort($freq);
+print_r($freq);
+// l => 3, ia => 3, aide => 1, apprend => 1, progresse => 1`],
+ ["Exercice 5 · Mesurer la proximité de deux sens (étape 5)","Chaque mot est un vecteur. Calculez la similarité cosinus : proche de 1, les mots sont voisins ; proche de 0, ils n'ont rien à voir.",`<?php
+function cosinus(array $a, array $b): float {
+    $dot = 0; $na = 0; $nb = 0;
+    foreach ($a as $i => $v) {
+        $dot += $v * $b[$i];
+        $na  += $v ** 2;
+        $nb  += $b[$i] ** 2;
+    }
+    return $dot / (sqrt($na) * sqrt($nb));
+}
+$roi = [0.9, 0.8, 0.1];
+$reine = [0.85, 0.9, 0.15];
+$voiture = [0.1, 0.2, 0.95];
+echo cosinus($roi, $reine);    // ≈ 0,996 : très proches
+echo cosinus($roi, $voiture);  // ≈ 0,29 : éloignés`],
+ ["Exercice 6 · Appeler une IA depuis PHP (étapes 6 et 8)","Envoyez une question à une API de LLM. La clé reste côté serveur, dans une variable d'environnement. Adaptez l'URL, le modèle et le format à la documentation de votre fournisseur.",`<?php
+$cle = getenv('API_KEY'); // jamais dans le HTML ni dans le JavaScript
+$payload = json_encode([
+    'model' => 'nom-du-modele',
+    'messages' => [['role' => 'user', 'content' => 'Explique le RAG en 2 phrases.']],
+]);
+$ch = curl_init('https://api.exemple.com/v1/chat/completions');
+curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_POST => true,
+    CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Authorization: Bearer ' . $cle],
+    CURLOPT_POSTFIELDS => $payload,
+]);
+$reponse = json_decode(curl_exec($ch), true);
+echo htmlspecialchars($reponse['choices'][0]['message']['content'] ?? 'Erreur');`]
+ ].map(([t,e,c],i)=>`<div class="exo"><b>${t}</b><p>${e}</p><details><summary>Voir la correction</summary><pre>${c.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre></details></div>`).join(''),
+ ex:["Du cours au code","Le nettoyage de l'exercice 1 est exactement l'étape 3 du cycle d'un projet IA, et la similarité de l'exercice 5 est le cœur d'une recherche sémantique comme celle du RAG."],
+ v:["De la donnée au résultat, en PHP",()=>flow([['📥','Données'],['🧹','Nettoyage'],['⚙️','Fonction PHP'],['📊','Résultat']])],note:"Modifiez les valeurs de chaque exercice et prédisez le résultat avant d'exécuter.",end:"Pratiquer en PHP rend concrets le nettoyage, les tokens, les vecteurs et les appels d'API.",
+ q:["Où doit-on stocker la clé d'une API d'IA dans une application PHP ?",["Côté serveur, dans une variable d'environnement","Dans le JavaScript de la page","Dans le texte HTML visible"],0]}
 ];
 const nav=document.getElementById('nav'),main=document.getElementById('main');
-const GN=['Fondamentaux','Deep learning et langage','Prompts','Aller plus loin'],GM=[0,0,0,1,1,1,2,2,3,3];
+const GN=['Fondamentaux','Deep learning et langage','Prompts','Aller plus loin','Pratique PHP'],GM=[0,0,0,1,1,1,2,2,2,3,3,4];
 nav.innerHTML=`<div class="nb"><span class="nlogo">🎓</span><div><strong>IA pas à pas</strong><small>Cours interactif · CodeLab</small></div></div><div class="nq"><span aria-hidden="true">🔍</span><input id="nsearch" type="search" placeholder="Rechercher une étape" aria-label="Rechercher une étape" autocomplete="off"><kbd aria-hidden="true">/</kbd></div><div class="npr"><div class="npt"><span>Progression de lecture</span><b id="npp">0 %</b></div><div class="npbar"><i id="npb"></i></div></div><div class="nl">${GN.map((g,i)=>`<section class="ngr"><button type="button" class="ngh" aria-expanded="true"><span>${g}</span><em class="gc">${GM.filter(x=>x==i).length}</em><i class="chv">▾</i></button><div class="ngb"></div></section>`).join('')}<div class="nempty" id="nempty">Aucune étape trouvée.</div></div><div class="nf"><a class="nhome" href="index.html" aria-label="Retour à l’accueil" title="Accueil">🏠</a><a class="ncta" href="#p1">▶ Commencer le cours</a></div>`;
 const GB=[...nav.querySelectorAll('.ngb')];
 nav.querySelectorAll('.ngh').forEach(b=>b.onclick=()=>{const c=b.parentNode.classList.toggle('closed');b.setAttribute('aria-expanded',String(!c))});
