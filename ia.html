@@ -2,193 +2,208 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L’intelligence artificielle : comprendre, développer, utiliser</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comprendre l'IA pas à pas | CodeLab</title>
+<meta name="description" content="Cours d'intelligence artificielle pas à pas : machine learning, réseaux de neurones, LLM, prompts, RAG et éthique, avec schémas et exemples concrets.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f2f6fa;--ink:#0e2244;--mut:#52627d;--card:#fff;--line:#d5deea;--c1:#1499c0;--c2:#f0a92e;--c3:#e2506b;--ok:#2a9d6a;--dk:#0e2244}
-@media(prefers-color-scheme:dark){:root{--bg:#0a1730;--ink:#e6eef9;--mut:#9fb0cc;--card:#122447;--line:#2a3f6b;--dk:#050d1e}}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:56px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,sans-serif}
-main{max-width:900px;margin:0 auto;padding:0 20px 70px}
-h1,h2,h3{font-family:Georgia,serif;line-height:1.2}h2{font-size:1.7rem;margin:0 0 6px}h3{margin:14px 0 4px}
-section{padding-top:56px}p{max-width:70ch}
-nav{position:sticky;top:0;z-index:9;background:var(--dk);display:flex;gap:4px;overflow-x:auto;padding:0 12px}
-nav a{color:#b9c8e2;text-decoration:none;padding:12px 11px;font-size:.9rem;white-space:nowrap}nav a:hover{color:#fff}
-#bar{position:fixed;top:0;left:0;height:3px;background:var(--c2);width:0;z-index:10}
-.hero{background:var(--dk);color:#fff;padding:52px 20px 44px}.hero>div{max-width:900px;margin:auto}
-.hero h1{font-size:clamp(2rem,6vw,3.1rem);margin:0 0 10px}.hero p{color:#b9c8e2}
-.orbit{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.orbit span{padding:8px 14px;border:2px solid var(--c1);border-radius:99px;font-weight:600;animation:hop 4s ease-in-out infinite}
-.orbit span:nth-child(2){animation-delay:.3s;border-color:var(--c2)}.orbit span:nth-child(3){animation-delay:.6s;border-color:var(--c3)}.orbit span:nth-child(4){animation-delay:.9s;border-color:#7fe0ff}
-@keyframes hop{0%,60%,100%{transform:none}20%{transform:translateY(-9px)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
-.note{border-left:5px solid var(--c2)}.bad{border-left:5px solid var(--c3)}.good{border-left:5px solid var(--ok)}
-code,.mono{font-family:ui-monospace,Consolas,monospace;background:var(--dk);color:#7fe0ff;padding:2px 7px;border-radius:5px;font-size:.9em}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}}
-.tag{display:inline-block;background:var(--c2);color:#111;border-radius:6px;padding:1px 8px;font-size:.8rem;font-weight:700}
-input[type=text],textarea{width:100%;font:inherit;padding:9px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
-input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
-button{font:inherit;font-weight:600;background:var(--c1);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;margin:4px 4px 4px 0}
-button.alt{background:var(--dk)}button.on{background:var(--c2);color:#111}
-.nest{padding:14px;border-radius:18px;border:3px solid var(--c1)}.nest .nest{border-color:var(--c2);margin-top:10px}.nest .nest .nest{border-color:var(--c3)}.nest .nest .nest .nest{border-color:var(--ok)}
-.nest button{background:none;color:var(--ink);padding:0;font-weight:700;text-align:left}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.chip{padding:6px 12px;border-radius:8px;background:var(--dk);color:#fff;font-weight:600}.chip small{display:block;font:500 .75rem ui-monospace,monospace;color:var(--c2)}
-.row{display:grid;grid-template-columns:190px 1fr 50px;gap:10px;align-items:center;margin:6px 0}
-@media(max-width:640px){.row{grid-template-columns:1fr 1fr 44px;font-size:.9rem}}
-.bar{height:20px;border-radius:6px;background:var(--line);overflow:hidden}.bar div{height:100%;background:var(--c1);width:0;transition:width .8s;border-radius:6px}
-.wb{display:flex;height:20px;background:var(--line);border-radius:6px;position:relative}.wb div{position:absolute;top:0;height:100%;transition:all .6s}
-.flow{list-style:none;padding:0;display:grid;gap:8px}
-.flow li{padding:11px 16px;border-radius:10px;background:var(--card);border:2px solid var(--line);animation:lit 7s infinite}
-.flow li:nth-child(2){animation-delay:1s}.flow li:nth-child(3){animation-delay:2s}.flow li:nth-child(4){animation-delay:3s}.flow li:nth-child(5){animation-delay:4s}.flow li:nth-child(6){animation-delay:5s}
-@keyframes lit{0%,14%{border-color:var(--c1)}15%,100%{border-color:var(--line)}}
-pre{background:var(--dk);color:#d7e6ff;padding:16px;border-radius:12px;overflow-x:auto;font-size:.86rem;white-space:pre-wrap}
-.q{margin:14px 0}.fb{font-weight:600;margin-left:8px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--bg:#e9edf5;--paper:#fdfdfb;--line:#dbe3f2;--ink:#14235c;--txt:#2b3557;--blue:#1f3fa0;--green:#2e9e57;--orange:#ee8a1f;--purple:#6a3fb5;--red:#d6335b;--yel:#ffd93b;--note:#fff3a6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1226;--paper:#182142;--line:#26325c;--ink:#dfe7ff;--txt:#c3cdee;--note:#6b5f1c}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Cairo,system-ui,Arial,sans-serif;line-height:1.7}
+header{text-align:center;padding:28px 16px 8px}
+h1{margin:0;color:var(--ink);font-size:clamp(24px,5vw,38px);font-weight:800}
+.lead{max-width:60ch;margin:6px auto 0}
+main{max-width:980px;margin:0 auto;padding:8px 14px 40px;display:grid;gap:28px}
+.page{position:relative;background:var(--paper);border-radius:10px;padding:22px 22px 18px 44px;box-shadow:0 2px 0 var(--line),0 10px 24px rgba(20,35,92,.12);background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+.page:before{content:"";position:absolute;top:10px;bottom:10px;left:10px;width:16px;background:radial-gradient(circle at 50% 50%,var(--ink) 0 4px,transparent 5px) 0 0/16px 26px repeat-y}
+.hero{position:absolute;top:12px;right:16px;font-size:clamp(38px,8vw,58px)}
+.page h2{margin:2px 0 0;padding-right:70px;color:var(--ink);font-size:clamp(22px,4.5vw,32px);font-weight:800;line-height:1.35;display:inline;background:linear-gradient(transparent 62%,var(--yel) 62% 92%,transparent 92%)}
+.sub{margin:6px 0 14px;font-weight:600;color:var(--blue)}
+.blk{border:2px dashed var(--c);border-radius:12px;padding:12px 14px;margin-top:26px;background:var(--paper)}
+.blk h3{display:inline-block;margin:-28px 0 6px;padding:0 12px;background:var(--c);color:#fff;border-radius:6px;font-size:15px;font-weight:800;transform:rotate(-1deg)}
+.blk ul{margin:0;padding-left:20px}.blk li{margin:3px 0}.blk li::marker{color:var(--c)}
+.ex{margin-top:16px;border-left:6px solid var(--green);background:color-mix(in srgb,var(--green) 10%,var(--paper));border-radius:0 12px 12px 0;padding:10px 14px}
+.ex b{color:var(--green)}
+.vis{margin:16px 0;background:color-mix(in srgb,var(--blue) 6%,var(--paper));border:2px solid var(--line);border-radius:16px;padding:12px}
+.vis>b{display:block;color:var(--ink);margin-bottom:6px}
+.vis svg{width:min(560px,100%);display:block;margin:0 auto;overflow:visible}
+.note,.end{margin-top:14px;padding:10px 14px;border-radius:6px;font-weight:600}
+.note{background:var(--note);color:var(--ink);box-shadow:2px 3px 0 rgba(0,0,0,.12);width:fit-content;max-width:100%}
+.end{border:2px solid var(--blue);border-radius:12px;color:var(--ink)}.end b{color:var(--blue)}
+pre{margin:10px 0 0;padding:14px;border-radius:12px;background:#0f1424;color:#e6eaff;overflow-x:auto;font:.88rem/1.6 ui-monospace,Consolas,monospace}
+.bad,.good{padding:8px 12px;border-radius:10px;margin:8px 0;border-left:5px solid}
+.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--paper))}.good{border-color:var(--green);background:color-mix(in srgb,var(--green) 9%,var(--paper))}
+.qz{margin-top:14px;border:2px solid var(--green);border-radius:12px;padding:10px 14px;background:var(--paper)}.qz>b{color:var(--ink)}
+.qz button{font:inherit;display:block;width:100%;text-align:left;margin:6px 0;padding:6px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--txt);cursor:pointer}
+.qz button:focus-visible,nav a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.qz button.g{background:#d7f5e0;border-color:var(--green);color:#14532d}.qz button.x{background:#fde1e7;border-color:var(--red);color:#7f1d1d}
+.qf{font-weight:800;color:var(--ink)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.85em;background:color-mix(in srgb,var(--blue) 12%,var(--paper));border-radius:6px;padding:1px 6px}
+footer{text-align:center;padding:20px;font-weight:600;color:var(--ink)}
+.home{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9;padding:8px 14px;border-radius:999px;background:#165dce;color:#fff;text-decoration:none;font:700 13px system-ui,sans-serif;box-shadow:0 8px 24px #142b5740}
+#bar{position:fixed;top:0;left:0;right:0;height:4px;z-index:9;background:linear-gradient(90deg,var(--blue),var(--yel));transform-origin:left;transform:scaleX(0)}
+.fa{stroke-dasharray:5 4;animation:da 1s linear infinite}@keyframes da{to{stroke-dashoffset:-9}}
+.nd{transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-in-out infinite}@keyframes pl{50%{transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+@media (max-width:600px){.page{padding-left:36px}}
+
+#nav{position:fixed;top:0;bottom:0;left:0;width:min(86vw,320px);z-index:40;display:flex;flex-direction:column;overflow:hidden;background:var(--paper);border-right:2px solid var(--line);transform:translateX(-102%);visibility:hidden;transition:transform .3s,visibility 0s .3s;box-shadow:0 0 40px rgba(0,0,0,.3)}
+#nav.open{transform:none;visibility:visible;transition:transform .3s}
+.nb{display:flex;align-items:center;gap:12px;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 12px;border-bottom:2px solid var(--line)}
+.nlogo{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,var(--blue),var(--purple));box-shadow:0 6px 16px rgba(20,35,92,.3)}
+.nb strong{display:block;color:var(--ink);font-size:15.5px;line-height:1.2}.nb small{display:block;font-size:11.5px;font-weight:600;color:var(--blue)}
+.nq{position:relative;margin:12px 14px 4px}.nq span{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none}
+.nq input{width:100%;font:600 13.5px Cairo,sans-serif;padding:9px 34px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.nq input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 15%,transparent)}
+.nq kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:700 11px ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:6px;padding:0 6px;background:var(--paper);pointer-events:none}
+.npr{margin:10px 16px 6px}.npt{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-bottom:5px}.npt b{color:var(--blue)}
+.npbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}.npbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .2s}
+.nl{flex:1;overflow-y:auto;padding:2px 10px 10px;overscroll-behavior:contain}
+.ngh{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:12px 6px 6px;font:800 11px Cairo,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--blue);cursor:pointer;text-align:left}
+.ngh span{flex:1}.gc{font-style:normal;min-width:20px;text-align:center;border-radius:99px;background:color-mix(in srgb,var(--blue) 14%,var(--paper));padding:0 6px}
+.chv{font-style:normal;transition:transform .2s}.ngr.closed .chv{transform:rotate(-90deg)}.ngr.closed .ngb{display:none}
+#nav .nl a{position:relative;display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;color:var(--txt);font-size:13.5px;font-weight:600;line-height:1.3;text-decoration:none}
+#nav .nl a:hover,#nav .nl a:focus-visible{background:color-mix(in srgb,var(--blue) 9%,var(--paper));color:var(--ink)}
+#nav .nl a.on{background:color-mix(in srgb,var(--yel) 45%,var(--paper));color:var(--ink)}
+#nav .nl a.on:before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:4px;border-radius:4px;background:var(--orange)}
+#nav .nl a[hidden],.ngr[hidden]{display:none}
+.nm{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:800 12px Cairo,sans-serif;background:color-mix(in srgb,var(--blue) 12%,var(--paper));color:var(--blue)}
+a.on .nm{background:var(--orange);color:#fff}a.done .nm{background:var(--green);color:#fff}
+.nt{display:flex;flex-direction:column;min-width:0}.nt strong{font-weight:700;color:var(--ink);font-size:13px}.nt small{font-size:11.5px;font-weight:500;opacity:.85}
+.nempty{display:none;padding:14px 10px;font-size:13px;font-weight:600}
+.nf{display:flex;align-items:center;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--line)}
+#nav .ncta{flex:1;display:flex;justify-content:center;gap:8px;background:var(--yel);color:#14235c;border:2px solid var(--blue);border-radius:99px;padding:7px 12px;font-weight:800;font-size:13.5px;text-decoration:none}
+#nav .nhome{flex:none;width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--line);border-radius:50%;background:var(--paper);text-decoration:none}
+.topbar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:52px;z-index:30;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--paper);border-bottom:2px solid var(--line)}
+#mbtn{flex:none;width:40px;height:40px;border-radius:10px;border:2px solid var(--blue);background:var(--yel);color:#14235c;font-size:20px;cursor:pointer}
+#tbt{flex:1;font-weight:700;color:var(--ink);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tbp{font-weight:800;color:var(--blue);font-size:13px}
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(5,10,25,.55);opacity:0;pointer-events:none;transition:opacity .3s}.scrim.on{opacity:1;pointer-events:auto}
+body.nlock{overflow:hidden}body.nlock .home{display:none}
+#mbtn:focus-visible,.ngh:focus-visible,.ncta:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media (max-width:899px){body{padding-top:52px}#bar{top:calc(52px + env(safe-area-inset-top,0px))}}
+@media (min-width:900px){#nav{width:285px;transform:none;visibility:visible;box-shadow:none;z-index:7}body{padding-left:285px}.topbar,.scrim,.home{display:none}}
 </style>
 </head>
 <body>
 <div id="bar"></div>
-<header class="hero"><div>
-<h1>L’intelligence artificielle : comprendre, développer, utiliser</h1>
-<p>Un parcours en 6 modules avec des exemples concrets et des outils interactifs.</p>
-<div class="orbit" aria-hidden="true"><span>Comprendre</span><span>Apprendre</span><span>Développer</span><span>Utiliser</span></div>
-</div></header>
-<nav><a href="index.html">← Accueil</a><a href="#m1">1. C’est quoi l’IA ?</a><a href="#m2">2. Apprendre</a><a href="#m3">3. Développer</a><a href="#m4">4. Texte et vecteurs</a><a href="#m5">5. Utiliser</a><a href="#m6">6. Limites</a><a href="#m7">Quiz</a><a href="quiz-ia-php.html">Quiz de synthèse IA + PHP →</a>
-    <a href="embedding.html">Cours détaillé : embeddings →</a><a href="rag.html">RAG →</a>
-    <a href="prompts.html">Technologies Prompts →</a></nav>
-<main>
-
-<section id="m1"><h2>1. C’est quoi l’intelligence artificielle ?</h2>
-<p>L’IA regroupe les techniques qui permettent à une machine d’accomplir des tâches qui demandent d’habitude de l’intelligence humaine : reconnaître une image, comprendre une phrase, recommander un film. Ce sont des <b>poupées russes</b> : cliquez sur chaque niveau.</p>
-<div class="card"><div class="nest"><button data-n="0">Intelligence artificielle</button>
-<div class="nest"><button data-n="1">Machine Learning</button>
-<div class="nest"><button data-n="2">Deep Learning (réseaux de neurones)</button>
-<div class="nest"><button data-n="3">IA générative et LLM</button></div></div></div></div>
-<p id="ninfo" class="note card" style="margin-bottom:0"></p></div>
-<div class="grid2">
-<div class="card"><h3>Programmation classique</h3><p>Vous écrivez les <b>règles</b>. <code>si mail contient « gratuit » alors spam</code>. Facile à comprendre, mais impossible à maintenir pour des milliers de cas.</p></div>
-<div class="card"><h3>Machine Learning</h3><p>Vous donnez des <b>exemples</b> et la machine <b>déduit les règles</b> elle-même. C’est la grande différence.</p></div></div>
-<div class="grid3">
-<div class="card">📧<br><b>Filtre anti-spam</b><br>Machine Learning</div><div class="card">📱<br><b>Face ID</b><br>Deep Learning</div><div class="card">💬<br><b>Assistant de chat</b><br>LLM</div></div>
-</section>
-
-<section id="m2"><h2>2. Comment une IA apprend</h2>
-<p>Choisissez un type d’apprentissage :</p>
-<div id="ltabs"></div><div class="card note" id="ltxt"></div>
-<h3>Essayez : un détecteur de spam qui apprend <span class="tag">à essayer</span></h3>
-<p>4 mails d’exemple, chacun étiqueté. À chaque « époque », le modèle corrige les poids des mots quand il se trompe. Un poids positif (orange) pousse vers spam, négatif (bleu) vers normal.</p>
-<div class="card"><div id="ex"></div><div id="ws" style="margin-top:10px"></div>
-<button id="ep" type="button">Lancer une époque d’entraînement</button><button id="rs" class="alt" type="button">Réinitialiser</button><span id="eps" class="mono"></span>
-<p style="margin-top:12px"><b>Testez un nouveau mail :</b></p><input id="tm" type="text" value="cliquez pour gagner" aria-label="Mail de test"><p id="tr" style="margin-bottom:0"></p></div>
-</section>
-
-<section id="m3"><h2>3. Comment développer une IA</h2>
-<p>Un projet d’IA suit toujours le même cycle. Cliquez sur une étape.</p>
-<div class="card"><div id="lc"></div><div id="lt" class="note card" style="margin-bottom:0"></div></div>
-<h3>Le même cycle en 8 lignes de Python</h3>
-<pre>from sklearn.feature_extraction.text import CountVectorizer
-from sklearn.linear_model import LogisticRegression
-
-mails  = ["gagner gratuit", "réunion rapport", "cliquez gratuit", "facture réunion"]
-labels = [1, 0, 1, 0]                       # 1 = spam
-vec = CountVectorizer(); X = vec.fit_transform(mails)
-model = LogisticRegression().fit(X, labels)  # entraînement
-print(model.predict(vec.transform(["cliquez pour gagner"])))  # prédiction</pre>
-<div class="card good"><b>Outils à connaître :</b> Python, scikit-learn (ML classique), PyTorch ou TensorFlow (deep learning), Hugging Face (modèles prêts à l’emploi), Jupyter / Colab (pour expérimenter).</div>
-</section>
-
-<section id="m4"><h2>4. Comment l’IA comprend le texte : tokens et vecteurs</h2>
-<p>Un modèle ne lit pas des lettres. Il découpe en <b>tokens</b>, puis transforme le texte en <b>vecteur</b> (une liste de nombres) qui représente le sens. Des textes de sens proche donnent des vecteurs proches.</p>
-<div class="card"><p style="margin-top:0"><b>Tokenisation (simulée) <span class="tag">à essayer</span></b></p>
-<input id="tin" type="text" value="Le chat dort dans l’anticonstitutionnellement" aria-label="Phrase"><div class="chips" id="tout"></div>
-<p style="margin:0;color:var(--mut)">Identifiants fictifs ; un vrai tokenizer découpe autrement.</p></div>
-<div class="card"><p style="margin-top:0"><b>Recherche sémantique (comme votre chatbot) <span class="tag">à essayer</span></b></p>
-<p>La question est vectorisée, puis comparée à chaque réponse par <b>similarité cosinus</b> (proche de 1 = même sens).</p>
-<div id="qs"></div><div id="rk" style="margin-top:12px"></div>
-<p style="margin-bottom:0;color:var(--mut)">Attention : ce ne sont pas des cases lisibles. « 0.82 » ne veut pas dire « chat » : le sens est porté par tout le vecteur, calculé par un réseau de neurones entraîné.</p></div>
-</section>
-
-<section id="m5"><h2>5. Comment utiliser l’IA efficacement</h2>
-<h3>A. Écrire un bon prompt <span class="tag">à essayer</span></h3>
-<div class="grid2"><div class="card bad"><b>Prompt vague</b><br><i>« Parle-moi des vecteurs. »</i><br>➜ Réponse générale, peu utile.</div>
-<div class="card good"><b>Prompt structuré</b><br><i>Rôle + contexte + tâche + format.</i><br>➜ Réponse ciblée.</div></div>
-<div class="card"><label for="p1"><b>Rôle</b></label><input id="p1" type="text" value="Tu es un professeur d’informatique">
-<label for="p2"><b>Contexte</b></label><input id="p2" type="text" value="Mes étudiants de licence connaissent le PHP mais pas l’IA">
-<label for="p3"><b>Tâche</b></label><input id="p3" type="text" value="Explique ce qu’est un embedding avec une analogie">
-<label for="p4"><b>Format</b></label><input id="p4" type="text" value="5 lignes maximum, puis un exemple chiffré">
-<p><b>Prompt final :</b></p><pre id="pf"></pre></div>
-<h3>B. Appeler une IA depuis votre code</h3>
-<pre>$ch = curl_init('https://api.anthropic.com/v1/messages');
-curl_setopt_array($ch, [
-  CURLOPT_HTTPHEADER => ['content-type: application/json',
-      'x-api-key: ' . getenv('API_KEY'), 'anthropic-version: 2023-06-01'],
-  CURLOPT_POSTFIELDS => json_encode([
-      'model' =&gt; 'claude-sonnet-5', 'max_tokens' =&gt; 500,
-      'messages' =&gt; [['role' =&gt; 'user', 'content' =&gt; $prompt]]]),
-  CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true]);
-$reponse = json_decode(curl_exec($ch), true);</pre>
-<p>Ne mettez jamais la clé API dans le code source ni dans le navigateur : utilisez une variable d’environnement côté serveur.</p>
-<h3>C. Donner vos propres documents à l’IA : le RAG</h3>
-<ol class="flow"><li>Vous découpez vos documents en morceaux et calculez leurs vecteurs (une fois)</li><li>L’utilisateur pose une question</li><li>La question est vectorisée</li><li>Les morceaux les plus proches (cosinus) sont retrouvés</li><li>Ils sont ajoutés au prompt du modèle</li><li>Le modèle répond en s’appuyant sur vos documents</li></ol>
-</section>
-
-<section id="m6"><h2>6. Les limites à connaître</h2>
-<div class="grid2">
-<div class="card bad"><b>Hallucinations</b><br>Le modèle peut affirmer avec assurance quelque chose de faux. Vérifiez les faits importants.</div>
-<div class="card bad"><b>Biais</b><br>Il reproduit les biais des données d’entraînement.</div>
-<div class="card bad"><b>Vie privée</b><br>N’envoyez pas de données personnelles ou confidentielles sans cadre clair.</div>
-<div class="card bad"><b>Responsabilité</b><br>L’IA assiste, l’humain décide et signe. Citez l’usage de l’IA dans vos travaux.</div></div>
-<div class="card good"><b>À retenir :</b> l’IA apprend des règles à partir d’exemples ; on la développe par un cycle données ➜ entraînement ➜ évaluation ➜ déploiement ; on l’utilise avec des prompts précis, en vérifiant toujours le résultat.</div>
-</section>
-
-<section id="m7"><h2>Quiz final</h2><div class="card" id="quiz"></div></section>
-</main>
+<a class="home" href="index.html">← Accueil</a>
+<header>
+<h1>Comprendre l'IA pas à pas</h1>
+<p class="lead">De « qu'est-ce que l'IA ? » jusqu'au RAG et à l'éthique : 9 étapes, chacune avec un schéma, un exemple concret et un quiz.</p>
+</header>
+<div class="topbar"><button type="button" id="mbtn" aria-label="Ouvrir le sommaire" aria-expanded="false" aria-controls="nav">☰</button><span id="tbt">Cours IA</span><span id="tbp">0 %</span></div>
+<div class="scrim" id="scrim"></div>
+<nav id="nav" aria-label="Sommaire du cours"></nav>
+<main id="main"></main>
+<footer>Dhiaa Mezni | Smart Formation — CodeLab</footer>
 <script>
-var $=function(i){return document.getElementById(i)};
-function cos(a,b){var d=0,x=0,y=0;a.forEach(function(v,i){d+=v*b[i];x+=v*v;y+=b[i]*b[i]});return d/Math.sqrt(x*y)}
-addEventListener("scroll",function(){$("bar").style.width=100*scrollY/(document.body.scrollHeight-innerHeight)+"%"});
-// 1 poupées russes
-var N=["<b>IA</b> : tout système qui imite une capacité intelligente (règles, recherche, apprentissage).","<b>Machine Learning</b> : la machine apprend à partir de données au lieu d’être programmée règle par règle.","<b>Deep Learning</b> : Machine Learning avec des réseaux de neurones à de nombreuses couches. Excellent pour images, voix, texte.","<b>IA générative / LLM</b> : modèles géants qui produisent du texte, des images ou du code. Ils sont entraînés à prédire la suite d’un texte."];
-document.querySelectorAll(".nest button").forEach(function(b){b.onclick=function(){$("ninfo").innerHTML=N[b.dataset.n]}});$("ninfo").innerHTML=N[0];
-// 2 types d'apprentissage
-var L={"Supervisé":"Exemples <b>avec réponse</b> : mails étiquetés spam / normal, photos étiquetées chat / chien. Le modèle apprend à retrouver la bonne réponse. Le plus courant.","Non supervisé":"Exemples <b>sans réponse</b> : le modèle découvre seul des groupes. Exemple : regrouper des clients aux habitudes d’achat similaires.","Par renforcement":"Le modèle <b>essaie et reçoit des récompenses</b>. Exemple : un robot ou un programme de jeu qui apprend en jouant des milliers de parties."},lb="";
-for(var t in L)lb+='<button type="button" data-t="'+t+'">'+t+'</button>';$("ltabs").innerHTML=lb;
-function lt(t){$("ltxt").innerHTML=L[t];document.querySelectorAll("#ltabs button").forEach(function(b){b.className=b.dataset.t==t?"on":""})}
-$("ltabs").onclick=function(e){if(e.target.dataset.t)lt(e.target.dataset.t)};lt("Supervisé");
-// 2 perceptron spam
-var EX=[["gagner gratuit cliquez",1],["réunion rapport facture",0],["cliquez gratuit",1],["facture réunion",0]],W0=["gratuit","gagner","cliquez","réunion","facture","rapport"],w={},ep=0;
-function rs(){W0.forEach(function(k){w[k]=0});ep=0;up()}
-function sc(t){return t.toLowerCase().split(/\s+/).reduce(function(s,x){return s+(w[x]||0)},0)}
-function up(){$("ex").innerHTML=EX.map(function(e){var s=sc(e[0]),p=s>0?1:0;return '<div class="row"><span>'+e[0]+'</span><span>attendu : <b>'+(e[1]?"spam":"normal")+'</b></span><b>'+(p==e[1]&&s!=0?"✅":"❌")+'</b></div>'}).join("");
-$("ws").innerHTML=W0.map(function(k){var v=w[k],x=Math.min(50,Math.abs(v)*25);return '<div class="row"><span>'+k+' ('+v.toFixed(1)+')</span><div class="wb"><div style="left:'+(v>=0?50:50-x)+'%;width:'+x+'%;background:'+(v>=0?"var(--c2)":"var(--c1)")+'"></div></div><span></span></div>'}).join("");
-$("eps").textContent=" époque "+ep;var s=sc($("tm").value);$("tr").innerHTML="Score = "+s.toFixed(1)+" ➜ <b>"+(s>0?"SPAM":s<0?"NORMAL":"indécis (mots inconnus)")+"</b>"}
-$("ep").onclick=function(){EX.forEach(function(e){var y=e[1]?1:-1;if(y*sc(e[0])<=0)e[0].split(" ").forEach(function(x){if(x in w)w[x]+=y*.5})});ep++;up()};
-$("rs").onclick=rs;$("tm").oninput=up;rs();
-// 3 cycle de vie
-var C=[["Problème","Que veut-on prédire ? Exemple : « ce mail est-il un spam ? » Sans question claire, aucun modèle ne sauvera le projet."],["Données","Collecter et nettoyer des exemples. C’est souvent 70 % du travail. Mauvaises données = mauvais modèle."],["Modèle","Choisir l’approche : régression logistique, arbre de décision, réseau de neurones, ou modèle pré-entraîné existant."],["Entraînement","Le modèle ajuste ses poids sur 80 % des données : prédire, mesurer l’erreur, corriger, recommencer."],["Évaluation","Test sur les 20 % jamais vus. Si le score est bon à l’entraînement mais mauvais au test : surapprentissage (le modèle a appris par cœur)."],["Déploiement","Mettre le modèle dans une API ou un site, surveiller ses erreurs, le ré-entraîner régulièrement."]],cb="";
-C.forEach(function(c,i){cb+='<button type="button" data-c="'+i+'">'+(i+1)+'. '+c[0]+'</button>'});$("lc").innerHTML=cb;
-function lc(i){$("lt").innerHTML="<b>"+C[i][0]+"</b><br>"+C[i][1];document.querySelectorAll("#lc button").forEach(function(b){b.className=b.dataset.c==i?"on":""})}
-$("lc").onclick=function(e){if(e.target.dataset.c)lc(e.target.dataset.c)};lc(0);
-// 4 tokens
-function fid(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%9000;return h+100}
-function tok(){var ws=$("tin").value.match(/[\wÀ-ÿ]+|[^\s\w]/g)||[],o="";ws.forEach(function(t){var p=[];if(t.length>8){for(var i=0;i<t.length;i+=5)p.push((i?"##":"")+t.slice(i,i+5))}else p=[t];p.forEach(function(q){o+='<span class="chip">'+q+'<small>id '+fid(q)+'</small></span>'})});$("tout").innerHTML=o}
-$("tin").oninput=tok;tok();
-// 4 recherche sémantique
-var F={"Conseils pour bien dormir":[.8,.2,-.3,.9],"Que faire en cas de panne de voiture ?":[-.2,.7,.1,-.4],"Que donner à manger à son chat ?":[.6,-.1,.5,.3],"Comment changer un pneu ?":[-.15,.6,.2,-.3]},
-Q={"Comment dormir ?":[.75,.2,-.3,.85],"Ma voiture ne démarre pas":[-.25,.68,.14,-.35],"Mon chat ne mange plus":[.55,-.05,.45,.35]},qb="";
-for(var q in Q)qb+='<button type="button" data-q="'+q+'">'+q+'</button>';$("qs").innerHTML=qb;
-$("qs").onclick=function(e){var q=e.target.dataset.q;if(!q)return;var r=[];for(var f in F)r.push([f,cos(Q[q],F[f])]);r.sort(function(a,b){return b[1]-a[1]});
-$("rk").innerHTML=r.map(function(x,i){return '<div class="row"><span>'+(i?"":"✅ ")+x[0]+'</span><div class="bar"><div style="background:'+(i?"var(--mut)":"var(--ok)")+'"></div></div><b>'+x[1].toFixed(2)+'</b></div>'}).join("");
-setTimeout(function(){document.querySelectorAll("#rk .bar div").forEach(function(d,i){d.style.width=Math.max(0,r[i][1])*100+"%"})},30)};
-// 5 prompt builder
-function pb(){$("pf").textContent=$("p1").value+".\nContexte : "+$("p2").value+".\nTâche : "+$("p3").value+".\nFormat attendu : "+$("p4").value+"."}
-["p1","p2","p3","p4"].forEach(function(i){$(i).oninput=pb});pb();
-// quiz
-var QZ=[["Le Machine Learning consiste à écrire toutes les règles à la main.",0,"Il déduit les règles à partir d’exemples."],["Un modèle très bon à l’entraînement mais mauvais au test souffre de surapprentissage.",1,"Il a appris par cœur au lieu de généraliser."],["Un embedding est un vecteur qui représente le sens d’un texte.",1,"Textes proches ➜ vecteurs proches."],["On peut mettre sa clé API directement dans le JavaScript du navigateur.",0,"Non : gardez-la côté serveur."],["Une IA générative ne peut jamais se tromper.",0,"Elle peut halluciner : vérifiez toujours."]],qh="";
-QZ.forEach(function(x,i){qh+='<div class="q"><b>'+(i+1)+'. '+x[0]+'</b><br><button data-i="'+i+'" data-v="1">Vrai</button><button class="alt" data-i="'+i+'" data-v="0">Faux</button><span class="fb" id="f'+i+'"></span></div>'});
-$("quiz").innerHTML=qh;$("quiz").onclick=function(e){var i=e.target.dataset.i;if(i==null)return;var x=QZ[i],ok=e.target.dataset.v==x[1],f=$("f"+i);f.style.color=ok?"var(--ok)":"var(--c3)";f.textContent=(ok?"Bravo. ":"Pas tout à fait. ")+x[2]};
+const CL=['blue','green','orange','purple','red'];
+const T=(x,y,t,z=12,c='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="700" fill="${c}">${t}</text>`;
+const SV=(b,h=150)=>`<svg viewBox="0 0 420 ${h}" role="img"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>${b}</svg>`;
+// schéma en flux : [emoji, libellé]
+const flow=it=>{const n=it.length,g=420/n;let o='';it.forEach(([e,l],i)=>{const c=`var(--${CL[i%5]})`,x=g*(i+.5);o+=`<rect x="${x-30}" y="16" width="60" height="60" rx="14" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2"/>${T(x,56,e,28)}${T(x,96,l,11)}`;if(i<n-1)o+=`<path class="fa" d="M${x+34} 46H${x+g-34}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`});return SV(o,110)};
+const nest=()=>SV(`<rect x="10" y="6" width="400" height="168" rx="20" fill="var(--blue)" fill-opacity=".12" stroke="var(--blue)" stroke-width="2"/>${T(210,26,'Intelligence artificielle (IA)',13)}<rect x="40" y="38" width="340" height="124" rx="18" fill="var(--green)" fill-opacity=".14" stroke="var(--green)" stroke-width="2"/>${T(210,58,'Machine Learning : apprendre à partir des données',12)}<rect x="75" y="68" width="270" height="86" rx="16" fill="var(--orange)" fill-opacity=".16" stroke="var(--orange)" stroke-width="2"/>${T(210,88,'Deep Learning : réseaux de neurones',12)}<rect x="115" y="98" width="190" height="46" rx="14" fill="var(--purple)" fill-opacity=".2" stroke="var(--purple)" stroke-width="2"/>${T(210,126,'IA générative (ChatGPT…)',12)}`,180);
+const types=()=>SV([['🏷️','Supervisé','Données + bonne réponse','Spam ou pas ?'],['🧩','Non supervisé','Données seules','Groupes de clients'],['🎮','Par renforcement','Essais + récompenses','Robot, jeu vidéo']].map((t,i)=>{const x=10+i*140,c=`var(--${CL[i]})`;return `<rect x="${x}" y="8" width="130" height="150" rx="14" fill="${c}" fill-opacity=".14" stroke="${c}" stroke-width="2"/>${T(x+65,50,t[0],28)}${T(x+65,78,t[1],13)}${T(x+65,100,t[2],10)}${T(x+65,134,t[3],11,c)}`}).join(''),166);
+const split=()=>SV(`<rect x="20" y="30" width="270" height="40" rx="8" fill="var(--blue)"/><rect x="290" y="30" width="110" height="40" rx="8" fill="var(--orange)"/>${T(155,56,'Entraînement 70 %',14,'#fff')}${T(345,56,'Test 30 %',14,'#fff')}<path class="fa" d="M155 76V100" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/><path class="fa" d="M345 76V100" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>${T(155,120,'Le modèle apprend ici',12)}${T(345,120,'Il est noté ici',12)}${T(210,12,'Évaluez toujours sur des données jamais vues',11)}`,135);
+const net=()=>{const L=[[3,70,'Entrée'],[4,170,'Couche cachée 1'],[4,270,'Couche cachée 2'],[2,370,'Sortie']];let l='',c='';const Y=(k,j)=>70+(j-(k-1)/2)*34;L.forEach(([k,x],i)=>{if(i<3)for(let a=0;a<k;a++)for(let b=0;b<L[i+1][0];b++)l+=`<line x1="${x}" y1="${Y(k,a)}" x2="${L[i+1][1]}" y2="${Y(L[i+1][0],b)}" stroke="var(--blue)" stroke-opacity=".3"/>`});L.forEach(([k,x,t],i)=>{for(let j=0;j<k;j++)c+=`<circle class="nd" style="animation-delay:${(i*.3+j*.15).toFixed(2)}s" cx="${x}" cy="${Y(k,j)}" r="10" fill="var(--${CL[i]})"/>`;c+=T(x,138,t,10)});return SV(l+c,150)};
+const emb=()=>{const P=[['roi',80,40,'blue'],['reine',130,60,'blue'],['chat',290,50,'green'],['chien',330,80,'green'],['voiture',200,125,'orange'],['camion',250,110,'orange']];return SV(`<path d="M30 10V140H400" fill="none" stroke="var(--ink)"/>${P.map(([w,x,y,c])=>`<circle class="nd" cx="${x}" cy="${y}" r="8" fill="var(--${c})"/>${T(x,y-12,w,12)}`).join('')}${T(215,10,'Mots proches en sens = points proches',11)}`,150)};
+const prompt=()=>SV([['R','Rôle','Tu es prof de maths'],['C','Contexte','Élève de 12 ans'],['T','Tâche','Explique les fractions'],['F','Format','3 étapes + 1 exemple']].map((p,i)=>{const x=8+i*104,c=`var(--${CL[i]})`;return `<rect x="${x}" y="10" width="98" height="100" rx="12" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2"/><circle cx="${x+49}" cy="34" r="16" fill="${c}"/>${T(x+49,40,p[0],16,'#fff')}${T(x+49,68,p[1],13)}${T(x+49,92,p[2],9.5)}`}).join(''),120);
+const ethic=()=>SV([['⚖️','Biais'],['🔒','Vie privée'],['🎭','Deepfakes'],['🧑‍⚖️','Responsabilité']].map((p,i)=>{const x=10+i*104,c=`var(--${CL[i]})`;return `<rect x="${x}" y="10" width="98" height="90" rx="14" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="2"/>${T(x+49,52,p[0],28)}${T(x+49,84,p[1],12)}`}).join(''),110);
+
+const D=[
+{h:'🧠',t:"C'est quoi l'IA ?",s:"Des machines qui accomplissent des tâches « intelligentes »",
+ b:[["Définition",'blue',["L'IA regroupe les techniques qui permettent à un ordinateur de réaliser des tâches demandant normalement de l'intelligence humaine : reconnaître, prédire, décider, rédiger.","Une IA ne « comprend » pas comme nous : elle repère des motifs statistiques dans des données."]],
+ ["Les 3 grandes familles",'green',["IA classique : règles écrites à la main (si… alors…)","Machine Learning : le programme apprend à partir d'exemples","IA générative : crée du texte, des images, du son, du code"]]],
+ ex:["Dans votre téléphone","Le déverrouillage par visage, la correction automatique du clavier, les suggestions de YouTube et le filtre anti-spam de Gmail sont tous de l'IA."],
+ v:["Les poupées russes de l'IA",nest],note:"IA ⊃ Machine Learning ⊃ Deep Learning ⊃ IA générative.",end:"L'IA est un domaine large : le ML en est le moteur principal aujourd'hui.",
+ q:["Le Deep Learning est…",["Un sous-ensemble du Machine Learning","Un langage de programmation","Une base de données"],0]},
+{h:'🎓',t:"Le Machine Learning",s:"Apprendre à partir d'exemples plutôt que de règles",
+ b:[["Principe",'blue',["On donne beaucoup d'exemples au programme, il en déduit lui-même la règle (le modèle).","Entraînement → modèle → prédiction sur de nouveaux cas."]],
+ ["Trois façons d'apprendre",'orange',["Supervisé : exemples avec la bonne réponse","Non supervisé : trouver des groupes sans réponse donnée","Renforcement : essayer, être récompensé, s'améliorer"]]],
+ ex:["Détecter les spams","On fournit 10 000 mails étiquetés « spam » ou « normal ». Le modèle repère que « gagnez un million » et les liens suspects signalent un spam. Il classe ensuite un mail jamais vu."],
+ v:["Les trois types d'apprentissage",types],note:"Plus les exemples sont nombreux et variés, meilleur est le modèle.",end:"ML = données + algorithme d'apprentissage → modèle qui prédit.",
+ q:["Des mails étiquetés spam / normal relèvent de l'apprentissage…",["Supervisé","Par renforcement","Non supervisé"],0]},
+{h:'🔁',t:"Données et cycle d'un projet IA",s:"Un modèle vaut ce que valent ses données",
+ b:[["Les étapes",'blue',["1. Définir le problème et la mesure de réussite","2. Collecter les données","3. Nettoyer : doublons, valeurs manquantes, erreurs","4. Séparer entraînement et test","5. Entraîner, évaluer, améliorer","6. Déployer et surveiller"]],
+ ["Pièges courants",'red',["Données trop peu nombreuses ou non représentatives","Surapprentissage : le modèle récite au lieu de généraliser","Évaluer sur les données d'entraînement"]]],
+ ex:["Prédire le prix d'un appartement","Données : surface, quartier, étage, prix. On entraîne sur 70 % des annonces, puis on teste sur les 30 % restantes : si l'erreur moyenne est de 5 %, le modèle est utilisable."],
+ v:["Séparer entraînement et test",split],code:"from sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)\nmodele = LinearRegression().fit(X_train, y_train)\nprint(modele.score(X_test, y_test))  # note sur données jamais vues",
+ note:"80 % du travail réel d'un projet IA, c'est la préparation des données.",end:"Bonnes données + séparation train/test = évaluation honnête.",
+ q:["Pourquoi tester sur des données jamais vues ?",["Vérifier que le modèle généralise","Gagner du temps","Réduire la taille du modèle"],0]},
+{h:'🕸️',t:"Les réseaux de neurones",s:"Le Deep Learning, inspiré du cerveau",
+ b:[["Fonctionnement",'blue',["Un neurone artificiel reçoit des nombres, les multiplie par des poids, additionne et décide de s'activer.","Plusieurs couches empilées détectent des motifs de plus en plus abstraits."]],
+ ["Apprentissage",'green',["Le réseau prédit, mesure son erreur, puis ajuste ses poids (rétropropagation).","Ce cycle se répète des millions de fois."]]],
+ ex:["Reconnaître un chiffre manuscrit","Couche 1 : repère des traits. Couche 2 : assemble en boucles et barres. Sortie : « c'est un 7 » à 98 %. Idem pour reconnaître un visage ou une tumeur sur une radio."],
+ v:["Un réseau à 4 couches",net],note:"Plus il y a de couches, plus le réseau est « profond » : d'où Deep Learning.",end:"Réseau de neurones = couches de calculs dont les poids s'ajustent par apprentissage.",
+ q:["Que ajuste un réseau pendant l'entraînement ?",["Ses poids","Son code source","Sa connexion Internet"],0]},
+{h:'🧭',t:"Texte, tokens et embeddings",s:"Comment une machine lit le langage",
+ b:[["Tokens",'blue',["Le texte est découpé en morceaux (mots ou parties de mots) appelés tokens.","« Bonjour tout le monde » ≈ 4 à 5 tokens."]],
+ ["Embeddings",'purple',["Chaque token devient un vecteur : une liste de nombres qui représente son sens.","Des mots proches en sens ont des vecteurs proches : c'est la base de la recherche sémantique."]]],
+ ex:["Chercher « voiture rouge »","Une recherche sémantique trouve aussi « automobile écarlate », car les vecteurs sont voisins, même sans mot en commun."],
+ v:["Carte des sens (simplifiée en 2D)",emb],note:"Les vrais embeddings ont des centaines ou milliers de dimensions.",end:"Texte → tokens → vecteurs : c'est ainsi que l'IA « mesure » le sens.",
+ q:["Un embedding est…",["Un vecteur qui représente le sens","Une image compressée","Un mot de passe"],0]},
+{h:'💬',t:"IA générative et LLM",s:"ChatGPT, Claude, Gemini : comment ça marche ?",
+ b:[["Le principe",'blue',["Un LLM (grand modèle de langage) est entraîné sur d'énormes quantités de texte.","Il prédit le prochain token, encore et encore, ce qui produit des phrases cohérentes."]],
+ ["Forces et limites",'orange',["Rédiger, résumer, traduire, coder, reformuler","Hallucinations : il peut affirmer des faits faux avec aplomb","Connaissances figées à la date d'entraînement"]]],
+ ex:["Compléter une phrase","« Le ciel est… » → bleu (60 %), nuageux (15 %), gris (10 %). Le modèle choisit un mot probable, puis recommence avec la phrase allongée."],
+ v:["La boucle de génération",()=>flow([['✍️','Votre texte'],['🔢','Tokens'],['🧠','LLM'],['🎯','Mot suivant']])],note:"Vérifiez toujours les chiffres, dates et sources donnés par une IA.",end:"LLM = prédicteur de texte très puissant, mais pas une source de vérité.",
+ q:["Une « hallucination » est…",["Une réponse fausse présentée comme vraie","Un bug d'affichage","Une image générée"],0]},
+{h:'🎯',t:"L'art du prompt",s:"Bien demander pour bien obtenir",
+ b:[["La méthode R-C-T-F",'blue',["Rôle : qui doit répondre","Contexte : la situation, le public","Tâche : ce qu'on attend précisément","Format : tableau, liste, longueur…"]],
+ ["Astuces",'green',["Donner un exemple du résultat voulu","Demander de raisonner étape par étape","Itérer : corriger le prompt plutôt que se résigner"]]],
+ html:`<div class="bad"><b>❌ Vague :</b> « Parle-moi des fractions. »</div><div class="good"><b>✅ Précis :</b> « Tu es prof de maths. Explique les fractions à un élève de 12 ans en 3 étapes, avec un exemple de pizza, puis 2 exercices. »</div>`,
+ ex:["Même IA, deux résultats","Le prompt vague donne un cours générique. Le prompt précis donne une explication adaptée à l'âge, structurée et illustrée."],
+ v:["Anatomie d'un bon prompt",prompt],note:"Ne mettez jamais de mots de passe ni de données confidentielles dans un prompt.",end:"Rôle + contexte + tâche + format = réponses utiles.",
+ q:["Quel prompt est le plus efficace ?",["« Explique-moi tout »","Un prompt avec rôle, contexte, tâche et format","« Réponds vite »"],1]},
+{h:'🔑',t:"Mots-clés pour enrichir vos prompts",s:"ChatGPT, Claude, DeepSeek, Gemini : quoi écrire pour de meilleures réponses",
+ b:[["Mots-clés universels (toutes les IA)",'blue',["Rôle : « Agis comme… », « Tu es un expert en… »","Public : « Explique à un débutant / à un enfant de 12 ans »","Étapes : « Raisonne étape par étape », « Donne d'abord un plan »","Format : « Sous forme de tableau / liste numérotée / JSON », « en 150 mots maximum »","Ton : « ton professionnel / pédagogique / convivial »","Contraintes : « Sans jargon », « cite tes sources », « si tu n'es pas sûr, dis-le »","Exemples : « Voici un exemple du résultat attendu : … »","Vérification : « Relis ta réponse et signale les points incertains »"]],
+ ["ChatGPT (OpenAI)",'green',["Précisez rôle + tâche + format, puis itérez : « Rends-le plus court », « Ajoute des exemples »","Utilisez les instructions personnalisées pour fixer ton, langue et public une fois pour toutes","Pour des infos récentes, demandez de chercher sur le web et de citer ses sources"]],
+ ["Claude (Anthropic)",'orange',["Structurez avec des balises : &lt;contexte&gt;, &lt;document&gt;, &lt;consigne&gt;, &lt;exemples&gt;","Collez de longs documents puis posez la question à la fin","Dites clairement ce qu'il faut faire plutôt que ce qu'il faut éviter","Demandez : « Réfléchis d'abord, puis donne la réponse finale »"]],
+ ["DeepSeek",'purple',["Énoncez le problème clairement et directement : les modèles de raisonnement n'ont pas besoin de longs préambules","Précisez le résultat voulu : « Donne la réponse finale puis la justification »","Idéal pour maths, logique et code : ajoutez « Vérifie ton résultat »","Évitez d'y envoyer des données confidentielles"]],
+ ["Gemini (Google)",'red',["Joignez des fichiers, images ou liens et dites ce qu'il faut en faire : « Résume ce PDF en 5 points »","Demandez un tableau comparatif ou un plan structuré","Utile avec l'écosystème Google : Docs, Gmail, Drive"]]],
+ html:`<div class="bad"><b>❌ Avant :</b> « Écris un mail pour mon prof. »</div><div class="good"><b>✅ Après :</b> « Agis comme un étudiant poli. Rédige un mail à mon professeur pour demander un report de remise de projet, en 80 mots maximum, ton respectueux, avec objet et formule de politesse. »</div><div class="good"><b>✅ Modèle réutilisable :</b> « Agis comme [rôle]. Contexte : [situation]. Tâche : [ce que je veux]. Format : [liste / tableau / mots max]. Contraintes : [ton, sources, limites]. Si une information manque, pose-moi des questions avant de répondre. »</div>`,
+ ex:["Mêmes mots-clés, 4 IA","Le modèle réutilisable ci-dessus fonctionne sur ChatGPT, Claude, DeepSeek et Gemini. Seul le détail change : balises XML pour Claude, énoncé direct pour DeepSeek, fichiers joints pour Gemini."],
+ v:["Enrichir un prompt, étape par étape",()=>flow([['🎭','Rôle'],['📍','Contexte'],['📋','Format'],['🚧','Contraintes'],['🔁','Itérer']])],note:"Terminez par « pose-moi des questions si besoin » : l'IA comble elle-même les informations manquantes.",end:"Rôle, public, format, contraintes et exemples enrichissent n'importe quel prompt, sur toutes les IA.",
+ q:["Quelle phrase aide l'IA à combler les informations manquantes ?",["« Réponds vite »","« Pose-moi des questions avant de répondre si besoin »","« Écris plus long »"],1]},
+{h:'📚',t:"RAG et agents",s:"Donner à l'IA vos propres documents et des outils",
+ b:[["RAG : génération augmentée par récupération",'purple',["1. Vos documents sont découpés et transformés en embeddings","2. La question est comparée aux documents : on récupère les passages pertinents","3. Le LLM répond en s'appuyant sur ces passages, avec sources"]],
+ ["Agents IA",'orange',["Un LLM qui peut utiliser des outils : chercher sur le web, lire un fichier, envoyer un mail","Il planifie, agit, observe, recommence","Gardez un humain pour valider les actions sensibles"]]],
+ ex:["Chatbot du règlement de l'école","Un élève demande « Quelle est la règle pour les absences ? ». Le RAG retrouve l'article du règlement et le LLM le reformule, au lieu d'inventer."],
+ v:["Le pipeline RAG",()=>flow([['❓','Question'],['🔍','Recherche'],['📄','Passages'],['🧠','LLM'],['✅','Réponse']])],note:"Le RAG réduit les hallucinations et garde les données à jour sans réentraîner le modèle.",end:"RAG = recherche + génération : l'IA répond à partir de vos sources.",
+ q:["Le RAG sert surtout à…",["Ancrer les réponses dans des documents fiables","Compresser les images","Accélérer Internet"],0]},
+{h:'⚖️',t:"Éthique, biais et bonnes pratiques",s:"Utiliser l'IA de façon responsable",
+ b:[["Risques",'red',["Biais : un modèle entraîné sur des données biaisées reproduit les discriminations","Vie privée : données personnelles envoyées à des services tiers","Désinformation : deepfakes, faux textes convaincants"]],
+ ["Bonnes pratiques",'green',["Vérifier les sorties importantes avant de les utiliser","Citer l'usage de l'IA dans vos travaux","Garder une supervision humaine sur les décisions","Protéger les clés API : jamais dans le code visible du navigateur"]]],
+ ex:["Un tri de CV biaisé","Une IA entraînée sur les anciens recrutements d'une entreprise préfère les profils déjà dominants. Solution : auditer les données et vérifier les résultats par groupe."],
+ v:["Quatre points de vigilance",ethic],note:"L'IA assiste, la responsabilité reste humaine.",end:"Une IA utile est une IA vérifiée, transparente et supervisée.",
+ q:["Qui reste responsable d'une décision prise avec l'aide d'une IA ?",["L'humain","L'IA","Personne"],0]}
+];
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+const GN=['Fondamentaux','Deep learning et langage','Prompts','Aller plus loin'],GM=[0,0,0,1,1,1,2,2,3,3];
+nav.innerHTML=`<div class="nb"><span class="nlogo">🎓</span><div><strong>IA pas à pas</strong><small>Cours interactif · CodeLab</small></div></div><div class="nq"><span aria-hidden="true">🔍</span><input id="nsearch" type="search" placeholder="Rechercher une étape" aria-label="Rechercher une étape" autocomplete="off"><kbd aria-hidden="true">/</kbd></div><div class="npr"><div class="npt"><span>Progression de lecture</span><b id="npp">0 %</b></div><div class="npbar"><i id="npb"></i></div></div><div class="nl">${GN.map((g,i)=>`<section class="ngr"><button type="button" class="ngh" aria-expanded="true"><span>${g}</span><em class="gc">${GM.filter(x=>x==i).length}</em><i class="chv">▾</i></button><div class="ngb"></div></section>`).join('')}<div class="nempty" id="nempty">Aucune étape trouvée.</div></div><div class="nf"><a class="nhome" href="index.html" aria-label="Retour à l’accueil" title="Accueil">🏠</a><a class="ncta" href="#p1">▶ Commencer le cours</a></div>`;
+const GB=[...nav.querySelectorAll('.ngb')];
+nav.querySelectorAll('.ngh').forEach(b=>b.onclick=()=>{const c=b.parentNode.classList.toggle('closed');b.setAttribute('aria-expanded',String(!c))});
+D.forEach((d,n)=>{const id='p'+(n+1);
+ GB[GM[n]].insertAdjacentHTML('beforeend',`<a href="#${id}" data-t="${(d.t+' '+d.s).toLowerCase()}"><span class="nm">${String(n+1).padStart(2,'0')}</span><span class="nt"><strong>${d.t}</strong><small>${d.s}</small></span></a>`);
+ const blocks=d.b.map(([h,c,it])=>`<section class="blk" style="--c:var(--${c})"><h3>${h}</h3><ul>${it.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('');
+ const q=d.q,opts=q[1].map((o,i)=>`<button onclick="qa(this,${i==q[2]})">${o}</button>`).join('');
+ main.insertAdjacentHTML('beforeend',`<article class="page" id="${id}"><span class="hero" aria-hidden="true">${d.h}</span><h2>${d.t}</h2><p class="sub">${d.s}</p>${blocks}${d.html||''}<div class="ex"><b>Exemple concret : ${d.ex[0]}.</b> ${d.ex[1]}</div><div class="vis"><b>📊 ${d.v[0]}</b>${d.v[1]()}</div>${d.code?`<pre>${d.code.replace(/</g,'&lt;')}</pre>`:''}<div class="note">💡 ${d.note}</div><div class="end"><b>À retenir : </b>${d.end}</div><div class="qz"><b>🧠 ${q[0]}</b>${opts}<div class="qf"></div></div></article>`)});
+function qa(b,ok){b.classList.add(ok?'g':'x');b.parentNode.querySelector('.qf').textContent=ok?'✔ Bravo !':'✖ Réessayez'}
+const pages=document.querySelectorAll('.page'),links=[...nav.querySelectorAll('.nl a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=[...pages].indexOf(e.target);links.forEach((a,k)=>{a.classList.toggle('on',k===i);a.classList.toggle('done',k<i);if(k===i){a.setAttribute('aria-current','true');if(nav.classList.contains('open')||innerWidth>=900)a.scrollIntoView({block:'nearest'})}else a.removeAttribute('aria-current')});document.getElementById('tbt').textContent=(i+1)+'/'+pages.length+' · '+D[i].t}}),{rootMargin:'-30% 0px -60% 0px'});pages.forEach(p=>so.observe(p));
+(function(){const mbtn=document.getElementById('mbtn'),scrim=document.getElementById('scrim'),q=document.getElementById('nsearch');
+function set(o){nav.classList.toggle('open',o);scrim.classList.toggle('on',o);document.body.classList.toggle('nlock',o);mbtn.setAttribute('aria-expanded',String(o));mbtn.setAttribute('aria-label',o?'Fermer le sommaire':'Ouvrir le sommaire')}
+mbtn.onclick=()=>set(!nav.classList.contains('open'));scrim.onclick=()=>set(false);
+nav.addEventListener('click',e=>{if(e.target.closest('a')&&innerWidth<900)set(false)});
+function filter(){const v=q.value.trim().toLowerCase();let any=false;nav.querySelectorAll('.ngr').forEach(g=>{let n=0;g.querySelectorAll('a').forEach(a=>{const ok=!v||a.dataset.t.includes(v);a.hidden=!ok;if(ok)n++});g.hidden=!n;if(v&&n)g.classList.remove('closed');if(n)any=true});document.getElementById('nempty').style.display=any?'none':'block'}
+q.addEventListener('input',filter);
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';filter();q.blur()}if(e.key==='Enter'){const a=nav.querySelector('.nl a:not([hidden])');if(a)a.click()}});
+document.addEventListener('keydown',e=>{const typing=/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName);if(e.key==='/'&&!typing){e.preventDefault();if(innerWidth<900)set(true);q.focus()}if(e.key==='Escape'&&nav.classList.contains('open'))set(false)});
+function prog(){const h=document.documentElement,p=Math.round(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1));document.getElementById('npp').textContent=p+' %';document.getElementById('npb').style.width=p+'%';document.getElementById('tbp').textContent=p+' %'}
+addEventListener('scroll',prog,{passive:true});prog()})();
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('bar').style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`},{passive:true});
 </script>
 </body>
 </html>
